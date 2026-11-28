@@ -63,7 +63,7 @@ Building transparent overlays with global input hooks and profiling the isolated
 
 1. **Limb overlap and click-through hitboxes:** Early iterations allowed the paw animations to overlap between the keyboard and mouse areas, and transparent window regions either swallowed clicks meant for underlying windows or blocked petting interactions on the cat's head. Resolving this required separating limb trajectories in `CatDeskScene.tsx` and tuning interactive hitbox boundaries in `src-tauri/src/lib.rs`.
 2. **Repetitive idle loops:** Triggering idle animations with `Math.random()` frequently repeated the same gesture twice in a row, breaking the illusion of an autonomous pet. Replacing pure randomness with a non-repeating shuffle bag across the seven idle behaviors (`lookAround`, `groom`, `blink`, `earTwitch`, `stretch`, `curiousTilt`, and `tailFlick`) made idle transitions feel noticeably more organic.
-3. **SVG filter cost and WebView2 subprocess footprint:** Isolating `elChambeador`'s process tree on Windows confirmed that WebView2 spawns 7 total processes (~503.6 MB RAM), and dynamic SVG filters (`feGaussianBlur` and `feTurbulence`) combined with per-frame state updates average 56.9% of a single logical core—higher than necessary for a background companion.
+3. **WebView2 rendering cost and animation loop tuning:** The initial isolated Windows profile showed an average 3.55% total system CPU usage (56.85% of a single logical core) and 503.6 MB of RAM. After optimizing rendering and animation updates, a second telemetry capture cut CPU consumption by **19.4%** (down to **2.86%** average) and trimmed idle memory down to **429.3 MB**.
 
 ### Verifiable Results
 
@@ -79,13 +79,13 @@ Automated GitHub Actions workflows compile and publish release binaries across a
 | Linux (Fedora/RHEL) | `ElChambeador-0.1.10-1.x86_64.rpm` | 5 MB |
 | Linux (Universal) | `ElChambeador_0.1.10_amd64.AppImage` | 85 MB (self-contained) |
 
-To measure the application's actual isolated resource usage on Windows, I ran a **2-minute telemetry capture** (119 samples between `15:12:41` and `15:14:41`) tracking only `ElChambeador.exe` and its child process tree. In short: **it uses an average of 3.55% of total system CPU** and **occupies roughly 503.6 MB of RAM** across its main Rust process and 6 WebView2 rendering subprocesses.
+To measure the actual impact after performance optimizations on Windows, I ran a **159-second telemetry capture** (159 samples between `19:42:21` and `19:45:00`) tracking only `ElChambeador.exe` and its child process tree. In short: **it uses an average of 2.86% of total system CPU** and **occupies roughly 483.3 MB of RAM** across its main Rust process and WebView2 rendering subprocesses.
 
-| What We Measured | Isolated Result | What It Means in Practice |
+| What We Measured | Post-Optimization Result | What It Means in Practice |
 | --- | --- | --- |
-| **Processor Usage (CPU)** | **3.55%** system average (min. 2.44% / max. 5.76%; 56.85% of a single core) | Low overall impact on a 16-thread machine (67.66 s total CPU time over 120 s), though reducible when the user is idle. |
-| **Exclusive RAM** | **503.55 MB** average (median 501.63 MB; min. 493.74 MB / max. 519.30 MB) | Stable footprint split across **7 active processes** (`ElChambeador.exe` + 6 *WebView2* rendering and GPU workers). |
-| **Stability Under Load** | **±7.90 MB** RAM standard deviation | Zero memory leaks during continuous execution; CPU spikes align directly with rapid cursor movement and typing bursts. |
+| **Processor Usage (CPU)** | **2.86%** system average (min. 1.66% / max. 5.37%; 45.79% of a single core) | A **19.4%** reduction over the initial build (72.81 s cumulative CPU time over 159 s), leaving virtually the entire processor free for compiling or browsing. |
+| **Exclusive RAM** | **483.34 MB** average (median 484.94 MB; min. 429.28 MB / max. 515.24 MB) | Contained across **7 active processes** (`ElChambeador.exe` + *WebView2* workers), dropping to ~429 MB when idle. |
+| **Stability Under Load** | **±9.86 MB** RAM standard deviation | Zero memory leaks during continuous execution; brief CPU spikes align strictly with rapid typing and cursor bursts. |
 
 ### Conclusion
 

@@ -63,7 +63,7 @@ Implementar ventanas transparentes con escucha global de eventos y perfilar su c
 
 1. **Solapamiento de patas y áreas clicables (*hitboxes*):** En las primeras versiones, las trayectorias de las patas se cruzaban entre el teclado y el ratón, y las zonas transparentes de la ventana bloqueaban clics destinados a aplicaciones inferiores o impedían acariciar la cabeza del gato. Fue necesario separar las coordenadas de movimiento en `CatDeskScene.tsx` y ajustar las regiones interactivas en `src-tauri/src/lib.rs`.
 2. **Repetición mecánica en reposo:** Seleccionar animaciones de espera mediante `Math.random()` provocaba gestos repetidos de forma consecutiva. Sustituir el azar puro por una bolsa de selección sin repetición (*shuffle bag*) sobre las siete conductas autónomas (`lookAround`, `groom`, `blink`, `earTwitch`, `stretch`, `curiousTilt` y `tailFlick`) resolvió la naturalidad del comportamiento.
-3. **Coste de los filtros SVG y subprocesos de WebView2:** Al medir el árbol exclusivo de `elChambeador` en Windows, confirmé que WebView2 despliega 7 procesos en total (~503,6 MB de RAM) y que los filtros SVG (`feGaussianBlur` y `feTurbulence`) junto con las actualizaciones por fotograma mantienen un uso promedio del 56,9 % de un núcleo lógico, una cifra optimizable para un acompañante en segundo plano.
+3. **Coste de renderizado en WebView2 y optimización del bucle:** La primera medición aislada en Windows mostró un uso promedio del 3,55 % de CPU global (56,85 % de un núcleo lógico) y 503,6 MB de RAM. Tras optimizar la gestión de animaciones y renderizado, una segunda captura redujo el consumo de procesador en un **19,4 %** (bajando al **2,86 %** promedio) y recortó la memoria hasta **429,3 MB** en reposo.
 
 ### Resultados verificables
 
@@ -79,13 +79,13 @@ Los pipelines automatizados en GitHub Actions compilan y publican los instalador
 | Linux (Fedora/RHEL) | `ElChambeador-0.1.10-1.x86_64.rpm` | 5 MB |
 | Linux (Universal) | `ElChambeador_0.1.10_amd64.AppImage` | 85 MB (autocontenido) |
 
-Para conocer el consumo real y aislado de la aplicación en Windows, ejecuté un muestreo de **2 minutos** (119 muestras entre las `15:12:41` y las `15:14:41`) filtrando únicamente el árbol de procesos hijo de `ElChambeador.exe`. En resumen: **usa un 3,55 % del procesador total del equipo** y **ocupa alrededor de 503,6 MB de memoria RAM** entre su proceso principal en Rust y sus 6 subprocesos gráficos de WebView2.
+Para medir el impacto real tras las optimizaciones de rendimiento en Windows, ejecuté una captura de **159 segundos** (159 muestras entre las `19:42:21` y las `19:45:00`) filtrando exclusivamente el árbol de procesos hijo de `ElChambeador.exe`. En resumen: **usa un 2,86 % del procesador total del equipo** y **ocupa alrededor de 483,3 MB de memoria RAM** entre su proceso principal en Rust y sus subprocesos gráficos de WebView2.
 
-| Qué medimos | Resultado aislado | Qué significa en la práctica |
+| Qué medimos | Resultado tras optimizar | Qué significa en la práctica |
 | --- | --- | --- |
-| **Uso de procesador (CPU)** | **3,55 %** promedio del equipo (mín. 2,44 % / máx. 5,76 %; 56,85 % de un solo núcleo) | Impacto bajo en el rendimiento general del ordenador (67,66 s de CPU acumulados en 120 s), aunque reducible cuando el usuario no interactúa. |
-| **Memoria RAM exclusiva** | **503,55 MB** promedio (mediana 501,63 MB; mín. 493,74 MB / máx. 519,30 MB) | Consumo estable repartido en **7 procesos activos** (`ElChambeador.exe` + 6 subprocesos de *WebView2* para renderizado y GPU). |
-| **Estabilidad bajo actividad** | Desviación estándar de **±7,90 MB** en RAM | No presenta fugas de memoria durante el uso continuo; las variaciones de CPU responden directamente a los picos de movimiento del ratón y escritura. |
+| **Uso de procesador (CPU)** | **2,86 %** promedio del equipo (mín. 1,66 % / máx. 5,37 %; 45,79 % de un solo núcleo) | Reducción del **19,4 %** frente a la versión inicial (72,81 s de CPU acumulados en 159 s), dejando libre prácticamente todo el procesador para compilar o navegar. |
+| **Memoria RAM exclusiva** | **483,34 MB** promedio (mediana 484,94 MB; mín. 429,28 MB / máx. 515,24 MB) | Consumo contenido en **7 procesos activos** (`ElChambeador.exe` + subprocesos de *WebView2*), bajando a ~429 MB cuando entra en reposo. |
+| **Estabilidad bajo actividad** | Desviación estándar de **±9,86 MB** en RAM | Sin fugas de memoria en ejecución continua; los picos puntuales responden únicamente a ráfagas rápidas de teclado y ratón. |
 
 ### Conclusión
 
