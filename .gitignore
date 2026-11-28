@@ -77,3 +77,5 @@ dist
 
 # Astro internal state (IDE/dev artifacts, regenerated automatically)
 .astro/
+# Local AI runtime state
+.atl/
