@@ -26,7 +26,7 @@ const socials: { label: string; href: string; icon: IconProps["icon"] }[] = [
   },
 ];
 
-const email = "sergiocampbelldev@gmail.com";
+const email = "info@alkiory.com";
 ---
 
 <BaseLayout title={t.contact.title} description={t.contact.description}>
@@ -67,7 +67,9 @@ const email = "sergiocampbelldev@gmail.com";
           field opt-outable by smarter bots that check for them.
         */}
         <div class="contact-honeypot" aria-hidden="true">
-          <label for="contact-form-company">{t.contact.formHoneypotLabel}</label>
+          <label for="contact-form-company">
+            {t.contact.formHoneypotLabel}
+          </label>
           <input
             type="text"
             id="contact-form-company"
@@ -95,11 +97,9 @@ const email = "sergiocampbelldev@gmail.com";
             <option value="" disabled selected hidden>
               {t.contact.formBudgetPlaceholder}
             </option>
-            {
-              t.contact.formBudgetOptions.map((opt) => (
-                <option value={opt.value}>{opt.label}</option>
-              ))
-            }
+            {t.contact.formBudgetOptions.map((opt) => (
+              <option value={opt.value}>{opt.label}</option>
+            ))}
           </select>
         </label>
 
@@ -110,7 +110,8 @@ const email = "sergiocampbelldev@gmail.com";
             required
             rows="5"
             placeholder={t.contact.formDescriptionPlaceholder}
-            class="contact-field-input"></textarea>
+            class="contact-field-input"
+          ></textarea>
         </label>
 
         <button type="submit" class="contact-form-submit">
@@ -151,21 +152,19 @@ const email = "sergiocampbelldev@gmail.com";
       <div class="contact-socials stack gap-3">
         <p class="contact-socials-label">{t.contact.findMeOn}</p>
         <ul class="contact-social-list">
-          {
-            socials.map(({ label, href, icon }) => (
-              <li>
-                <a
-                  class="contact-social"
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Icon icon={icon} size="1.5em" />
-                  <span>{label}</span>
-                </a>
-              </li>
-            ))
-          }
+          {socials.map(({ label, href, icon }) => (
+            <li>
+              <a
+                class="contact-social"
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon icon={icon} size="1.5em" />
+                <span>{label}</span>
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
     </section>
@@ -385,7 +384,9 @@ const email = "sergiocampbelldev@gmail.com";
     background-position:
       calc(100% - 18px) 50%,
       calc(100% - 12px) 50%;
-    background-size: 6px 6px, 6px 6px;
+    background-size:
+      6px 6px,
+      6px 6px;
     background-repeat: no-repeat;
     padding-right: 2.5rem;
   }
@@ -521,50 +522,49 @@ const email = "sergiocampbelldev@gmail.com";
   // sets `window.location.href` so the user's email client opens.
   // Locale-aware labels are carried on the form via `data-*`, so
   // this script doesn't need to know the current language.
-const form = document.getElementById("contact-form");
-const thanksPanel = document.getElementById("contact-thanks");
-if (form instanceof HTMLFormElement && thanksPanel instanceof HTMLElement) {
-  const targetEmail = form.dataset.targetEmail;
-  const subjectPrefix = form.dataset.subjectPrefix ?? "Inquiry";
-  const nameLabel = form.dataset.nameLabel ?? "Name";
-  const budgetLabel = form.dataset.budgetLabel ?? "Budget";
-  const descriptionLabel =
-    form.dataset.descriptionLabel ?? "Project description";
+  const form = document.getElementById("contact-form");
+  const thanksPanel = document.getElementById("contact-thanks");
+  if (form instanceof HTMLFormElement && thanksPanel instanceof HTMLElement) {
+    const targetEmail = form.dataset.targetEmail;
+    const subjectPrefix = form.dataset.subjectPrefix ?? "Inquiry";
+    const nameLabel = form.dataset.nameLabel ?? "Name";
+    const budgetLabel = form.dataset.budgetLabel ?? "Budget";
+    const descriptionLabel =
+      form.dataset.descriptionLabel ?? "Project description";
 
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const data = new FormData(form);
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
 
-    // Honeypot: the hidden `company` field is invisible to humans
-    // (`.contact-honeypot` pushes it 10km off-screen + `tabindex="-1"`
-    // + `aria-hidden`). Any value here means a bot auto-filled it,
-    // so we silently bail — no mailto opens, no feedback in the
-    // UI (telling the bot would let it learn the trap).
-    const honeypot = String(data.get("company") ?? "").trim();
-    if (honeypot) return;
+      // Honeypot: the hidden `company` field is invisible to humans
+      // (`.contact-honeypot` pushes it 10km off-screen + `tabindex="-1"`
+      // + `aria-hidden`). Any value here means a bot auto-filled it,
+      // so we silently bail — no mailto opens, no feedback in the
+      // UI (telling the bot would let it learn the trap).
+      const honeypot = String(data.get("company") ?? "").trim();
+      if (honeypot) return;
 
-    const name = String(data.get("name") ?? "").trim();
-    const budget = String(data.get("budget") ?? "").trim();
-    const description = String(data.get("description") ?? "").trim();
+      const name = String(data.get("name") ?? "").trim();
+      const budget = String(data.get("budget") ?? "").trim();
+      const description = String(data.get("description") ?? "").trim();
 
-    // `required` on the inputs already blocks empty submissions in
-    // supported browsers — this is belt-and-suspenders for any
-    // browser that lets an empty form through.
-    if (!name || !description || !targetEmail) return;
+      // `required` on the inputs already blocks empty submissions in
+      // supported browsers — this is belt-and-suspenders for any
+      // browser that lets an empty form through.
+      if (!name || !description || !targetEmail) return;
 
-    const subject = encodeURIComponent(`${subjectPrefix} — ${name}`);
-    const body = encodeURIComponent(
-      `${nameLabel}: ${name}\n${budgetLabel}: ${budget}\n\n` +
-        `${descriptionLabel}\n${description}`,
-    );
-    window.location.href =
-      `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+      const subject = encodeURIComponent(`${subjectPrefix} — ${name}`);
+      const body = encodeURIComponent(
+        `${nameLabel}: ${name}\n${budgetLabel}: ${budget}\n\n` +
+          `${descriptionLabel}\n${description}`,
+      );
+      window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
 
-    // Swap the form for the thank-you panel. We keep the email
-    // link + socials below intact so the user has a fallback path
-    // if their mail client didn't open the mailto.
-    form.hidden = true;
-    thanksPanel.hidden = false;
-  });
-}
+      // Swap the form for the thank-you panel. We keep the email
+      // link + socials below intact so the user has a fallback path
+      // if their mail client didn't open the mailto.
+      form.hidden = true;
+      thanksPanel.hidden = false;
+    });
+  }
 </script>
