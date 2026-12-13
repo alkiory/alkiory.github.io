@@ -11,8 +11,7 @@ tags:
 - Medios Alternativos
 - Colombia
 ---
-
-¡Hola a todos! Bienvenidos a mi blog, un espacio donde comparto mis reflexiones sobre temas que nos afectan a diario. Hoy quiero hablar de algo que está en el aire: las elecciones que se avecinan en Colombia. Con las presidenciales de 2026 aproximándose, el panorama político está cargado de tensiones. Hablar de política es complicado en sí mismo, con pasiones y divisiones por todas partes. Sin embargo, desde mi perspectiva como parte de la clase trabajadora, creo que estamos en una era donde las etiquetas tradicionales de "izquierda" y "derecha" ya no aplican, al menos no para nosotros, los ciudadanos comunes.
+Hace meses que evito las discusiones políticas, y por eso mismo escribo esto. Colombia vota presidente en 2026, y quiero mirar la campaña desde mi lado de la mesa: una persona trabajadora, sin carnet de partido.
 
 ### ¿Izquierda o Derecha? Un Debate Obsoleto para la Gente de a Pie
 
@@ -32,7 +31,7 @@ Afortunadamente, hay opciones que priorizan el periodismo investigativo. Medios 
 
 ### Nuestra Responsabilidad: Indagar y Corroborar Antes de Hablar
 
-Como individuos pensantes, no podemos aceptar información sin verificarla. Siempre indaguen fuentes diversas, usen verificadores de hechos como [Colombiacheck](https://colombiacheck.com/) y contrasten narrativas. Pregúntense: ¿Quién beneficia de esta versión? En las elecciones venideras, prioricemos hechos sobre emociones. Como clase trabajadora, unámonos por un Colombia justo, libre de desinformación.
+No le pido a nadie que vote como yo. Pido que verifiquemos antes de compartir y que nombremos quién gana cuando una historia se difunde. Reviso las afirmaciones en [Colombiacheck](https://colombiacheck.com/) antes de repetirlas, y el día de la elección voto por quien responde preguntas.
 
 Gracias por leer. Compartan si les gustó.
 
@@ -46,3 +45,4 @@ Gracias por leer. Compartan si les gustó.
 - [Invías (X) — comunicado sobre el colapso del puente](https://x.com/InviasOficial/status/1961436476081631470)
 - [Colombiacheck — verificación de hechos (Consejo de Redacción)](https://colombiacheck.com/)
 - [Yahoo Noticias — Gobierno Petro busca destrabar paro](https://es-us.noticias.yahoo.com/gobierno-petro-busca-destrabar-paro-124000154.html)
+

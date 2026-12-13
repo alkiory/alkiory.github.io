@@ -17,12 +17,7 @@ tags:
 - Architecture
 - Clean Code
 ---
-
-Design patterns are reusable solutions to recurring problems. In JavaScript and
-TypeScript the same pattern can look unrecognisable from one source to the next:
-closures instead of classes, modules instead of imports, dynamic typing instead
-of interfaces. The three I reach for most are **Singleton**, **Observer** and
-**Factory**, and each one is smaller here than in its textbook version.
+I keep three patterns in my head when I write JavaScript: Singleton, Observer and Factory. In this language they look smaller than the textbook versions, and I reach for them for reasons the book does not mention.
 
 This note shows those three in their JS/TS idiom and pairs them with three
 habits I keep coming back to — naming, size and single responsibility — without
@@ -235,9 +230,4 @@ three of the most common shapes in the problem itself.
 
 ## Where these patterns show up
 
-Patterns describe the shape of the code. Architecture describes how the code is
-deployed and who owns it — a separate decision, and a harder one. I wrote about
-the team and deployment side in
-[Microfrontends with Webpack, Vite and PNPM Workspaces](/en/blog/microfrontends/),
-and about why the tool comes after the team's constraints in
-[People over stack](/en/blog/people-over-stack/).
+I treat these three as vocabulary, not rules. When one appears in my code now, it is because the problem asked for it, and the next engineer can see why. The team side of the argument is in [Microfrontends with Webpack, Vite and PNPM Workspaces](/en/blog/microfrontends/), and the reason the tool comes last is in [People over stack](/en/blog/people-over-stack/).

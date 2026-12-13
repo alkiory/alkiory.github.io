@@ -10,8 +10,7 @@ tags:
 - Cultura de equipo
 - Liderazgo
 ---
-
-La colaboración es esencial en los equipos de software, pero dos fuerzas deciden en silencio si esa colaboración funciona de verdad: cuánta tolerancia soporta el entorno ante la diferencia — de opinión, de origen, de estilo de trabajo — y cómo se comporta el ego del programador cuando lo cuestionan. Ninguna es un tema "blando". Las dos aparecen en las métricas de entrega.
+Vi morir un buen diseño porque la persona que más hablaba no aceptaba preguntas. También vi a un equipo entregar rápido porque discrepar era barato. La diferencia nunca fue el talento.
 
 ## Qué significa realmente tolerancia aquí
 
@@ -46,7 +45,7 @@ La evidencia apunta a arreglos estructurales por encima de arreglos de personali
 
 ## Dónde se pone difícil
 
-Hay una tensión genuina que vale la pena nombrar: la tolerancia sin estándares se vuelve mediocridad, y la confianza sin humildad se vuelve arrogancia. La meta no es eliminar el ego ni el desacuerdo — es mantener ambos apuntando al *problema* en lugar de a la *persona*. Un equipo que discute duro sobre diseños y luego entrega sin rencores es exactamente el equilibrio del que hablamos.
+Intento atacar el diseño y dejar tranquila a la persona, y espero lo mismo. Un equipo que discute en la mañana y revisa código después del almuerzo no es blando. Es rápido.
 
 ### Fuentes y lecturas recomendadas
 
@@ -54,3 +53,4 @@ Hay una tensión genuina que vale la pena nombrar: la tolerancia sin estándares
 - [Amy Edmondson — The Fearless Organization](https://amycedmondson.com/the-fearless-organization/)
 - [DORA — Investigación State of DevOps](https://dora.dev/research/)
 - [Accelerate — The Science of Lean Software and DevOps (IT Revolution)](https://itrevolution.com/product/accelerate/)
+

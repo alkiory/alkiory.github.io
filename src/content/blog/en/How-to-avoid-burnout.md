@@ -9,10 +9,9 @@ tags:
 - Daily
 - Communication
 ---
-
 ## What burnout looks like from the inside
 
-Burnout is a state of physical, emotional, and mental exhaustion caused by prolonged stress. It can significantly impact productivity, job satisfaction, and overall well-being. With the rise of remote work, preventing and managing burnout has become more crucial than ever, particularly for programmers who often face high demands and tight deadlines. This article will explore how to recognize, prevent, and handle burnout calmly, with practical tips for managing stress in remote programming jobs.
+I have had weeks where I shipped nothing and slept badly, and called it a deadline. It was burnout. This is what helped me see it earlier, and what I still do to keep it from coming back.
 
 ## Recognizing Burnout
 
@@ -97,7 +96,7 @@ Remote programming jobs present unique challenges, but with the right approach, 
 
 ## Summary
 
-Burnout is a serious issue that can affect anyone, especially in the demanding field of software development and remote work environments. By recognizing the signs of burnout, implementing preventive measures, and calmly addressing it when it occurs, you can maintain your well-being and productivity. Remember, taking care of yourself is not just beneficial for you but also essential for your overall effectiveness and success in the workplace.
+I now treat sleep, breaks and a hard stop at the end of the day as part of the work, not a reward for finishing it. When I notice the early signs in myself, I say them out loud to someone. That conversation has been cheaper than every recovery I have tried.
 
 ## Sources & Further Reading
 
@@ -105,3 +104,4 @@ Burnout is a serious issue that can affect anyone, especially in the demanding f
 2. [World Health Organization: Burn-out an "Occupational Phenomenon": International Classification of Diseases](https://www.who.int/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases)
 3. [Harvard Business Review: How to Avoid Burnout in a Remote Work Environment](https://hbr.org/2020/04/how-to-avoid-wfh-burnout)
 4. [Harvard Business Review: 6 Causes of Burnout and How to Avoid Them](https://hbr.org/2019/07/6-causes-of-burnout-and-how-to-avoid-them)
+

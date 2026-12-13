@@ -13,7 +13,7 @@ repo: "https://github.com/alkiory/elChambeador"
 demo: "https://elchambeador-landing.vercel.app/"
 ---
 
-**elChambeador** started from a simple personal need: I work long hours alone from home and wanted a cat companion on my desktop while coding. It is a cross-platform desktop application that renders an interactive SVG scene (`CatDeskScene`) reacting in real time to global keyboard and mouse activity while cycling through autonomous idle behaviors. Because this companion stays open all day alongside my development tools, keeping disk and system overhead minimal drove the core architectural decision to combine **Tauri v2 + Rust** instead of Electron, and **Preact + SVG + animejs** instead of a continuous 3D WebGL loop in Three.js.
+I work long hours alone at home, and I wanted a cat on my desktop while I code. elChambeador is that cat: an SVG scene that reacts to my keyboard and mouse and keeps itself busy when I stop. Because it stays open all day, Tauri v2 with Rust and Preact with SVG won over Electron and a continuous Three.js loop.
 
 ## The Problem and Real Constraints
 
@@ -89,9 +89,9 @@ To measure the actual impact after performance optimizations on Windows, I ran a
 
 ## What I'd keep, what I'd change
 
-**elChambeador** proves that choosing the right primitives from day one matters for desktop apps that run all day alongside your workflow: delegating global input capture to **Rust** and rendering to **SVG with `animejs**` inside **Tauri v2** is enough to ship native **2–5 MB** installers without bundling a full Chromium runtime.
+I wanted a cat on my desktop, not another window asking for attention. elChambeador stays open all day because it costs almost nothing: Rust listens to input, SVG draws the scene, and the installer stays between 2 and 5 MB.
 
-The technical decisions—zero accounts, zero cloud dependencies, and on-demand vector kinematics—followed one simple rule: an ambient companion should add warmth to your desk without competing for your workstation's resources.
+I would make the same choice again. The constraint that shaped it was simple: a companion should add warmth without competing for the machine I work on.
 
 Want to read the source code or try it on your own desktop?
 
@@ -107,3 +107,4 @@ Want to read the source code or try it on your own desktop?
 * [Anime.js — JavaScript Animation Engine](https://animejs.com/)
 * [Preact — Fast 3kB Alternative to React](https://preactjs.com/)
 * [rdev — Rust Global Input Listener Crate](https://docs.rs/rdev/latest/rdev/)
+

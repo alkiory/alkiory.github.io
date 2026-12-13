@@ -11,10 +11,9 @@ tags:
 - CSS
 - DOM
 ---
-
 ## Entendiendo la Ruta Crítica de Renderizado (CRP) en el Desarrollo Web
 
-La **Ruta Crítica de Renderizado (CRP)** es un concepto clave en la optimización del rendimiento web, que se centra en cómo los navegadores convierten HTML, CSS y JavaScript en píxeles en una pantalla. Comprender la CRP ayuda a los desarrolladores a optimizar sus sitios web para tiempos de carga más rápidos y mejores experiencias de usuario. En este artículo, exploraremos la CRP en detalle, explicaremos sus componentes y proporcionaremos consejos prácticos y recursos para la optimización.
+La primera vez que una página tardó dos segundos en mostrar texto, culpé al framework. El navegador estaba haciendo un trabajo que yo no contaba: HTML, CSS y JavaScript, en un orden que no me deja saltar. Ahora reviso esa ruta antes de tocar un bundle.
 
 ## ¿Qué es la Ruta Crítica de Renderizado?
 
@@ -178,6 +177,7 @@ Comprender y optimizar la **Ruta Crítica de Renderizado** es esencial para mejo
 8. [WebPageTest](https://www.webpagetest.org/)
 9. [Repositorio de Critical en GitHub](https://github.com/addyosmani/critical)
 
-Estos recursos proporcionan información detallada sobre la CRP y herramientas para optimizar el rendimiento web.
+Tengo cuatro herramientas a mano: Lighthouse para una primera pasada, PageSpeed Insights para datos de campo, WebPageTest cuando necesito la cascada y Critical cuando inserto CSS a mano. Convierten un "la página se siente lenta" en algo que puedo arreglar y volver a medir.
 
 *¡Juntos, construimos mejor código!*
+

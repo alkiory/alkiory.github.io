@@ -20,14 +20,9 @@ tags:
   - Observabilidad
   - BinarioUnico
 ---
-
 ## Por qué lo construí
 
-Objetivo: darle a un host de home lab una sola página que responda
-las cuatro preguntas que le hago seguido — *¿el host está vivo?,
-¿la red está viva?, ¿mis contenedores están sanos?, ¿qué estoy
-corriendo al final?* — y nada más que eso. Sin históricos, sin
-alertas, sin flota de agentes.
+Le hacía las mismas cuatro preguntas a mi home lab: ¿el host está vivo?, ¿la red funciona?, ¿los contenedores están sanos?, ¿qué estoy corriendo? hm-dashboard es una página que las responde y nada más. Sin históricos, sin alertas, sin flota de agentes.
 
 Funcionalidades actuales:
 
@@ -216,18 +211,9 @@ binario byte-a-byte contra el lockfile versionado.
 
 ## Qué conservaría y qué cambiaría
 
-hm-dashboard demuestra que se puede auto‑hospedar una sola página
-que cubre las cuatro preguntas que un home lab realmente recibe,
-con un solo binario Go, sin SPA, sin base de datos y con un
-contrato Docker-como-opcional que se mantiene incluso cuando
-Docker es justo lo que se está monitoreando.
+Hice hm-dashboard para mi propio rack, así que cada decisión responde una pregunta que hago a las 2 de la mañana. Un binario Go, un snapshot atómico y handlers de solo lectura hacen que un contenedor muerto se vea como un contenedor muerto, no como una página rota.
 
-Las decisiones arquitectónicas — un único goroutine para la
-recolección de datos, swap atómico del snapshot, handlers HTTP
-de solo lectura, front-end en JS vanilla, detrás de un socket
-proxy TCP — fueron impulsadas menos por la novedad que por la
-regla simple de que *la tarjeta que se queda en blanco cuando
-Docker hace plop es exactamente la que más necesitabas*.
+El contrato Docker-opcional es lo que conservaría, y lo primero que explicaría a quien copie este diseño.
 
 ¿Querés leer el código fuente o correrlo en tu propio home lab?
 
@@ -238,3 +224,4 @@ Docker hace plop es exactamente la que más necesitabas*.
 Si estás armando tu propio dashboard de home lab y querés hablar
 del contrato de "el poller es el único escritor" o de la
 convención de etiquetas de Compose, escribime sin compromiso
+

@@ -9,15 +9,9 @@ tags:
 - Python
 - OpenCV
 ---
-
 ## Why I built it
 
-Goal: a self-contained, single-file Python script that turns any
-default laptop or USB webcam into a live face detector — useful as
-a stepping stone for attendance systems, presence demos, computer-
-vision onboarding material, and any other place where "is there a
-face in this frame right now?" is the only thing that needs to be
-answered.
+I wanted one file I could hand to someone new to computer vision and say: run this, point it at a webcam, watch it work. The result turns any laptop or USB camera into a live face detector, and it stays small enough to read in a sitting.
 
 It deliberately stays small: no deep-learning framework, no
 dataset download, no GPU. The whole thing runs on top of the
@@ -138,13 +132,9 @@ the framing of the pipeline makes any of these a localized edit.
 
 ## What I'd keep, what I'd change
 
-Real-time face detection is a "hello world" with a webcam: small
-enough to fit in one file, big enough to surface every concept a
-later CV project will reuse — device capture, preprocessing,
-inference, annotation and clean shutdown. Keeping the surface
-this small is what makes the script a useful teaching artifact:
-a reader can hold the whole program in their head and then
-substitute pieces one at a time.
+This script is the smallest thing I could build that still teaches the whole pipeline: capture, preprocess, infer, annotate and close cleanly. I keep it in one file on purpose, so a beginner can read it in a sitting and then replace one piece at a time.
+
+When I use it in a workshop, the first question is always the same: what do I change first? The answer is the detector, and the rest of the file stays where it is.
 
 Want to read the source or fork it as a starting point for your
 own detector?
@@ -156,3 +146,4 @@ own detector?
 If you are scaling this up to multi-camera capture, headless
 deployment or a DNN detector and want to talk through the
 trade-offs, feel free to reach out
+

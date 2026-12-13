@@ -11,10 +11,9 @@ tags:
 - productivity
 - industry 4.0
 ---
-
 ## Two worlds, one mission
 
-One designs code. The other assembles parts. At first glance, they seem like opposite professions. But look beneath the surface and you find a powerful truth: **both are designers of efficiency.**
+I learned more about efficiency from a factory floor than from most code reviews. The operator who tightened a line and the developer who removed a query are solving the same problem, and they rarely talk to each other.
 
 In the era of **Industry 4.0**, technology has transformed manufacturing, and collaboration between the digital and physical worlds has become fundamental for productivity and innovation. Boston Consulting Group estimated that Industry 4.0 could add significant efficiency gains to German manufacturing alone, driven by the integration of software into physical production ([BCG, 2015](https://www.bcg.com/publications/2015/industry-4-future-of-productivity-growth-manufacturing-industries)).
 
@@ -70,7 +69,7 @@ The symbiosis between software ingenuity and operator experience is crucial for 
 
 The next time you write a function, ask yourself: *which operator in the real world does this impact?* And if you work on a factory floor: *who is behind the software I use daily?*
 
-Share this article with someone who works in the "other world." Let's talk more across the aisle.
+Every function I write ends in someone's hands, on a screen or on a factory floor. I try to remember that before I call a design finished, and I ask the operator what the screen makes them do. That question has changed more code than any benchmark.
 
 ## Sources & Further Reading
 
@@ -79,3 +78,4 @@ Share this article with someone who works in the "other world." Let's talk more 
 - [Deloitte Insights — Industry 4.0 overview](https://www.deloitte.com/us/en/insights/industry/manufacturing-industrial-products/industry-4-0/overview.html)
 - Jeffrey K. Liker — *The Toyota Way* (McGraw-Hill) — on manufacturing efficiency and continuous improvement (Kaizen)
 - First-hand experience integrating PLCs and SCADA systems in industrial environments
+

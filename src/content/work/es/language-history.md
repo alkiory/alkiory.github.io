@@ -18,12 +18,9 @@ tags:
   - Visualización de datos
   - Firebase
 ---
-
 ## Por qué lo construí
 
-Language History — *La Historia de Nuestra Voz* — nace de una pregunta
-sencilla: **¿cómo convertir una historia compleja sobre lenguaje,
-movimiento y cultura en algo que se pueda entender de un vistazo?**
+Language History empezó con una pregunta que no podía responder con un gráfico: ¿cómo mostrar lenguaje, movimiento y cultura de un vistazo? El atlas es mi intento de contar esa historia con un globo, filtros y rutas animadas, sin reducirla a una línea de tiempo.
 
 En lugar de presentar el contenido como una línea de tiempo interminable
 o un muro de texto, el proyecto sitúa la historia sobre una Tierra 3D
@@ -184,7 +181,7 @@ culturales.
 
 ## Explora el proyecto
 
-¿Quieres probar primero el atlas o entender cómo está construido el globo?
+Construí el atlas para ver los filtros, las rutas y los paneles trabajando juntos; el repositorio es donde viven el modelo de datos y el globo. Abrí primero la versión en vivo y después leé el código.
 
 - **[Abrir el atlas Language History](https://languagehistoryalkiory.web.app/)**
 - **[Leer el código fuente en GitHub](https://github.com/alkiory/languageHistory)**
@@ -200,3 +197,4 @@ Si estás convirtiendo una línea de tiempo, un mapa o un dataset de
 investigación en una experiencia web atractiva y quieres conversar sobre
 la frontera entre datos de dominio, UI accesible y visualización WebGL,
 escríbeme sin compromiso
+

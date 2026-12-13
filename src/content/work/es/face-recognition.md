@@ -8,16 +8,9 @@ tags:
 - Python
 - OpenCV
 ---
-
 ## Por qué lo construí
 
-Objetivo: un script de Python autónomo, en un solo archivo, que
-convierta cualquier webcam de laptop o USB en un detector de
-rostros en vivo — útil como punto de partida para sistemas de
-asistencia, demos de presencia, material de onboarding en
-visión por computadora y cualquier otro lugar donde "¿hay una
-cara en este frame ahora mismo?" sea lo único que haya que
-responder.
+Quería un archivo que pudiera darle a alguien que empieza en visión por computadora: corré esto, apuntá una webcam y mirá cómo funciona. El resultado convierte cualquier cámara de laptop o USB en un detector de rostros en vivo, y sigue siendo chico para leerlo de una sentada.
 
 Se mantiene deliberadamente pequeño: sin frameworks de deep
 learning, sin descarga de datasets, sin GPU. El script corre
@@ -151,15 +144,9 @@ que cualquiera de estos sea un cambio localizado.
 
 ## Qué conservaría y qué cambiaría
 
-La detección de rostros en tiempo real es un "hola mundo" con
-una webcam: suficientemente pequeño para caber en un archivo,
-suficientemente grande como para mostrar cada concepto que un
-proyecto de CV posterior reusará — captura de dispositivo,
-preprocesamiento, inferencia, anotación y apagado limpio.
-Mantener la superficie tan chica es lo que vuelve al script un
-artefacto útil para enseñar: el lector puede mantener todo el
-programa en la cabeza y luego ir sustituyendo las piezas una por
-una.
+Este script es lo más chico que pude hacer que igual enseña todo el pipeline: captura, preprocesamiento, inferencia, anotación y cierre limpio. Lo dejo en un archivo a propósito, para que alguien lo lea de una sentada y después reemplace una pieza por vez.
+
+Cuando lo uso en un taller, la primera pregunta siempre es la misma: ¿qué cambio primero? La respuesta es el detector, y el resto del archivo se queda donde está.
 
 ¿Querés leer el código fuente o forkearlo como punto de partida
 para tu propio detector?
@@ -171,3 +158,4 @@ para tu propio detector?
 Si estás escalando esto a captura multi-cámara, despliegue
 headless o un detector DNN y querés charlar sobre los
 trade-offs, escribime sin compromiso
+

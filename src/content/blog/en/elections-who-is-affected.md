@@ -11,8 +11,7 @@ tags:
 - Alternative Media
 - Colombia
 ---
-
-Hello everyone! Welcome to my blog, a space where I share my reflections on issues that affect us daily. Today I want to talk about something that's in the air: the upcoming elections in Colombia. With the 2026 presidential elections approaching, the political landscape is charged with tension. Talking about politics is complicated in itself, with passions and divisions everywhere. However, from my perspective as part of the working class, I believe we are in an era where the traditional labels of "left" and "right" no longer apply, at least not for us, the common citizens.
+I have been avoiding political arguments for months, and that is exactly why I am writing this. Colombia votes for president in 2026, and I want to look at the campaign from my side of the table: a working person with no party card.
 
 ### Left or Right? An Obsolete Debate for the Common Person
 
@@ -32,7 +31,7 @@ Fortunately, there are options that prioritize investigative journalism. Outlets
 
 ### Our Responsibility: Investigate and Corroborate Before Speaking
 
-As thinking individuals, we cannot accept information without verifying it. Always investigate diverse sources, use fact-checkers like [Colombiacheck](https://colombiacheck.com/), and contrast narratives. Ask yourselves: Who benefits from this version? In the upcoming elections, let's prioritize facts over emotions. As the working class, let's unite for a fair Colombia, free from disinformation.
+I do not ask anyone to vote like me. I ask that we check before we share, and that we name who gains when a story spreads. I check claims against [Colombiacheck](https://colombiacheck.com/) before I repeat them, and on election day I vote for the candidate who answers questions.
 
 Thanks for reading. Share if you liked it.
 
@@ -46,3 +45,4 @@ Thanks for reading. Share if you liked it.
 - [Invías (X) — comunicado sobre el colapso del puente](https://x.com/InviasOficial/status/1961436476081631470)
 - [Colombiacheck — verificación de hechos (Consejo de Redacción)](https://colombiacheck.com/)
 - [Yahoo Noticias — Gobierno Petro busca destrabar paro](https://es-us.noticias.yahoo.com/gobierno-petro-busca-destrabar-paro-124000154.html)
+

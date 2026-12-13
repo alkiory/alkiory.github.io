@@ -18,16 +18,9 @@ tags:
   - Security
   - Web App
 ---
-
 ## Why I built it
 
-YouTube Audio Downloader is a focused utility for a common offline-listening
-workflow: paste a permitted YouTube URL, choose a video or playlist, and
-receive MP3 audio with the source artwork embedded as cover art. The
-project keeps the user experience deliberately small while taking the
-operational details seriously — long-running downloads, input validation,
-resource limits, rate limiting and container hardening are all part of the
-application rather than afterthoughts.
+I built this downloader for my own offline listening: one permitted YouTube URL in, one MP3 out, with the cover art attached. The interface stays small on purpose. The long downloads, input checks, rate limits and container hardening are where the real work sits.
 
 It supports individual videos and playlists of up to 50 items. A download
 is started as a job, and the browser polls its status until the generated
@@ -200,7 +193,7 @@ Hub image, with configuration documented for local and online environments.
 
 ## Get Started
 
-Ready to inspect the code or run the container?
+I use the image when I want it running in a minute, and the repository when I want to read how the queue, the limits and the container rules work.
 
 - **[Pull the downloader image from Docker Hub](https://hub.docker.com/repository/docker/iamsergiocampbell/downloader-yt/general)**
 - **[Read the source and security documentation on GitHub](https://github.com/alkiory/downloader-yt)**
@@ -220,3 +213,4 @@ container security, feel free to reach out
 > responsible for having the necessary rights and complying with all
 > applicable laws; do not download or distribute copyrighted material
 > without permission.
+

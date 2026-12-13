@@ -18,14 +18,9 @@ tags:
   - VanillaJS
   - ClientSide
 ---
-
 ## Por qué lo construí
 
-¿Alguna vez subiste una foto de tu DNI o un documento bancario a un
-convertidor online de "Imagen a PDF"? La mayoría de nosotros lo hizo,
-pero la realidad es incómoda: no sabemos en qué servidores terminan,
-si se almacenan copias temporales o qué tan anónimos son realmente
-esos servicios.
+Dejé de usar convertidores online después de subir un resumen bancario y darme cuenta de que no sabía a dónde iba. imageToPdf convierte en el navegador, así que el archivo nunca sale del dispositivo. Edita, tacha, marca y ordena páginas sin backend.
 
 Con esa inquietud en mente construí mi propia solución y aproveché
 para poner en práctica un principio clave: **el diseño de sistemas
@@ -168,12 +163,9 @@ conexión para nada.
 
 ## Qué conservaría y qué cambiaría
 
-A veces, la mejor arquitectura no es la que añade más capas o
-microservicios, sino la que tiene la valentía de **eliminarlos**
-cuando el caso de uso lo permite. imageToPdf demuestra que un
-convertidor con edición, redacción, watermarks y control de páginas
-no necesita más que HTML5 nativo y una librería cliente de PDF —
-cero bytes transferidos, cero infraestructura, cero mantenimiento.
+Lo hice después de subir un resumen bancario a un convertidor que no conocía. Los archivos no salen del navegador: HTML5 y una librería de PDF en el cliente hacen el trabajo, sin servidor que mantener.
+
+Quitar el backend fue la funcionalidad. Cada edición, tachado y marca de agua funciona porque la página nunca le pide permiso a un servidor.
 
 ¿Querés probarlo o leer el código fuente?
 
@@ -185,3 +177,4 @@ cero bytes transferidos, cero infraestructura, cero mantenimiento.
 Si estás evaluando si tu caso de uso realmente necesita un backend
 (o querés hablar de YAGNI y simplificación agresiva de stacks),
 escribime sin compromiso
+

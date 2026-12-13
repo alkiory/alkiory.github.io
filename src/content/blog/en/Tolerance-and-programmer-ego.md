@@ -10,8 +10,7 @@ tags:
 - Team culture
 - Leadership
 ---
-
-Collaboration is essential for software teams, but two forces quietly decide whether that collaboration actually works: how much tolerance the workplace tolerates for difference — of opinion, of background, of working style — and how the programmer's ego behaves when it's challenged. Neither is a "soft" topic. Both show up in delivery metrics.
+I have watched a good design die because the loudest person in the room would not be questioned. I have also watched a team ship fast because disagreement was cheap. The difference was never raw talent.
 
 ## What Tolerance Actually Means Here
 
@@ -46,7 +45,7 @@ The evidence points to structural fixes over personality fixes:
 
 ## Where This Gets Hard
 
-There's a genuine tension worth naming: tolerance without standards becomes mediocrity, and confidence without humility becomes arrogance. The goal isn't to remove ego or disagreement — it's to keep both pointed at the *problem* instead of at the *person*. A team that argues hard about designs and then ships without grudges is exactly the balance this is about.
+I try to attack the design and leave the person alone, and I expect the same in return. A team that can disagree in the morning and review each other's code after lunch is not soft. It is fast.
 
 ## Sources & Further Reading
 
@@ -54,3 +53,4 @@ There's a genuine tension worth naming: tolerance without standards becomes medi
 - [Amy Edmondson — The Fearless Organization](https://amycedmondson.com/the-fearless-organization/)
 - [DORA — State of DevOps research](https://dora.dev/research/)
 - [Accelerate — The Science of Lean Software and DevOps (IT Revolution)](https://itrevolution.com/product/accelerate/)
+

@@ -12,7 +12,7 @@ tags:
 - Inteligencia artificial
 ---
 
-**RPI** — por sus siglas en inglés, **Research, Plan, Implement** (investigar, planificar, implementar) — es un framework de tres fases para trabajar con asistentes de programación por IA. En lugar de pedirle a la IA que "construya una funcionalidad" y cruzar los dedos, obligas al trabajo a pasar por dos puntos de control antes de escribir una sola línea de código. La idea es sencilla: darle a la IA una tarea estructurada, validar su resultado en cada etapa y solo entonces dejar que escriba código.
+La primera vez que dejé que un asistente de IA escribiera una funcionalidad de punta a punta, el código se veía bien y el diseño estaba mal. RPI es cómo freno eso sin perder velocidad: investigar, planificar, implementar, con un checkpoint antes de cada salto.
 
 El resultado es un flujo que cambia un poco de velocidad por mucha más fiabilidad. Menos librerías alucinadas, menos "scope creep" y código que pasa sus propias pruebas a la primera — casi siempre.
 
@@ -132,7 +132,7 @@ Esa es la ganancia de las tareas atómicas: el propio archivo de plan se convirt
 
 RPI forma parte de un cambio más amplio en cómo los equipos usan la IA. La pregunta ya no es "¿puede la IA escribir código?" sino "¿cómo la dirigimos hacia resultados fiables?". Frameworks como este responden haciendo auditable el trabajo de la IA: cada fase produce un artefacto, cada artefacto se puntúa y la persona revisa las decisiones importantes.
 
-No es una bala de plata, y no es la herramienta adecuada para todas las tareas. Pero para el trabajo complejo de varios archivos donde los asistentes de programación son más útiles — y más propensos a descarrilarse — poner un poco de estructura delante del modelo se paga rápido.
+Uso RPI en cambios de varios archivos donde un error se paga caro, y lo salteo para un arreglo de una línea. Los checkpoints son el punto: cuestan minutos y ahorran la tarde que gastaría deshaciendo un error seguro.
 
 ### Fuentes y lecturas recomendadas
 
@@ -143,3 +143,5 @@ No es una bala de plata, y no es la herramienta adecuada para todas las tareas. 
 - [Betta Tech — 4 Patrones Agénticos que deberías conocer](https://www.youtube.com/watch?v=RBzGXBYa0Lg)
 - [HumanLayer — 12-Factor Agents (Dex Horthy)](https://www.youtube.com/watch?v=8kMaTybvDUw)
 - [YC Root Access — Advanced Context Engineering for Agents](https://www.youtube.com/watch?v=IS_y40zY-hc)
+
+

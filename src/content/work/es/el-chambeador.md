@@ -13,7 +13,7 @@ repo: "https://github.com/alkiory/elChambeador"
 demo: "https://elchambeador-landing.vercel.app/"
 ---
 
-**elChambeador** nació de una necesidad cotidiana: trabajo muchas horas solo en casa y quería tener un gato compañero en el escritorio mientras programo. Es una aplicación de escritorio multiplataforma que renderiza una escena SVG interactiva (`CatDeskScene`) capaz de reaccionar en tiempo real a la actividad global de teclado y ratón mientras alterna conductas autónomas en reposo. Como ese acompañante permanece abierto toda la jornada junto a mis herramientas de desarrollo, necesitaba reducir al mínimo el peso del binario y el consumo del sistema, motivo por el cual elegí **Tauri v2 + Rust** frente a Electron y **Preact + SVG + animejs** frente a un bucle 3D continuo en Three.js.
+Trabajo muchas horas solo en casa y quería un gato en el escritorio mientras programo. elChambeador es ese gato: una escena SVG que reacciona al teclado y al mouse y se entretiene sola cuando paro. Como queda abierto todo el día, Tauri v2 con Rust y Preact con SVG ganaron a Electron y a un bucle continuo de Three.js.
 
 ## El problema y las restricciones reales
 
@@ -89,9 +89,9 @@ Para medir el impacto real tras las optimizaciones de rendimiento en Windows, ej
 
 ## Qué conservaría y qué cambiaría
 
-**elChambeador** demuestra que elegir las herramientas adecuadas desde el inicio marca la diferencia en aplicaciones de escritorio que conviven todo el día con el usuario: delegar la captura global de eventos a **Rust** y el renderizado a **SVG con `animejs**` dentro de **Tauri v2** basta para distribuir instaladores nativos de **2 a 5 MB** sin arrastrar un motor Chromium completo.
+Quería un gato en el escritorio, no otra ventana pidiendo atención. elChambeador queda abierto todo el día porque casi no cuesta: Rust escucha la entrada, SVG dibuja la escena y el instalador se queda entre 2 y 5 MB.
 
-Las decisiones técnicas —cero cuentas, cero dependencias en la nube y cinemática vectorial bajo demanda— nacieron de una regla simple: una mascota de compañía debe sumar calidez al escritorio sin competir por los recursos de tu entorno de trabajo.
+Volvería a elegir lo mismo. La restricción que lo definió es simple: un compañero debe sumar calidez sin competir por la máquina con la que trabajo.
 
 ¿Quieres leer el código fuente o probarlo en tu propio escritorio?
 
@@ -107,3 +107,4 @@ Las decisiones técnicas —cero cuentas, cero dependencias en la nube y cinemá
 * [Anime.js — Motor de animación en JavaScript](https://animejs.com/)
 * [Preact — Alternativa ligera de 3 kB a React](https://preactjs.com/)
 * [rdev — Crate de Rust para escucha global de eventos](https://docs.rs/rdev/latest/rdev/)
+

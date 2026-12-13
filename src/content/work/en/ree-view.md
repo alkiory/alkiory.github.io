@@ -24,15 +24,9 @@ tags:
   - Tailwind CSS
   - recharts
 ---
-
 ## Why I built it
 
-Goal: turn the **public REE (`apidatos`) API** into a visualizer that
-answers the questions a curious reader of the Spanish grid actually
-asks — *where is the electricity coming from right now, how much are
-we importing from Portugal, what share of the mix is renewable this
-week, how is demand trending this month* — without forcing that reader
-to scrape endpoints or write a single line of code.
+The Spanish grid publishes its data, but reading it raw is a chore. Ree View turns the public REE API into charts that answer the questions I actually had: where the electricity comes from, how much comes from Portugal, and how renewable the mix is this week.
 
 Ree View is built on top of the open endpoints REE publishes:
 generation by technology, system demand, international exchanges at
@@ -225,17 +219,9 @@ never blocks on the public API.
 
 ## What I'd keep, what I'd change
 
-Ree View shows that a public, real-time data source can power a
-production-shaped data product without taking on any cloud
-dependencies: one NestJS graph in front of REE, one MongoDB
-collection acting as a cache, one Vite SPA reading the contract, and
-one Compose file holding them together.
+I built Ree View because the Spanish grid data was public and still hard to read. One GraphQL contract, one MongoDB cache and one Compose file keep the API from becoming the bottleneck, and the charts stay honest to the source.
 
-The architectural decisions — GraphQL as the single contract, a
-read-through cache with TTL, a throttler on the resolver layer, and a
-Compose healthcheck-pinned stack — were driven less by novelty than
-by the simple rule that *the public REE API should not feel like the
-bottleneck of the visualization*.
+If I extended it, I would keep the contract and replace the cache before I touched the UI. The shape of the data is the part that survived every redesign.
 
 If you are weighing a frontend this size against a split architecture, the team
 side is in [People over stack](/en/blog/people-over-stack/), and the module

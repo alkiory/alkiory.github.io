@@ -10,8 +10,7 @@ tags:
 - desarrollo consciente
 - hábitos laborales
 ---
-
-El otro día me topé con una imagen curiosa: alguien con **tres pantallas**.
+Tres pantallas parecen una configuración productiva. En la práctica, cada una invita a cambiar de tarea, y el cambio es lo que me cuesta la hora. Aprendí a confiar más en una sola pantalla que en la ocupada.
 
 * En una, corría un animé.
 * En otra, había una terminal abierta con código ejecutándose.
@@ -57,10 +56,11 @@ No se trata de eliminar toda multitarea, sino de identificar cuándo realmente n
 
 No estás solo. Todos caemos en la trampa de "estar ocupados" sin ser efectivos. Pero cada vez que eliges hacer **menos, pero mejor**, estás entrenando tu mente para lo que realmente importa.
 
-La productividad no es cuántas pestañas tienes abiertas, sino cuánta atención eres capaz de sostener.
+Ahora mido el día por lo que terminé, no por lo ocupado que pareció. Una pestaña, una tarea, una hora por vez es más lento en el momento y más rápido el viernes. Ese es todo el truco, y todavía lo practico.
 
 ## Fuentes y lecturas adicionales
 
 - [Monsell (2003) — Task switching, Trends in Cognitive Sciences](https://www.sciencedirect.com/science/article/abs/pii/S1364661303000287)
 - [American Psychological Association — Multitasking: Switching costs](https://www.apa.org/topics/research/multitasking)
 - [Ophir, Nass & Wagner (2009) — Cognitive control in media multitaskers, PNAS](https://www.pnas.org/doi/10.1073/pnas.0903620106)
+

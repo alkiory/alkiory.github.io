@@ -23,14 +23,9 @@ tags:
   - Material 3
   - OfflineFirst
 ---
-
 ## Por qué lo construí
 
-Objetivo: responder las preguntas que de verdad se le hacen a un
-vehículo — *¿cuánto llevo gastado en combustible?, ¿cuánto me está
-costando cada kilómetro?, ¿cuándo toca el próximo servicio?, ¿cómo
-viene mi consumo este mes?* — desde el teléfono, sin crear una
-cuenta, sin conexión y sin que nadie más vea los datos.
+Quería el combustible, el costo por kilómetro y el próximo servicio de mi auto en el teléfono, sin cuenta ni servidor. Vehicle Manager es esa app: Kotlin, Compose, Room y Clean Architecture, sin conexión, con los datos en el dispositivo.
 
 Arrancó como una herramienta para uso personal: el nombre
 ("Vehicle Manager") es deliberadamente genérico porque nació para
@@ -224,18 +219,9 @@ issues y PRs de los amigos que probaron la idea.
 
 ## Qué conservaría y qué cambiaría
 
-Vehicle Manager demuestra que una app de "uso personal" no
-necesita volverse un producto con backend para ser útil para
-otras personas: una Clean Architecture con `core/` y `feature/`,
-Room como única fuente de verdad, WorkManager para lo que debe
-sobrevivir reinicios y una landing estática en Vercel para
-distribuir el APK son suficientes para publicar algo que la gente
-instala y sigue usando.
+La hice para mi propio auto y la publiqué cuando amigos pidieron el APK. Sin cuenta, sin servidor, Room como única fuente de verdad y un backup JSON legible: los datos se quedan en el teléfono.
 
-Las decisiones — cero cuentas, cero servidores, esquemas de Room
-versionados, backup en JSON legible — nacieron de la regla simple
-de que *los datos de tu vehículo son tuyos y deberían caber en tu
-teléfono sin pedirle permiso a nadie*.
+El próximo cambio sería un mejor export, no un backend. La app funciona porque nunca pide una conexión que no necesita.
 
 ¿Querés leer el código fuente o probarla en tu propio coche?
 
@@ -248,3 +234,4 @@ Si estás montando tu propia app Android offline-first con Kotlin,
 Compose y Clean Architecture, o quieres charlar sobre el trade-off
 entre "sin backend" y sincronización multi-dispositivo, escribime
 sin compromiso
+

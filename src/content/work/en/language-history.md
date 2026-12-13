@@ -19,12 +19,9 @@ tags:
   - Data Visualization
   - Firebase
 ---
-
 ## Why I built it
 
-Language History — *La Historia de Nuestra Voz* — is an interactive
-atlas built around a simple question: **how can a complex story about
-language, movement and culture become understandable at a glance?**
+Language History began with a question I could not answer with a chart: how do you show language, movement and culture in one glance? The atlas is my attempt to tell that story with a globe, filters and animated routes, without flattening it into a timeline.
 
 Instead of presenting the material as a long timeline or a wall of
 text, the project places the story on a navigable 3D Earth. The globe
@@ -181,7 +178,7 @@ records.
 
 ## Explore the Project
 
-Want to explore the atlas first or inspect how the globe is built?
+I built the atlas so the filters, routes and panels could be seen working together; the repository is where the data model and the globe live. Open the live version first, then read the source.
 
 - **[Open the live Language History atlas](https://languagehistoryalkiory.web.app/)**
 - **[Read the source on GitHub](https://github.com/alkiory/languageHistory)**
@@ -196,3 +193,4 @@ visualization or adapt the educational model to another dataset.
 If you are turning a timeline, map or research dataset into an engaging
 web experience and want to talk about the boundary between domain data,
 accessible UI and WebGL visualization, feel free to reach out
+

@@ -10,10 +10,9 @@ tags:
 - frontend
 - productividad
 ---
-
 ## Depurar como un profesional: Anulaciones de contenido y encabezados en DevTools
 
-Cuando pensamos en la depuración, la mayoría de los desarrolladores se imaginan `console.log()` o puntos de interrupción. Pero hay una técnica menos conocida y muy poderosa: las **Anulaciones (Overrides) de contenido y encabezados en DevTools**.
+Antes reiniciaba el backend cada vez que necesitaba una respuesta fallida. Ahora anulo el archivo o el encabezado en DevTools, recargo y sigo trabajando. Es el cambio más chico que hizo agradable la depuración.
 
 ## ¿Qué es?
 
@@ -69,7 +68,7 @@ Para realizar un seguimiento de todos tus cambios locales, abre el panel **Chang
 
 Las **anulaciones en DevTools** convierten tu navegador en un laboratorio de pruebas local. Optimizan el ciclo de *probar-fallar-ajustar*, reducen la dependencia del *backend* y te permiten simular escenarios del mundo real que de otro modo serían difíciles de reproducir.
 
-Más que un simple truco de depuración, es un **impulsor de la productividad y un acelerador del aprendizaje para desarrolladores**.
+Abro Overrides antes que el gestor de incidencias. Una respuesta simulada en el navegador contesta en un minuto la pregunta de si falla el frontend o la API, y pruebo los caminos feos sin esperar al servidor.
 
 ## Fuentes
 
@@ -77,3 +76,4 @@ Más que un simple truco de depuración, es un **impulsor de la productividad y 
 * [DevTools Tips: Override and mock network responses](https://developer.chrome.com/blog/devtools-tips-34)
 * [Local Overrides in Chrome Dev Tools](https://m.youtube.com/watch?v=PT6xsr_AUQ0&pp=ygUUI3NldGVsZW1lbnRvdmVycmlkZXM%3D)
 * [Override Network Response (zenn.dev)](https://zenn.dev/ikuma/articles/override-network-response) Fuente de las imágenes y parte del contenido de este artículo.
+

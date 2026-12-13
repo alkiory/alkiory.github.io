@@ -9,8 +9,7 @@ tags:
 - Recruitment
 - Engineering Mindset
 ---
-
-Los procesos de selección suelen terminar en un silencio total, incluso después de que los reclutadores prometan cosas como "te llamaremos en tres días". Este **ghosting corporativo** genera un desequilibrio injusto: los candidatos dedican horas a preparar entrevistas, resolver pruebas prácticas y ajustar sus agendas, mientras que las empresas tratan las respuestas a los candidatos como una tarea secundaria de poca importancia. Para proteger tu tranquilidad y mantener tu ritmo, necesitas separar tu valor personal de los resultados de las entrevistas y tratar cada postulación como un proceso incierto que nunca debe pausar tu vida.
+Esperé tres semanas una respuesta que un reclutador había prometido en tres días. El ghosting corporativo no es un fracaso personal; es un fracaso del proceso. Así dejé de dejar que marque el ritmo de mi vida.
 
 Adoptar esta mentalidad protege tu energía diaria de la incertidumbre. Implica dejar de lado expectativas ideales sobre un puesto específico y aceptar una realidad dura: incluso en procesos prometedores, existe aproximadamente un **60/40 de probabilidad** entre recibir comentarios reales o encontrarse con un silencio absoluto.
 
@@ -74,7 +73,7 @@ En este caso, el candidato invirtió 8 horas basándose en promesas claras. La d
 
 ## Recuperar el control de tu carrera
 
-El ghosting corporativo refleja fallos de organización dentro de las empresas, no tu valor como profesional. Al tratar las postulaciones de trabajo como tareas en segundo plano que no deben congelar tu día a día, proteges tu tiempo y mantienes el control sobre tu desarrollo profesional.
+Ahora aplico, me preparo y vuelvo a mi vida hasta que alguien responda. El silencio habla de su proceso, no de mi valor, y dejé de permitir que una llamada prometida me ordene la semana.
 
 ## Sources & Further Reading
 

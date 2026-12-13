@@ -205,6 +205,7 @@ export const es: typeof en = {
     {
       period: 'Ago 2024 — Feb 2025',
       title: 'Desarrollador Frontend Senior',
+      company: 'Exelia',
       summary:
         'Frontend React/TypeScript con flujos de datos en tiempo real; +25% de eficiencia con React Query y mayor fiabilidad con supervisión PM2.',
       points: [
@@ -216,6 +217,7 @@ export const es: typeof en = {
     {
       period: 'Ene 2024 — Jul 2024',
       title: 'Desarrollador Frontend Senior',
+      company: 'Bchange',
       summary:
         'Liderazgo frontend con React/TypeScript en AWS; +15% de satisfacción de usuarios y +25% de fiabilidad, usando IA generativa para entregar más rápido.',
       points: [

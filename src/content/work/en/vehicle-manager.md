@@ -23,14 +23,9 @@ tags:
   - Material 3
   - OfflineFirst
 ---
-
 ## Why I built it
 
-Goal: answer the questions a vehicle actually gets asked — *how
-much have I spent on fuel, what is every kilometer costing me,
-when is the next service due, how does my consumption look this
-month?* — from the phone, with no account, no connection, and
-without anybody else seeing the data.
+I wanted my car's fuel, cost per kilometre and next service on my phone, without an account or a server. Vehicle Manager is that app: Kotlin, Compose, Room and Clean Architecture, fully offline, with the data staying on the device.
 
 It started as a tool for personal use: the name ("Vehicle
 Manager") is deliberately generic because it was built to solve my
@@ -217,17 +212,9 @@ PRs from the friends who tried the idea.
 
 ## What I'd keep, what I'd change
 
-Vehicle Manager shows that a "personal use" app does not have to
-become a backend-backed product to be useful to other people: a
-Clean Architecture with `core/` and `feature/`, Room as the single
-source of truth, WorkManager for whatever must survive reboots and
-a static landing page on Vercel to ship the APK are enough to
-publish something people install and keep using.
+I built this for my own car, then published it when friends asked for the APK. No account, no server, Room as the only source of truth and a readable JSON backup: the data stays on the phone, where it belongs.
 
-The decisions — zero accounts, zero servers, versioned Room
-schemas, a readable JSON backup — came from the simple rule that
-*your vehicle's data is yours and should fit on your phone
-without asking anyone's permission*.
+The next change I would make is a better export, not a backend. The app works because it never asks for a connection it does not need.
 
 Want to read the source or try it on your own car?
 
@@ -240,3 +227,4 @@ If you are building your own offline-first Android app with
 Kotlin, Compose and Clean Architecture, or want to talk through
 the "no backend" versus multi-device sync trade-off, feel free to
 reach out
+

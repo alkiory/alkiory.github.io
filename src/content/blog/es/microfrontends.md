@@ -11,8 +11,7 @@ tags:
 - vite
 - pnpm
 ---
-
-Los **microfrontends** permiten dividir una aplicación frontend monolítica en módulos independientes. Esto significa que cada equipo puede trabajar aisladamente en su fragmento, como si vieran su parte del código reflejada en pantalla. Esta aproximación habilita despliegues independientes y una notable flexibilidad tecnológica: por ejemplo, un equipo podría reescribir su microfrontend en un nuevo *framework* sin bloquear al resto.
+Vi a un equipo quedar bloqueado un mes porque un despliegue tenía que llevar el código de todos. Los microfrontends son una respuesta, no la respuesta. Así elijo entre Webpack Module Federation, Vite y PNPM workspaces, y así decido cuándo no dividir.
 
 Sin embargo, la elección de la arquitectura no se basa solo en la velocidad de compilación. Hay que considerar la interoperabilidad, el despliegue, el mantenimiento y, crucialmente, la experiencia de desarrollo. Herramientas como Vite destacan por ciclos de desarrollo muy rápidos, mientras que Webpack (Module Federation) ofrece un control más granular, lo que resulta crítico en entornos empresariales complejos. No hay una “bala de plata”: cada enfoque tiene fortalezas y limitaciones según el contexto.
 
@@ -169,12 +168,7 @@ Mantener una UI/UX coherente es un gran desafío cuando múltiples equipos traba
 
 En definitiva, **no existe una bala de plata**. La arquitectura elegida debe responder a las necesidades de las personas y del producto. Cada tecnología es un medio al servicio del equipo. Lo importante es evaluar reflexivamente los pros y contras técnicos (velocidad, despliegue, mantenimiento, compatibilidad) y decidir en función del caso real, complementando esa decisión con estrategias sólidas para la comunicación, gestión de estado y consistencia entre los módulos.
 
-Si estás decidiendo entre un frontend dividido y una sola aplicación desplegable,
-el lado de equipos de esa decisión está en
-[Las personas antes que el stack](/es/blog/people-over-stack/). Si lo que
-necesitás es la forma del código, la nota sobre
-[patrones de diseño en TypeScript](/es/blog/Desmitificando-los-Patrones-de-Diseno/)
-cubre los tres modismos que asume este artículo.
+Si dudás entre dividir el frontend o mantener un solo despliegue, empezá por el equipo: [Las personas antes que el stack](/es/blog/people-over-stack/). Si necesitás la forma del código, [patrones de diseño en TypeScript](/es/blog/Desmitificando-los-Patrones-de-Diseno/) cubre los modismos que asume este artículo. No dividiría antes de que los límites sean reales.
 
 ## Lo que leí después
 
@@ -187,3 +181,4 @@ cubre los tres modismos que asume este artículo.
 - [Plugin de Module Federation para Vite](https://github.com/originjs/vite-plugin-federation) — el plugin de la comunidad que lo emula.
 - [Guía de Vite](https://vite.dev/guide/) y [workspaces de pnpm](https://pnpm.io/workspaces) — el lado monorepo.
 - [Team Topologies](https://teamtopologies.com/) — límites de equipo y carga cognitiva.
+

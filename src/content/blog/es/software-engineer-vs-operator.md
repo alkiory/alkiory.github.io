@@ -11,10 +11,9 @@ tags:
 - productividad
 - industria 4.0
 ---
-
 ## Dos mundos, una misma misión
 
-Uno diseña código. El otro ensambla piezas. A primera vista, parecen profesiones opuestas. Pero si observamos bajo la superficie, encontramos una verdad poderosa: **ambos son diseñadores de eficiencia.**
+Aprendí más sobre eficiencia en un piso de fábrica que en la mayoría de las revisiones de código. El operario que ajustó una línea y el desarrollador que quitó una consulta resuelven el mismo problema, y casi nunca hablan entre ellos.
 
 En la era de la **Industria 4.0**, la tecnología ha transformado la manufactura, y la colaboración entre el mundo digital y el físico se ha vuelto fundamental para la productividad y la innovación. Boston Consulting Group estimó que la Industria 4.0 podría aportar ganancias de eficiencia significativas solo a la manufactura alemana, impulsadas por la integración del software en la producción física ([BCG, 2015](https://www.bcg.com/publications/2015/industry-4-future-of-productivity-growth-manufacturing-industries)).
 
@@ -70,7 +69,7 @@ La simbiosis entre el ingenio del software y la experiencia del operario es cruc
 
 La próxima vez que escribas una función, pregúntate: *¿a qué operario impacta esto en el mundo real?* Y si trabajas en un piso de fábrica: *¿quién está detrás del software que uso a diario?*
 
-Comparte este artículo con alguien que trabaje en el "otro mundo". Conversemos más entre ambos.
+Cada función que escribo termina en las manos de alguien, en una pantalla o en un piso de fábrica. Intento recordarlo antes de dar un diseño por terminado, y le pregunto al operario qué le hace hacer la pantalla. Esa pregunta cambió más código que cualquier benchmark.
 
 ## Fuentes y lecturas adicionales
 
@@ -79,3 +78,4 @@ Comparte este artículo con alguien que trabaje en el "otro mundo". Conversemos 
 - [Deloitte Insights — Industry 4.0 overview](https://www.deloitte.com/us/en/insights/industry/manufacturing-industrial-products/industry-4-0/overview.html)
 - Jeffrey K. Liker — *The Toyota Way* (McGraw-Hill) — sobre eficiencia en manufactura y mejora continua (Kaizen)
 - Experiencia de primera mano integrando PLCs y sistemas SCADA en entornos industriales
+

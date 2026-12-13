@@ -18,12 +18,7 @@ tags:
 - Arquitectura
 - Código Limpio
 ---
-
-Los patrones de diseño son soluciones reutilizables a problemas recurrentes. En
-JavaScript y TypeScript el mismo patrón puede verse irreconocible de una fuente a
-otra: closures en vez de clases, módulos en vez de imports, tipado dinámico en
-vez de interfaces. Los tres que más uso son **Singleton**, **Observer** y
-**Factory**, y cada uno queda más pequeño acá que en su versión de manual.
+Tengo tres patrones en la cabeza cuando escribo JavaScript: Singleton, Observer y Factory. En este lenguaje se ven más chicos que en el manual, y los uso por razones que el manual no menciona.
 
 Esta nota los muestra en su modismo JS/TS y los cruza con tres hábitos a los que
 vuelvo siempre — nombres, tamaño y responsabilidad única — sin usar un patrón
@@ -240,9 +235,4 @@ tres de las formas más comunes del problema mismo.
 
 ## Dónde aparecen estos patrones
 
-Los patrones describen la forma del código. La arquitectura describe cómo se
-despliega ese código y quién lo posee — otra decisión, y más difícil. Escribí
-sobre el lado de equipos y despliegue en
-[Microfrontends con Webpack, Vite y PNPM Workspaces](/es/blog/microfrontends/),
-y sobre por qué la herramienta llega después de las restricciones del equipo en
-[Las personas antes que el stack](/es/blog/people-over-stack/).
+Trato estos tres patrones como vocabulario, no como reglas. El lado de equipos está en [Microfrontends con Webpack, Vite y PNPM Workspaces](/es/blog/microfrontends/), y la razón por la que la herramienta llega después está en [Las personas antes que el stack](/es/blog/people-over-stack/).

@@ -17,18 +17,17 @@ tags:
   - PWA
   - HexagonalArchitecture
 ---
-
 ## Why I built it
 
-Goal: Allow users to easily manage their personal finances from any device, visualizing key metrics and spending patterns.
+I built BudgetGenius to answer a question I had about my own spending: where does the month go? It became a full-stack app with Google sign-in, a monthly dashboard, categories and a PWA, on a stack I could explain to another developer.
 ### What it does
 
-Google sign-up and login (OAuth2).
-Dashboard with a monthly summary.
-Breakdown of expenses by category.
-Transaction management (create, edit, delete).
-Responsive UX with support for app installation (PWA).
-Interactive charts for visual insights.
+- Google sign-up and login (OAuth2).
+- Dashboard with a monthly summary.
+- Breakdown of expenses by category.
+- Transaction management (create, edit, delete).
+- Responsive UX with support for app installation (PWA).
+- Interactive charts for visual insights.
 
 ## Architecture: Hexagonal (Ports & Adapters)
 
@@ -120,31 +119,32 @@ Replaced Vercel to centralize on a platform offering better browser integration.
 
 An ExpenseCategories component was included with real-time visualization of:
 
-Total expenses
-Most expensive category
-Percentage distribution with colors and tooltips These metrics come from a single overviewService.getBreakdownByCategory() service, reused across multiple views, adhering to the DRY principle.
+- Total expenses
+- Most expensive category
+- Percentage distribution with colors and tooltips
+
+These metrics come from a single overviewService.getBreakdownByCategory() service, reused across multiple views, adhering to the DRY principle.
 
 ## Where it stands today
 
- Functional MVP deployed
-
- Users can authenticate and use the app
-
- Complete Infrastructure: DB, backend, frontend, and OAuth
-
- Solid foundation to continue scaling to premium features
+- Functional MVP deployed
+- Users can authenticate and use the app
+- Complete Infrastructure: DB, backend, frontend, and OAuth
+- Solid foundation to continue scaling to premium features
 
 ## Next Steps
 
-Full offline support (background transactions)
-Push notifications with Firebase
-Premium subscriptions and payment gateway
-Financial data export (CSV, PDF)
+- Full offline support (background transactions)
+- Push notifications with Firebase
+- Premium subscriptions and payment gateway
+- Financial data export (CSV, PDF)
 
 ## What I'd keep, what I'd change
 
-BudgetGenius demonstrates how it's possible to build a functional, robust, and modern app with open-source tools, good practices, and long-term architectural decisions.
-We hope this experience serves as a guide for your next MVP, startup, or learning project.
+BudgetGenius is where I proved the boring stack could still ship something useful. Google sign-in, a monthly dashboard, categories, transactions and a PWA, all with open-source tools and decisions I would defend a year later.
+
+If you are building your first MVP, take the architecture and leave the feature list. The parts worth copying are the boundaries between modules, not the number of screens.
+
 Want to explore the code or contribute?
 
 - Live demo [Budget Genius IA](https://budgetgeniusia.web.app)
@@ -154,3 +154,4 @@ Want to explore the code or contribute?
 ### Interested in building something similar?
 
 Follow us on LinkedIn or contact us to collaborate
+

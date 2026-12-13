@@ -9,10 +9,9 @@ tags:
 - Daily
 - Communication
 ---
-
 ## Comprender y prevenir el burnout: estrategias para gestionar el estrés en el trabajo remoto
 
-El **burnout** es un estado de agotamiento físico, emocional y mental causado por el estrés prolongado. Puede afectar significativamente la productividad, la satisfacción laboral y el bienestar general. Con el auge del trabajo remoto, prevenir y gestionar el burnout se ha vuelto más crucial que nunca, particularmente para los programadores que a menudo enfrentan altas exigencias y plazos ajustados. Este artículo explorará cómo reconocer, prevenir y manejar el burnout con calma, con consejos prácticos para gestionar el estrés en trabajos de programación remotos.
+Tuve semanas en las que no entregué nada y dormí mal, y las llamé deadline. Era burnout. Esto es lo que me ayudó a verlo antes y lo que sigo haciendo para que no vuelva.
 
 ## Reconociendo el Burnout
 
@@ -97,7 +96,7 @@ Los trabajos de programación remotos presentan desafíos únicos, pero con el e
 
 ## Resumen
 
-El burnout es un problema grave que puede afectar a cualquiera, especialmente en el exigente campo del desarrollo de software y en entornos de trabajo remoto. Al reconocer los signos del burnout, implementar medidas preventivas y abordarlo con calma cuando ocurre, puedes mantener tu bienestar y productividad. Recuerda que cuidarse no solo es beneficioso para ti, sino también esencial para tu efectividad general y éxito en el lugar de trabajo.
+Ahora trato el sueño, las pausas y la hora de corte como parte del trabajo, no como un premio. Cuando veo las señales tempranas en mí, las digo en voz alta. Esa conversación sale más barata que cualquier recuperación.
 
 -----
 
@@ -107,3 +106,4 @@ El burnout es un problema grave que puede afectar a cualquiera, especialmente en
 2. [Organización Mundial de la Salud: El "burn-out" un "fenómeno ocupacional": Clasificación Internacional de Enfermedades](https://www.who.int/es/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases)
 3. [Harvard Business Review: Cómo evitar el burnout en un entorno de trabajo remoto](https://hbr.org/2020/04/how-to-avoid-wfh-burnout)
 4. [Harvard Business Review: 6 causas del burnout y cómo evitarlas](https://hbr.org/2019/07/6-causes-of-burnout-and-how-to-avoid-them)
+

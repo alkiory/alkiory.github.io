@@ -9,8 +9,7 @@ tags:
 - Recruitment
 - Engineering Mindset
 ---
-
-Job selection processes often end in complete silence, even after recruiters make explicit promises like "we will call you in three days." This **corporate ghosting** creates an unfair imbalance: candidates spend hours preparing for interviews, solving practical tests, and adjusting their schedules, while companies treat candidate updates as a low-priority task. To protect your peace of mind and keep moving forward, you need to detach your self-worth from recruitment results and treat every job application as an uncertain process that should never pause your life.
+I have waited three weeks for a callback that a recruiter promised in three days. Corporate ghosting is not a personal failure; it is a process failure. This is how I stopped letting it set the pace of my life.
 
 Adopting this mindset protects your daily energy from constant uncertainty. It means letting go of ideal expectations about a specific position and accepting a hard reality: even in promising processes, there is roughly a **60/40 chance** between receiving real feedback and getting total silence.
 
@@ -74,7 +73,7 @@ In this case, the candidate invested 8 hours based on clear promises. The breakd
 
 ## Taking Back Control of Your Career
 
-Corporate ghosting reflects poor organization inside companies, not your value as a professional. By treating job applications as background tasks that should not freeze your routine, you protect your energy from corporate inefficiency and stay in control of your career path.
+I keep a simple rule now: apply, prepare, then go back to my life until someone answers. Silence tells me about their process, not my worth, and I have stopped letting a promised call set my week.
 
 ## Sources & Further Reading
 

@@ -10,8 +10,7 @@ tags:
 - frontend
 - productivity
 ---
-
-When we think about debugging, most developers picture `console.log()` or breakpoints. But there's a lesser-known, highly powerful technique: **Content & Headers Overrides in DevTools**.
+I used to restart the backend every time I needed a failed response. Now I override the file or the header in DevTools, reload, and keep working. It is the smallest change that made debugging pleasant.
 
 ## What is it?
 
@@ -66,7 +65,7 @@ Once configured, you can start overriding content.
 
 **Overrides in DevTools** turn your browser into a local testing lab. They streamline the *test–fail–adjust* cycle, reduce backend dependency, and allow you to simulate real-world scenarios that would otherwise be difficult to reproduce.
 
-More than just a debugging trick, it's a **productivity booster and a developer learning accelerator**.
+I open Overrides before I open the issue tracker now. A mocked response in the browser answers most "is this the frontend or the API?" questions in a minute, and I test the ugly paths without waiting for a server.
 
 ## References
 
@@ -74,3 +73,4 @@ More than just a debugging trick, it's a **productivity booster and a developer 
 - [DevTools Tips: Override and mock network responses](https://developer.chrome.com/blog/devtools-tips-34)
 - [Local Overrides in Chrome Dev Tools](https://m.youtube.com/watch?v=PT6xsr_AUQ0&pp=ygUUI3NldGVsZW1lbnRvdmVycmlkZXM%3D)
 - [Override Network Response (zenn.dev)](https://zenn.dev/ikuma/articles/override-network-response) Source of the images and some content in this article.
+

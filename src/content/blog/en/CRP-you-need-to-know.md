@@ -11,10 +11,9 @@ tags:
 - CSS
 - DOM
 ---
-
 ## What the critical rendering path actually is
 
-The **Critical Rendering Path (CRP)** is a key concept in web performance optimization, focusing on how browsers convert HTML, CSS, and JavaScript into pixels on a screen. Understanding the CRP helps developers optimize their websites for faster load times and better user experiences. In this article, we’ll explore the CRP in detail, explain its components, and provide practical tips and resources for optimization.
+The first time a page took two seconds to show text, I blamed the framework. The browser was doing work I had never counted: HTML, CSS and JavaScript, in an order it does not let me skip. I check this path first now, before I touch a bundle.
 
 ## What is the Critical Rendering Path?
 
@@ -178,6 +177,7 @@ Understanding and optimizing the Critical Rendering Path is essential for enhanc
 8. [WebPageTest](https://www.webpagetest.org/)
 9. [Critical GitHub Repository](https://github.com/addyosmani/critical)
 
-These resources provide in-depth information on CRP and tools for optimizing web performance.
+I keep four tools within reach: Lighthouse for a first pass, PageSpeed Insights for field data, WebPageTest when I need the waterfall, and Critical when I inline CSS by hand. They turn a vague "the page feels slow" into something I can fix and measure again.
 
 *Together, we build better code!*
+

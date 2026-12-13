@@ -15,9 +15,9 @@ tags:
 
 ---
 
-**Microfrontends** allow a monolithic frontend application to be split into independent modules. This means that each team can work in isolation on their fragment, as if they were looking at their part of the code reflected on the screen. This approach enables independent deployments and remarkable technological flexibility: for example, a team could rewrite their microfrontend in a new *framework* without blocking the rest.
+I have seen a team blocked for a month because one deploy had to ship everyone's code. Microfrontends are one answer, not the answer. Here is how I choose between Webpack Module Federation, Vite and PNPM workspaces, and when I would not split at all.
 
-However, the choice of architecture is not based solely on compilation speed. Interoperability, deployment, maintenance, and, crucially, the developer experience must be considered. Tools like Vite stand out for very fast development cycles, while Webpack (Module Federation) offers more granular control, which is critical in complex enterprise environments. There is no “silver bullet”: each approach has strengths and limitations depending on the context.
+This means each team can work in isolation on its fragment, as if the code they own were reflected on the screen. Independent deploys and real technology flexibility come with it: a team can rewrite its microfrontend in a new *framework* without blocking the rest.
 
 ## Webpack Module Federation
 
@@ -172,11 +172,7 @@ Maintaining a consistent UI/UX is a major challenge when multiple teams work on 
 
 Ultimately, **there is no silver bullet**. The chosen architecture must respond to the needs of the people and the product. Each technology is a means to serve the team. The important thing is to thoughtfully evaluate the technical pros and cons (speed, deployment, maintenance, compatibility) and decide based on the real case, complementing that decision with solid strategies for communication, state management, and consistency between modules.
 
-If you are deciding between a split frontend and a single deployable app, the
-team side of that decision is in [People over stack](/en/blog/people-over-stack/).
-If what you need is the shape of the code itself, the note on
-[design patterns in TypeScript](/en/blog/design-patterns-javascript-typescript/)
-covers the three idioms this article assumes.
+If you are deciding between a split frontend and one deployable app, start with the team: [People over stack](/en/blog/people-over-stack/). If you need the shape of the code, [design patterns in TypeScript](/en/blog/design-patterns-javascript-typescript/) covers the idioms this article assumes. I would not split before the boundaries are real.
 
 ## What I read next
 
@@ -189,3 +185,5 @@ covers the three idioms this article assumes.
 - [Module Federation plugin for Vite](https://github.com/originjs/vite-plugin-federation) — the community plugin that emulates it.
 - [Vite guide](https://vite.dev/guide/) and [pnpm workspaces](https://pnpm.io/workspaces) — the monorepo side.
 - [Team Topologies](https://teamtopologies.com/) — team boundaries and cognitive load.
+
+

@@ -11,8 +11,7 @@ tags:
 - Comunicación
 - Blog
 ---
-
-JavaScript es un lenguaje versátil y potente que se ha convertido en un pilar del desarrollo web moderno. Su ecosistema es vasto, con una gran cantidad de frameworks y librerías que han revolucionado la forma en que los desarrolladores construyen aplicaciones. En este artículo, exploraremos algunos de los frameworks y librerías de JavaScript más populares, y discutiremos cómo influyen en el desarrollo de software.
+Empecé proyectos en React, Angular y Vue, y la discusión sobre cuál es mejor arrancó antes del primer componente. Lo que realmente hago con cada uno es más acotado de lo que sugiere internet. Acá está dónde gana su lugar en mi trabajo.
 
 ## Frameworks y Librerías Populares de JavaScript
 
@@ -76,7 +75,7 @@ Con el advenimiento de frameworks como Node.js, JavaScript se ha convertido en u
 
 Los frameworks y librerías de JavaScript han influido profundamente en el desarrollo de software al proporcionar herramientas y patrones que mejoran la productividad, el rendimiento y la escalabilidad. Ya sea que estés construyendo un pequeño proyecto personal o una gran aplicación empresarial, el uso de estos frameworks y librerías puede ayudarte a alcanzar tus objetivos de desarrollo de manera más eficiente.
 
-A medida que el ecosistema de JavaScript continúa evolucionando, mantenerse informado sobre las últimas tendencias y avances asegurará que puedas aprovechar al máximo estas potentes herramientas en tus proyectos de desarrollo.
+Sigo eligiendo React primero, Angular cuando el equipo quiere reglas, Vue para interfaces chicas y Node cuando un solo lenguaje tiene que cubrir los dos extremos. El framework importa menos que la razón por la que lo elegí.
 
 ## Fuentes y lecturas adicionales
 
@@ -84,3 +83,4 @@ A medida que el ecosistema de JavaScript continúa evolucionando, mantenerse inf
 2. [Documentación Oficial de Angular](https://angular.dev/)
 3. [Documentación Oficial de Vue.js](https://es.vuejs.org/guide/introduction.html)
 4. [Documentación Oficial de Node.js](https://nodejs.org/docs/latest/api/)
+

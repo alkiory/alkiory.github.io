@@ -10,10 +10,9 @@ tags:
 - rest
 - developer-life
 ---
-
 ## Pause as a strategy
 
-In a world where everything moves at sprint speed, rest can seem like a luxury — or even a threat to productivity. But during a critical development phase of **BudgetGenius** I hit a saturation point and had to rethink how I worked.
+I hit a wall during BudgetGenius and called it a discipline problem. It was not. I started taking real pauses, and the work got better. This is what I changed.
 
 That's when I learned something counterintuitive: **pausing with intention is also building.** And it turns out the research backs that up.
 
@@ -47,7 +46,7 @@ The benefits — restored mental energy, better clarity, protection against burn
 
 ## Actionable conclusion
 
-Rest isn't an escape. It's an investment. Next time your mind starts to fragment, try this:
+I plan the pause before the crash now, not after it. A day without code every ten days, a short note after a hard week, and a team that knows why I am away: that is the system that keeps me shipping. Try one of them this week.
 
 - Schedule one no-code day every 10 days.
 - Write a short reflection after a high-pressure week.
@@ -66,3 +65,4 @@ What if your best commit today is… to pause?
 - [Sonnentag (2014) — Exhaustion and lack of psychological detachment from work](https://pubmed.ncbi.nlm.nih.gov/24635737/)
 - Alex Soojung-Kim Pang — *Rest: Why You Get More Done When You Work Less* ([Basic Books](https://www.basicbooks.com/titles/alex-soojung-kim-pang/rest/9781541604834/))
 - [Stefan Sagmeister — The Power of Time Off (TED)](https://www.ted.com/talks/stefan_sagmeister_the_power_of_time_off)
+

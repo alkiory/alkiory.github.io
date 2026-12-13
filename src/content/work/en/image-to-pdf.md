@@ -18,14 +18,9 @@ tags:
   - VanillaJS
   - ClientSide
 ---
-
 ## Why I built it
 
-Have you ever uploaded a photo of your ID or a bank statement to an
-online "Image to PDF" converter? Most of us have, but the reality is
-uncomfortable: we don't know which servers the files end up on,
-whether temporary copies get stored, or how anonymous those services
-really are.
+I stopped using online image-to-PDF converters after I uploaded a bank statement and realised I had no idea where it went. imageToPdf does the conversion in the browser, so the file never leaves the device. It edits, redacts, watermarks and orders pages without a backend.
 
 With that concern in mind, I built my own solution and used it to
 put a key principle into practice: **system design strictly driven
@@ -166,12 +161,9 @@ all.
 
 ## What I'd keep, what I'd change
 
-Sometimes the best architecture is not the one that adds more layers
-or microservices, but the one brave enough to **remove them** when
-the use case allows it. imageToPdf proves that a converter with
-editing, redaction, watermarks, and page control needs nothing more
-than native HTML5 and a client-side PDF library — zero bytes
-transferred, zero infrastructure, zero maintenance.
+I built this after uploading a bank statement to a converter I did not trust. The files never leave the browser: HTML5 and a client-side PDF library do the work, with no server to maintain.
+
+Removing the backend was the feature. Every edit, redaction and watermark works because the page never has to ask a server for permission.
 
 Want to try it or read the source code?
 
@@ -183,3 +175,4 @@ Want to try it or read the source code?
 If you are evaluating whether your use case really needs a backend
 (or want to talk about YAGNI and aggressive stack simplification),
 feel free to reach out
+

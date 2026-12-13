@@ -19,14 +19,9 @@ tags:
   - Observability
   - SingleBinary
 ---
-
 ## Why I built it
 
-Goal: give a home lab host a single page that answers the four
-questions I keep asking it — *is the host alive, is the network
-alive, are my containers healthy, what am I actually running* — and
-nothing more than that. No historical graphs, no alerts, no agent
-fleet.
+I kept asking my home lab the same four questions: is the host alive, is the network up, are the containers healthy, and what am I actually running? hm-dashboard is one page that answers them and nothing else. No history, no alerts, no agent fleet.
 
 ### What it does
 
@@ -209,16 +204,9 @@ the binary byte-for-byte against the vendored lockfile.
 
 ## What I'd keep, what I'd change
 
-hm-dashboard proves you can self-host a single page that covers
-the four questions a home lab actually gets asked, with one Go
-binary, no SPA, no database, and a Docker-as-optional contract
-that holds even when Docker is the very thing being monitored.
+I built hm-dashboard for my own rack, so every choice answers a question I actually ask at 2 a.m. One Go binary, an atomic snapshot and read-only handlers mean a dead container looks like a dead container, not a broken page.
 
-The architectural choices — single goroutine for data collection,
-atomic snapshot swap, read-only HTTP handlers, vanilla JS
-front-end, behind a TCP socket proxy — were driven less by
-novelty than by the simple rule that *the card that goes blank
-when Docker hiccups is exactly the card you needed most*.
+The Docker-optional contract is the part I would keep. It is also the part I would explain first to anyone copying this design.
 
 Want to read the source or run it on your own home lab?
 
@@ -229,3 +217,4 @@ Want to read the source or run it on your own home lab?
 If you are spinning up your own home lab dashboard and want to
 talk about the poller-only-writer contract or the Compose label
 convention, feel free to reach out
+

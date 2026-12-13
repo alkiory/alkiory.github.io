@@ -11,7 +11,7 @@ tags:
   - Firebase
 ---
 
-## Project Overview
+## Why I built it
 
 Goal: a small real-time chat that proves you can ship a
 production-shaped web application in a single sitting using
@@ -27,7 +27,7 @@ backend. The intended outcome was *not* feature depth; it was
 to internalize the deploy loop and the auth flow so that the
 next project could start a step further along.
 
-Current features:
+### What it does
 
 - Google sign-in via Firebase Authentication — one click, no
  password stored anywhere, no email verification flow.
@@ -76,9 +76,9 @@ This shape lets us:
  re-deploying from the same source — Hosting builds a hashed
  asset bundle and serves it from a CDN by path.
 
-## Technologies Used
+## The stack, piece by piece
 
- Frontend (React)
+### Frontend (React)
 
 - **React** as the view layer — functional and class components
  mixed, with state managed locally per component.
@@ -91,7 +91,7 @@ This shape lets us:
 - A thin **CSS** layer (no framework era-appropriate) for
  spacing, the input bar and the avatar bubble.
 
- Backend (Firebase, fully managed)
+### Backend (Firebase, fully managed)
 
 - **Firebase Authentication** with the **Google** sign-in
  provider — no passwords stored, one-click login.
@@ -109,9 +109,9 @@ This shape lets us:
 - **firebase-tools** as the CLI for `firebase init`,
  `firebase deploy` and `firebase serve`.
 
-## Key Technical Decisions
+## Decisions that shaped the build
 
- 1. Google Sign-In as the only auth path
+### Google Sign-In as the only auth path
 
 The whole point of this project was to remove the parts of
 "building a chat" that are not the chat: password storage,
@@ -120,7 +120,7 @@ the Google provider collapses all of that into one button and
 comes back with a display name and avatar URL that the UI can
 consume directly.
 
- 2. Realtime Database instead of Firestore
+### Realtime Database instead of Firestore
 
 In late 2019 the Realtime Database was the lowest-friction
 choice for a one-file demo: JSON-shaped, no schema, no
@@ -131,7 +131,7 @@ document-shaped security rules) was acceptable for a demo and
 would only matter once the data model outgrew the chat use
 case.
 
- 3. Firebase Hosting over a custom CDN
+### Firebase Hosting over a custom CDN
 
 Firebase Hosting gave us HTTPS, a custom domain hookup, a
 predictable deploy loop and preview channels on the same
@@ -140,7 +140,7 @@ For a project this small, the operations cost of any other
 hosting choice would have dwarfed the time saved writing the
 code.
 
-## Current Outcome
+## Where it stands today
 
  The public demo was live at <https://chat-react-c9d77.web.app>,
 served from Firebase Hosting with HTTPS. *(The demo channel is
@@ -157,7 +157,7 @@ other within the round-trip of the WebSocket push.
  Source open for anyone to fork as a starting point — the
 readme points at the repo and the live demo in three lines.
 
-## Conclusion
+## What I'd keep, what I'd change
 
 This is the smallest "chat you can ship in a sitting" that
 still looks like a real product: real auth, real persistence,

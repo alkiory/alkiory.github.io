@@ -24,16 +24,9 @@ tags:
   - Tailwind CSS
   - recharts
 ---
-
 ## Por qué lo construí
 
-Objetivo: tomar la **API pública de REE (`apidatos`)** y convertirla en
-un visualizador que responda las preguntas que de verdad se le hacen a
-la red eléctrica española — *¿de dónde viene la electricidad ahora
-mismo?, ¿cuánto estamos importando de Portugal?, ¿qué cuota renovable
-tiene la mezcla esta semana?, ¿cómo viene la demanda este mes?* — sin
-obligar a quien pregunta a tirar requests manualmente ni a escribir una
-sola línea de código.
+La red eléctrica española publica sus datos, pero leerlos en crudo es un trabajo. Ree View convierte la API pública de REE en gráficas que responden lo que yo me preguntaba: de dónde viene la electricidad, cuánto llega de Portugal y qué cuota renovable tiene la mezcla esta semana.
 
 Ree View se apoya en los endpoints abiertos que REE publica:
 generación por tecnología, demanda del sistema, intercambios
@@ -236,17 +229,9 @@ loop de UI nunca se bloquea esperando a la API pública.
 
 ## Qué conservaría y qué cambiaría
 
-Ree View demuestra que una fuente de datos pública en tiempo real
-puede alimentar un producto de datos con forma de producción sin
-sumar ninguna dependencia cloud: un grafo NestJS frente a REE, una
-colección de MongoDB haciendo de caché, una SPA de Vite leyendo el
-contrato, y un archivo Compose sosteniéndolos juntos.
+Hice Ree View porque los datos de la red española eran públicos y aun así difíciles de leer. Un contrato GraphQL, una caché en MongoDB y un archivo Compose evitan que la API se vuelva el cuello de botella, y las gráficas se mantienen fieles a la fuente.
 
-Las decisiones arquitectónicas — GraphQL como único contrato, caché
-read-through con TTL, throttler sobre la capa de resolvers, y un
-stack con healthchecks pineados en Compose — arrancaron menos de la
-novedad que de la regla simple de que *la API pública de REE no
-debería sentirse como el cuello de botella de la visualización*.
+Si lo extendiera, conservaría el contrato y cambiaría la caché antes de tocar la interfaz. La forma de los datos sobrevivió a cada rediseño.
 
 Si estás comparando un frontend de este tamaño con una arquitectura dividida,
 el lado de equipos está en [Las personas antes que el stack](/es/blog/people-over-stack/),
@@ -259,3 +244,4 @@ credenciales de la API de REE?
 - [Repositorio](https://github.com/alkiory/ree-view/)
 
 - [Demo en vivo](https://alkiory.github.io/ree-view/)
+

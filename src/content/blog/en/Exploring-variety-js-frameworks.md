@@ -12,8 +12,7 @@ tags:
 - Communication
 - Blog
 ---
-
-JavaScript is a versatile and powerful language that has become a cornerstone of modern web development. Its ecosystem is vast, with a plethora of frameworks and libraries that have revolutionized the way developers build applications. In this article, we will explore some of the most popular JavaScript frameworks and libraries, and discuss how they influence software development.
+I have started projects in React, Angular and Vue, and the argument about which one is best started before the first component. What I actually use each one for is narrower than the internet suggests. Here is where each one earns its place in my work.
 
 ## Popular JavaScript Frameworks and Libraries
 
@@ -77,7 +76,7 @@ With the advent of frameworks like Node.js, JavaScript has become a language tha
 
 JavaScript frameworks and libraries have profoundly influenced software development by providing tools and patterns that enhance productivity, performance, and scalability. Whether you are building a small personal project or a large enterprise application, leveraging these frameworks and libraries can help you achieve your development goals more efficiently.
 
-As the JavaScript ecosystem continues to evolve, staying informed about the latest trends and advancements will ensure that you can take full advantage of these powerful tools in your development projects.
+I still reach for React first, Angular when a team wants rules, Vue for small interfaces, and Node when one language has to cover both ends. The framework matters less than the reason I picked it, and that reason should survive the next release.
 
 ## Sources & Further Reading
 
@@ -85,3 +84,4 @@ As the JavaScript ecosystem continues to evolve, staying informed about the late
 2. [Angular Official Documentation](https://angular.dev/)
 3. [Vue.js Official Documentation](https://vuejs.org/guide/introduction.html)
 4. [Node.js Official Documentation](https://nodejs.org/docs/latest/api/)
+

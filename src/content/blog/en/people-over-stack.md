@@ -10,8 +10,7 @@ tags:
 - team topologies
 - human engineering
 ---
-
-A stack won't save a project. Plenty of well-engineered systems have shipped nowhere because the team behind them couldn't agree on a direction. As developers we argue about frameworks, databases, and patterns constantly — but the evidence on what actually predicts delivery points somewhere else: the people and how they interact.
+I have never seen a stack rescue a project, and I have seen a modest one ship because the team argued well. The evidence I trust points at people, not tools.
 
 The quote that gets me every time is the same one that opens this article: *"The stack isn't the heart of the project. People are."* It sounds like a platitude. The research suggests it's closer to a measured fact.
 
@@ -63,7 +62,7 @@ You can act on this today, without a big initiative:
 - **Design the team, not just the architecture.** Sketch who talks to whom, not just which component calls which.
 - **Bias toward smaller coordination surfaces.** This is the practical payoff of Team Topologies: fewer people needing to sync = faster, less brittle delivery.
 
-Next time you start a project, run the stack conversation and the *team* conversation together. The first decides what you can build; the second decides whether you'll finish.
+I now ask about decision rights and psychological safety in the same meeting where we pick the database. The first answer tells me what we can build; the second tells me whether we will finish it.
 
 ## Sources & Further Reading
 
@@ -71,3 +70,4 @@ Next time you start a project, run the stack conversation and the *team* convers
 - [Team Topologies — team structure and cognitive load](https://teamtopologies.com/)
 - [DORA — State of DevOps research](https://dora.dev/research/)
 - [Accelerate — The Science of Lean Software and DevOps (IT Revolution)](https://itrevolution.com/product/accelerate/)
+

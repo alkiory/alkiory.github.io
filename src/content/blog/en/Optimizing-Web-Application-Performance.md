@@ -10,8 +10,7 @@ tags:
 - Performance
 - Rust
 ---
-
-[WebAssembly](https://webassembly.org/) (commonly `wasm`) is a binary instruction format designed to run near-native-speed code in the browser and, increasingly, on servers. Where JavaScript is interpreted or JIT-compiled at runtime, a wasm module is compiled ahead of time into a compact format the engine can validate and instantiate quickly.
+Most WebAssembly demos I see are games and image filters, which made it easy for me to ignore. The useful case is smaller: one hot, compute-heavy function that JavaScript handles badly. That is where wasm earns its place in an app like mine.
 
 The key performance win is predictable: wasm has a fixed, typed model and works on a linear memory that the engine can optimize aggressively, which is why it shines for compute-heavy work like image processing, cryptography, simulation, and math.
 
@@ -71,7 +70,7 @@ Wasm runs in a **sandbox** with no direct access to host resources — it can't 
 
 ## The Bottom Line
 
-WebAssembly is a real, well-supported tool, but it's *specific*. Don't bolt it on as a default. Add it to the few hot, compute-heavy, stable functions in your app, keep the rest in TypeScript, and you'll get the win without the tax.
+I reach for wasm only after a profile shows one function that cannot be made fast enough in JavaScript. When that happens, the module stays small and the boundary stays narrow. Every other case stays in TypeScript, and I sleep better.
 
 ## Sources & Further Reading
 
@@ -81,3 +80,4 @@ WebAssembly is a real, well-supported tool, but it's *specific*. Don't bolt it o
 - [W3C WebAssembly Core Specification](https://www.w3.org/TR/wasm-core-1/)
 - [wasm-pack documentation](https://rustwasm.github.io/docs/wasm-pack/)
 - [AssemblyScript — a TypeScript-like language that compiles to WebAssembly](https://www.assemblyscript.org/)
+

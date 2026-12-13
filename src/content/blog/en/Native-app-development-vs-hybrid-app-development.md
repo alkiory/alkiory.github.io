@@ -17,15 +17,9 @@ tags:
 - Practical
 - Decision matrix
 ---
-
 ## Native App Development vs. Hybrid App Development: A Decision Framework
 
-The debate between native and hybrid development has been ongoing for years, and
-both options have their own advantages and disadvantages. To choose well, it helps
-to stop asking "which is better?" and start asking **which problem you are solving**.
-A team shipping a single-platform MVP to iOS in eight weeks has a different answer
-than a team maintaining a long-lived enterprise app across iOS, Android, web, and
-desktop.
+I have picked native for one app and hybrid for another, and neither choice was about speed in the abstract. It was about an eight-week MVP in one case and a long-lived app across four platforms in the other. The decision framework below is how I make that call now.
 
 This article breaks down what each approach is *for* — not just what each one *is*
 — and gives a decision matrix you can map your project's profile against.
@@ -212,8 +206,4 @@ for a game or a real-time chart.
  matching web app on the same day matters. Accept that any "60fps fluid" UX bet
  has to be re-checked on real low-end Android.
 
-There is no universally correct answer. The cost of *picking wrong* is usually
-not the rewrite itself — it is the year of features you didn't ship while paying
-for code you don't need. A short spike on each approach (one week each, building
-the same to-do list) before the architecture lock-in is the cheapest insurance
-against that cost.
+My rule is a one-week spike on each approach before the architecture is locked. If both feel close, I pick the one the team can maintain without a specialist. The rewrite is rarely the expensive part; the year of features you did not ship is.

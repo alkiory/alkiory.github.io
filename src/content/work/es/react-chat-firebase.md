@@ -10,7 +10,7 @@ tags:
   - Firebase
 ---
 
-## Visión general del proyecto
+## Por qué lo construí
 
 Objetivo: un chat pequeño en tiempo real que demuestra que se
 puede llevar una aplicación web con forma de producto a
@@ -82,9 +82,9 @@ Esta forma nos permite:
  re-desplegando desde la misma fuente — Hosting construye un
  bundle con hash y lo sirve desde CDN por path.
 
-## Tecnologías utilizadas
+## El stack, pieza por pieza
 
- Frontend (React)
+### Frontend (React)
 
 - **React** como capa de vista — mezcla de componentes
  funcionales y de clase, con estado manejado localmente por
@@ -99,7 +99,7 @@ Esta forma nos permite:
  época) para spacing, la barra de input y la burbuja del
  avatar.
 
- Backend (Firebase, totalmente administrado)
+### Backend (Firebase, totalmente administrado)
 
 - **Firebase Authentication** con el proveedor de **Google**
  — sin passwords almacenados, login de un click.
@@ -118,9 +118,9 @@ Esta forma nos permite:
 - **firebase-tools** como CLI para `firebase init`,
  `firebase deploy` y `firebase serve`.
 
-## Decisiones técnicas clave
+## Decisiones que marcaron el build
 
- 1. Sign-in con Google como único camino de auth
+### Sign-in con Google como único camino de auth
 
 El punto entero del proyecto era sacar de en medio las partes
 de "armar un chat" que no son el chat: almacenamiento de
@@ -129,7 +129,7 @@ Authentication con el proveedor de Google colapsa todo eso en
 un único botón y vuelve con un display name y una URL de
 avatar que la UI puede consumir directo.
 
- 2. Realtime Database en lugar de Firestore
+### Realtime Database en lugar de Firestore
 
 A fines de 2019 la Realtime Database era la elección de menor
 fricción para un demo de un archivo: JSON-shaped, sin schema,
@@ -141,7 +141,7 @@ documento) era aceptable para un demo y sólo importaría
 cuando el modelo de datos le quedara chico al caso de uso
 del chat.
 
- 3. Firebase Hosting por encima de un CDN custom
+### Firebase Hosting por encima de un CDN custom
 
 Firebase Hosting nos dio HTTPS, enganche de dominio custom,
 un loop de deploy predecible y canales de preview sobre el
@@ -150,7 +150,7 @@ renovar. Para un proyecto tan chico, el costo de operaciones
 de cualquier otra opción de hosting hubiera eclipsado el
 tiempo ahorrado escribiendo el código.
 
-## Resultado actual
+## Dónde está hoy
 
  La demo pública estuvo en vivo en <https://chat-react-c9d77.web.app>,
 servida desde Firebase Hosting con HTTPS. *(El canal de demo está
@@ -169,7 +169,7 @@ WebSocket.
 partida — el readme apunta al repo y a la demo en vivo en
 tres líneas.
 
-## Conclusión
+## Qué conservaría y qué cambiaría
 
 Es el "chat que podés entregar en una sentada" más chico que
 igual parece un producto real: auth real, persistencia real,

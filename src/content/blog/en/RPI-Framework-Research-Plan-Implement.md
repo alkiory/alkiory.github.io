@@ -12,7 +12,7 @@ tags:
 - Software Development
 ---
 
-**RPI** — short for **Research, Plan, Implement** — is a three-phase framework for working with AI coding assistants. Instead of asking an AI to "build a feature" and hoping for the best, you force the work through two controlled checkpoints before any code is written. The idea is simple: give the AI a structured job, validate its output at each stage, and only then let it write code.
+The first time I let an AI assistant write a feature end to end, the code looked fine and the design was wrong. RPI is how I slow that down without losing the speed: research, plan, implement, with a checkpoint before each jump.
 
 The result is a workflow that trades a little speed for much better reliability. Fewer hallucinated libraries, less scope creep, and code that passes its own tests the first time — usually.
 
@@ -132,7 +132,7 @@ That's the payoff of the atomic tasks: the plan file itself became the progress 
 
 RPI is part of a wider shift in how teams use AI. The question is no longer "can the AI write code?" but "how do we direct it toward outcomes we can trust?" Frameworks like this one answer that by making the AI's work auditable: every phase produces an artifact, every artifact is scored, and the human reviews the important decisions.
 
-It isn't a silver bullet, and it isn't the right tool for every task. But for the complex, multi-file work where AI coding assistants are most useful — and most likely to go off the rails — putting a little structure in front of the model pays for itself quickly.
+I use RPI on multi-file changes where a wrong turn is expensive, and I skip it for a one-line fix. The checkpoints are the point: they cost minutes and save the afternoon I would spend undoing a confident mistake.
 
 ## Sources & Further Reading
 
@@ -142,3 +142,5 @@ It isn't a silver bullet, and it isn't the right tool for every task. But for th
 - [HumanLayer — 12-Factor Agents: Patterns of reliable LLM applications (Dex Horthy)](https://www.youtube.com/watch?v=8kMaTybvDUw)
 - [YC Root Access — Advanced Context Engineering for Agents](https://www.youtube.com/watch?v=IS_y40zY-hc)
 - [Microsoft HVE Core — Understanding the RPI Workflow](https://microsoft.github.io/hve-core/docs/rpi/)
+
+

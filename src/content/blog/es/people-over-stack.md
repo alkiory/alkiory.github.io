@@ -10,8 +10,7 @@ tags:
 - topología de equipos
 - ingeniería humana
 ---
-
-Un stack no salva un proyecto. Muchísimos sistemas bien diseñados no llegaron a ningún lado porque el equipo detrás no se ponía de acuerdo. Como desarrolladores discutimos todo el tiempo sobre frameworks, bases de datos y patrones — pero la evidencia sobre qué predice realmente la entrega apunta a otro lado: las personas y cómo interactúan.
+Nunca vi un stack salvar un proyecto, y vi uno modesto entregar porque el equipo discutía bien. La evidencia que confío apunta a las personas, no a las herramientas.
 
 La frase que siempre me vuelve a la cabeza es la misma con la que abre este artículo: *"El stack no es el corazón del proyecto. Las personas sí."* Suena a frase motivacional. La investigación sugiere que está más cerca de un hecho medido.
 
@@ -63,7 +62,7 @@ Puedes actuar hoy, sin una gran iniciativa:
 - **Diseña el equipo, no solo la arquitectura.** Esboza quién habla con quién, no solo qué componente llama a cuál.
 - **Redúcete a superficies de coordinación pequeñas.** Es el beneficio práctico de Team Topologies: menos gente sincronizando = entrega más rápida y menos frágil.
 
-La próxima vez que empieces un proyecto, lleva a cabo las conversaciones del stack y la del *equipo* a la vez. La primera decide qué puedes construir; la segunda, si vas a terminarlo.
+Ahora pregunto por las decisiones y la seguridad psicológica en la misma reunión en la que elegimos la base de datos. La primera respuesta dice qué podemos construir; la segunda, si vamos a terminarlo.
 
 ### Fuentes y lecturas recomendadas
 
@@ -71,3 +70,4 @@ La próxima vez que empieces un proyecto, lleva a cabo las conversaciones del st
 - [Team Topologies — estructura de equipo y carga cognitiva](https://teamtopologies.com/)
 - [DORA — Investigación State of DevOps](https://dora.dev/research/)
 - [Accelerate — The Science of Lean Software and DevOps (IT Revolution)](https://itrevolution.com/product/accelerate/)
+

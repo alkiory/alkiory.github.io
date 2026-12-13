@@ -11,10 +11,9 @@ tags:
 - Nextjs
 - next-intl
 ---
-
 ## Integrating Internationalization (i18n) into your Next.js Project with next-intl
 
-Internationalization, also known as i18n (short for "internationalization"), is a crucial aspect to reach global audiences in web application development. In this article, we will guide you through the process of integrating internationalization into your Next.js project using the `next-intl` library.
+The first time I shipped a Next.js app to Spanish-speaking users, every route still pointed at the English pages. I fixed it with `next-intl`, and this is the setup I keep copying into new projects.
 
 ## What is next-intl?
 
@@ -198,8 +197,7 @@ export default function Index() {
 
 ## Start Internationalizing your Next.js Application Today
 
-With these simple steps, you can easily add internationalization support to your Next.js project using `next-intl`. Now, your application will be ready to reach a global audience and provide a localized and personalized experience.
-Don't wait any longer and start internationalizing your application today!
+The setup is small: a locale segment in the route, a messages file per language, and a provider at the root. I do it on day one now, because adding translations after launch costs more than building the route for them.
 
 **Remember to follow the documentation for more details**
 
@@ -209,3 +207,4 @@ Don't wait any longer and start internationalizing your application today!
 - [next-intl — GitHub repository](https://github.com/amannn/next-intl)
 - [Next.js — Internationalization docs](https://nextjs.org/docs/app/building-your-application/internationalization)
 - [Next.js — GitHub repository](https://github.com/vercel/next.js)
+

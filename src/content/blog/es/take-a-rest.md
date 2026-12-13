@@ -10,10 +10,9 @@ tags:
 - descanso
 - developer-life
 ---
-
 ## Pausar como estrategia
 
-En un entorno donde todo se mueve a velocidad de sprint, el descanso puede parecer un lujo… o incluso una amenaza para la productividad. Pero durante una fase crítica del desarrollo de **BudgetGenius**, un punto de saturación me obligó a replantear cómo trabajaba.
+Toqué fondo durante BudgetGenius y lo llamé falta de disciplina. No lo era. Empecé a hacer pausas reales y el trabajo mejoró. Esto es lo que cambié.
 
 Ahí aprendí algo contraintuitivo: **parar con intención también es construir.** Y resulta que la investigación respalda esa idea.
 
@@ -47,7 +46,7 @@ Los beneficios — energía mental restaurada, mejor claridad, protección contr
 
 ## Conclusión accionable
 
-El descanso no es una fuga. Es una inversión. La próxima vez que sientas que tu mente se fragmenta, prueba esto:
+Ahora planeo la pausa antes del choque, no después. Un día sin código cada diez días, una nota corta después de una semana dura y un equipo que sabe por qué no estoy: ese es el sistema que me mantiene entregando. Probá una esta semana.
 
 - Programa un día sin código cada 10 días.
 - Escribe una reflexión corta después de una semana de alta presión.
@@ -66,3 +65,4 @@ El descanso no es una fuga. Es una inversión. La próxima vez que sientas que t
 - [Sonnentag (2014) — Exhaustion and lack of psychological detachment from work](https://pubmed.ncbi.nlm.nih.gov/24635737/)
 - Alex Soojung-Kim Pang — *Rest: Why You Get More Done When You Work Less* ([Basic Books](https://www.basicbooks.com/titles/alex-soojung-kim-pang/rest/9781541604834/))
 - [Stefan Sagmeister — The Power of Time Off (TED)](https://www.ted.com/talks/stefan_sagmeister_the_power_of_time_off)
+

@@ -10,8 +10,7 @@ tags:
 - mindful development
 - work habits
 ---
-
-The other day I came across a curious image: someone with **three screens**.
+Three screens look like a productivity setup. In practice, each one is an invitation to switch tasks, and switching is what costs me the hour. I have learned to trust the single screen more than the busy one.
 
 * On one, an anime was running.
 * On another, there was an open terminal with code executing.
@@ -57,10 +56,11 @@ It's not about eliminating all multitasking, but about identifying when it truly
 
 You're not alone. We all fall into the trap of "being busy" without being effective. But every time you choose to do **less, but better**, you are training your mind for what truly matters.
 
-Productivity isn't about how many tabs you have open, but how much attention you are capable of sustaining.
+I now measure a day by what I finished, not by how busy it looked. One tab, one task, one hour at a time is slower in the moment and faster by Friday. That is the whole trick, and I still practise it.
 
 ## Sources & Further Reading
 
 - [Monsell (2003) — Task switching, Trends in Cognitive Sciences](https://www.sciencedirect.com/science/article/abs/pii/S1364661303000287)
 - [American Psychological Association — Multitasking: Switching costs](https://www.apa.org/topics/research/multitasking)
 - [Ophir, Nass & Wagner (2009) — Cognitive control in media multitaskers, PNAS](https://www.pnas.org/doi/10.1073/pnas.0903620106)
+

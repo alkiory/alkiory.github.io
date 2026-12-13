@@ -18,16 +18,9 @@ tags:
 - Práctico
 - matriz de decisión
 ---
-
 ## Desarrollo de Aplicaciones Nativas vs. Híbridas: Un Marco de Decisión
 
-El debate entre el desarrollo de aplicaciones nativas y el de aplicaciones híbridas
-ha estado en curso durante años, y ambas opciones tienen sus propias ventajas y
-desventajas. Para elegir bien, ayuda dejar de preguntar "¿cuál es mejor?" y
-empezar a preguntar **qué problema estamos resolviendo**. Un equipo que envía un
-MVP single-platform a iOS en ocho semanas tiene una respuesta distinta a la de un
-equipo que mantiene una app empresarial de larga vida cruzando iOS, Android, web y
-desktop.
+Elegí nativo para una app e híbrido para otra, y ninguna decisión fue por velocidad en abstracto. En un caso era un MVP de ocho semanas; en el otro, una app de larga vida en cuatro plataformas. Este es el marco con el que decido ahora.
 
 Este artículo desglosa para qué sirve cada enfoque — no sólo qué es cada uno — y
 da una matriz de decisión contra la que podés mapear el perfil del proyecto.
@@ -222,8 +215,4 @@ tiempo real.
  enviar una web app que matchea en el mismo día importa. Aceptá que cualquier
  apuesta de UX "60fps fluido" hay que reverificarla en Android low-end real.
 
-No hay una respuesta universalmente correcta. El costo de *elegir mal*
-generalmente no es el rewrite en sí — es el año de features que no enviaste
-mientras pagabas por código que no necesitabas. Un spike chico en cada enfoque
-(una semana cada uno, construyendo la misma lista de tareas) antes del
-lock-in de arquitectura es el seguro más barato contra ese costo.
+Mi regla es un spike de una semana por enfoque antes de cerrar la arquitectura. Si los dos quedan cerca, elijo el que el equipo pueda mantener sin un especialista. El rewrite rara vez es caro; el año de features que no salieron, sí.
