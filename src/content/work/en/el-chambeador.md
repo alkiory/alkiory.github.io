@@ -15,7 +15,7 @@ demo: "https://elchambeador-landing.vercel.app/"
 
 **elChambeador** started from a simple personal need: I work long hours alone from home and wanted a cat companion on my desktop while coding. It is a cross-platform desktop application that renders an interactive SVG scene (`CatDeskScene`) reacting in real time to global keyboard and mouse activity while cycling through autonomous idle behaviors. Because this companion stays open all day alongside my development tools, keeping disk and system overhead minimal drove the core architectural decision to combine **Tauri v2 + Rust** instead of Electron, and **Preact + SVG + animejs** instead of a continuous 3D WebGL loop in Three.js.
 
-### The Problem and Real Constraints
+## The Problem and Real Constraints
 
 Desktop companion apps sit open in the background for eight or more hours alongside heavy development tools like IDEs, Docker containers, and browsers. Because the utility is ambient companionship rather than a primary work tool, any noticeable resource penalty or bloated installer leads to an immediate uninstall.
 
@@ -26,7 +26,7 @@ Engineering this behavior across Windows, macOS, and Linux introduced four stric
 - **Low-footprint rendering:** Animations must run smoothly on demand without spinning up a dedicated 3D rendering pipeline.
 - **Cross-platform packaging:** Automated builds must produce native installers for Windows, macOS (Apple Silicon and Intel), and Linux.
 
-### The Key Technical Decision and Rejected Alternatives
+## The Key Technical Decision and Rejected Alternatives
 
 To respect hardware limits while keeping a modern TypeScript UI workflow, I split the application into a native Rust system listener and an on-demand 2D SVG animation layer.
 
@@ -38,7 +38,7 @@ To respect hardware limits while keeping a modern TypeScript UI workflow, I spli
 
 The trade-off with Tauri v2 is relying on platform-specific WebViews (WebView2 on Windows, WKWebView on macOS, WebKitGTK on Linux). While this eliminates shipping a browser inside the installer, WebView2 still spawns a multi-process browser runtime in memory once launched.
 
-### Architecture and Data Flow
+## Architecture and Data Flow
 
 The runtime separates low-level OS event listening from UI state normalization and vector kinematics:
 
@@ -57,7 +57,7 @@ graph LR
 * **`src/components/CatDeskScene.tsx`:** Drives head and eye tracking toward the pointer, torso breathing, non-overlapping paw kinematics across keyboard and mouse, floating keycaps, adaptive tail speed based on typing cadence, direct petting interactions (closed eyes and animated hearts), and special key reactions (`Escape`, `Enter`, `Backspace`, `Space`). After 60 seconds of inactivity (`SLEEP_TIMEOUT_MS = 60000`), limbs rest and the character enters sleep mode until the next input event. Users can customize six coat variants (`siamese`, `white`, `black`, `orange`, `gray`, `calico`), keyboard themes, and scale.
 * **`src/utils/deskAudio.ts`:** Synthesizes optional mechanical keystroke and mouse click sound effects in sync with global input.
 
-### What Went Wrong and What I Learned
+## What Went Wrong and What I Learned
 
 Building transparent overlays with global input hooks and profiling the isolated process tree exposed three practical issues:
 
@@ -65,7 +65,7 @@ Building transparent overlays with global input hooks and profiling the isolated
 2. **Repetitive idle loops:** Triggering idle animations with `Math.random()` frequently repeated the same gesture twice in a row, breaking the illusion of an autonomous pet. Replacing pure randomness with a non-repeating shuffle bag across the seven idle behaviors (`lookAround`, `groom`, `blink`, `earTwitch`, `stretch`, `curiousTilt`, and `tailFlick`) made idle transitions feel noticeably more organic.
 3. **WebView2 rendering cost and animation loop tuning:** The initial isolated Windows profile showed an average 3.55% total system CPU usage (56.85% of a single logical core) and 503.6 MB of RAM. After optimizing rendering and animation updates, a second telemetry capture cut CPU consumption by **19.4%** (down to **2.86%** average) and trimmed idle memory down to **429.3 MB**.
 
-### Verifiable Results
+## Verifiable Results
 
 Automated GitHub Actions workflows compile and publish release binaries across all three desktop platforms. In release `v0.1.10` (commit `110881e`), native installer footprints remained compact:
 
@@ -87,7 +87,7 @@ To measure the actual impact after performance optimizations on Windows, I ran a
 | **Exclusive RAM** | **483.34 MB** average (median 484.94 MB; min. 429.28 MB / max. 515.24 MB) | Contained across **7 active processes** (`ElChambeador.exe` + *WebView2* workers), dropping to ~429 MB when idle. |
 | **Stability Under Load** | **±9.86 MB** RAM standard deviation | Zero memory leaks during continuous execution; brief CPU spikes align strictly with rapid typing and cursor bursts. |
 
-### Conclusion
+## Conclusion
 
 **elChambeador** proves that choosing the right primitives from day one matters for desktop apps that run all day alongside your workflow: delegating global input capture to **Rust** and rendering to **SVG with `animejs**` inside **Tauri v2** is enough to ship native **2–5 MB** installers without bundling a full Chromium runtime.
 
@@ -99,7 +99,7 @@ Want to read the source code or try it on your own desktop?
 * [Desktop application repository](https://github.com/alkiory/elChambeador)
 * [Compiled releases and binaries](https://www.google.com/search?q=https://github.com/alkiory/elChambeador/releases)
 
-#### Sources & Further Reading
+## Sources & Further Reading
 
 * [Alkiory — elChambeador Repository](https://github.com/alkiory/elChambeador)
 * [elChambeador — Official Landing Page](https://elchambeador-landing.vercel.app/)

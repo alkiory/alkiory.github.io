@@ -17,9 +17,8 @@
  *   - `npx playwright install chromium` once before the first run
  *
  * Usage:
- *   pnpm screenshots                # default: en pages, light + dark
+ *   pnpm screenshots                # default: en pages
  *   pnpm screenshots -- --locale=es # switch locale
- *   pnpm screenshots -- --theme=dark
  *
  * The script exits non-zero on any navigation/screenshot error so it
  * can be wired into CI as a guard for the README's image links.
@@ -31,7 +30,6 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const distDir = path.join(repoRoot, "dist");
 const outDir = path.join(repoRoot, "public", "screenshots");
 
 // CLI flag parsing (no extra deps)
@@ -41,13 +39,13 @@ const getFlag = (name, defaultValue) => {
   return match ? match.split("=").slice(1).join("=") : defaultValue;
 };
 const locale = getFlag("locale", "en");
-const theme = getFlag("theme", "light");
+const theme = getFlag("theme", "dark");
 const viewport = { width: 1200, height: 630 };
 
 const pages = [
-  { src: "home.svg", path: `/${locale}/` },
-  { src: "blog.svg", path: `/${locale}/blog/` },
-  { src: "portfolio.svg", path: `/${locale}/portfolio/` },
+  { src: "home.png", path: `/${locale}/`, scroll: 0 },
+  { src: "blog.png", path: `/${locale}/blog/`, scroll: 430 },
+  { src: "portfolio.png", path: `/${locale}/portfolio/`, scroll: 240 },
 ];
 
 /** `astro build` then `astro preview` on a fixed port so we don't have to
@@ -79,7 +77,7 @@ function preview() {
     const onLine = (chunk) => {
       const s = chunk.toString();
       process.stdout.write(`[preview] ${s}`);
-      if (s.includes("http://localhost:4322")) {
+      if (s.includes(":4322")) {
         child.stdout.off("data", onLine);
         resolve(child);
       }
@@ -116,12 +114,16 @@ async function capture() {
       }, theme);
       const tab = await ctx.newPage();
       await tab.goto(url, { waitUntil: "networkidle" });
-      // Give the JS that paints the nav/theme + lazy-loaded bg one beat.
-      await tab.waitForTimeout(400);
+      // Let the reveal, hero decode and fonts settle before the shot.
+      await tab.waitForTimeout(2600);
+      if (page.scroll) {
+        await tab.evaluate((y) => window.scrollTo(0, y), page.scroll);
+        await tab.waitForTimeout(1400);
+      }
 
-      const target = path.join(outDir, page.src.replace(/\.svg$/, ".png"));
+      const target = path.join(outDir, page.src);
       await tab.screenshot({ path: target, fullPage: false });
-      console.log(`✓ ${page.src.replace(/\.svg$/, ".png")} ← ${url}`);
+      console.log(`✓ ${page.src} ← ${url}`);
       await ctx.close();
     }
   } finally {
@@ -135,7 +137,10 @@ async function capture() {
   try {
     await capture();
   } finally {
+    // `astro preview` runs under a shell, so kill the tree and exit the
+    // CLI explicitly; otherwise the parent waits on the child's pipes.
     server.kill("SIGTERM");
+    process.exit(0);
   }
 })().catch((err) => {
   console.error(err);

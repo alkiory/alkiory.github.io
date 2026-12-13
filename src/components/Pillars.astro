@@ -1,0 +1,23 @@
+---
+import Reveal from './Reveal.astro'
+import RuneCard from './RuneCard.astro'
+import SectionHeading from './SectionHeading.astro'
+import type { Dictionary } from '../lib/content'
+
+const { pillars } = Astro.props as { pillars: Dictionary['pillars'] }
+---
+
+<section class="mx-auto max-w-6xl px-5 py-28 md:px-8">
+  <SectionHeading eyebrow={pillars.eyebrow} title={pillars.title} description={pillars.description} />
+  <div class="mt-14 grid gap-6 md:grid-cols-3">
+    {pillars.items.map((pillar, i) => (
+      <Reveal delay={i * 140}>
+        <RuneCard class="flex h-full flex-col gap-4 p-8">
+          <p class="font-serif text-sm uppercase tracking-[0.3em] text-accent">{pillar.school}</p>
+          <h3 class="font-serif text-2xl text-foreground">{pillar.title}</h3>
+          <p class="leading-relaxed text-muted-foreground">{pillar.body}</p>
+        </RuneCard>
+      </Reveal>
+    ))}
+  </div>
+</section>

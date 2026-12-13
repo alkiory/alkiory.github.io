@@ -1,7 +1,7 @@
 ---
 title: "Debugging Like a Pro: Content & Headers Overrides in DevTools"
 publishDate: 2025-09-10 00:00:00
-img: https://i.postimg.cc/Y9p6wsFT/unnamed.png
+img: ""
 img_alt: Example of Overrides in Chrome DevTools
 description: Learn how to use Content & Headers Overrides in Chrome DevTools to speed up debugging, simulate scenarios, and test fixes without touching the backend.
 tags:
@@ -10,8 +10,6 @@ tags:
 - frontend
 - productivity
 ---
-
-## Debugging Like a Pro: Content & Headers Overrides in DevTools
 
 When we think about debugging, most developers picture `console.log()` or breakpoints. But there's a lesser-known, highly powerful technique: **Content & Headers Overrides in DevTools**.
 
@@ -87,4 +85,4 @@ More than just a debugging trick, it's a **productivity booster and a developer 
 - [Chrome DevTools Overrides – official documentation](https://developer.chrome.com/docs/devtools/overrides)
 - [DevTools Tips: Override and mock network responses](https://developer.chrome.com/blog/devtools-tips-34)
 - [Local Overrides in Chrome Dev Tools](https://m.youtube.com/watch?v=PT6xsr_AUQ0&pp=ygUUI3NldGVsZW1lbnRvdmVycmlkZXM%3D)
-- [Override Network Response (zenn.dev)](https://zenn.dev/ikuma/articles/override-network-response)  Source of the images and some content in this article.
+- [Override Network Response (zenn.dev)](https://zenn.dev/ikuma/articles/override-network-response) Source of the images and some content in this article.

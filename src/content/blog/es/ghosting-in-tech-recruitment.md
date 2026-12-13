@@ -1,7 +1,7 @@
 ---
 title: "Ghosting corporativo: por qué los reclutadores desaparecen y cómo dejar de esperar respuestas"
 publishDate: 2026-11-01 00:00:00
-img: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3"
+img: ""
 img_alt: "Vista de cerca de una pantalla de portátil encendida en una habitación oscura que muestra líneas de salida de terminal no leídas y notificaciones pendientes."
 description: "Por qué los reclutadores y agencias se quedan en silencio tras promesas claras y cómo proteger tu tiempo y energía durante la búsqueda de empleo."
 tags:
@@ -14,26 +14,26 @@ Los procesos de selección suelen terminar en un silencio total, incluso despué
 
 Adoptar esta mentalidad protege tu energía diaria de la incertidumbre. Implica dejar de lado expectativas ideales sobre un puesto específico y aceptar una realidad dura: incluso en procesos prometedores, existe aproximadamente un **60/40 de probabilidad** entre recibir comentarios reales o encontrarse con un silencio absoluto.
 
-### Qué es realmente el ghosting corporativo
+## Qué es realmente el ghosting corporativo
 
 En el mundo laboral, el **ghosting** ocurre cuando un equipo de selección o una agencia interrumpe de repente toda comunicación sin dar explicación ni cerrar el proceso.
 
 Aunque se siente como un rechazo personal, el ghosting suele ser un problema de organización. Se debe a plataformas de selección saturadas, alta rotación de personal en reclutamiento y miedo de las empresas a tener problemas legales. Muchas empresas prefieren no dar explicaciones detalladas para evitar conflictos, convirtiendo sus canales de contratación en un pozo sin fondo donde la información entra pero nunca sale.
 
-### Por qué se rompe la comunicación en el proceso
+## Por qué se rompe la comunicación en el proceso
 
 Al trabajar con agencias de reclutamiento externas, es común escuchar: "nuestro cliente siempre responde a todos, para bien o para mal". En la práctica, esta promesa falla por tres razones principales:
 
-#### Incentivos económicos desalineados
+### Incentivos económicos desalineados
 Las agencias cobran solo cuando se contrata a un candidato. Una vez que el cliente elige a un finalista o congela la oferta de trabajo, los reclutadores se enfocan de inmediato en otras vacantes activas que sí pueden generar ingresos. Enviar correos de rechazo personalizados a quienes no continuaron no les aporta ningún beneficio económico.
 
-#### Falta de comunicación interna
+### Falta de comunicación interna
 Los reclutadores de las agencias dependen de los responsables de la empresa cliente para recibir valoraciones de las entrevistas. Cuando los responsables internos se retrasan en revisar los perfiles, los reclutadores se quedan sin respuestas. En lugar de admitir que no saben qué está pasando, muchos prefieren no responder.
 
-#### Filtros automáticos y revisión de antecedentes
+### Filtros automáticos y revisión de antecedentes
 La contratación moderna utiliza programas informáticos que filtran candidaturas y revisan antecedentes de forma automática. Datos recientes muestran que el 52% de las empresas revisa las redes sociales de los candidatos antes de contratar. Cuando un programa automático o una revisión detecta un detalle que no encaja, la postulación se archiva sin que nadie avise al candidato.
 
-### Por qué importa: cambiar la forma en que esperas respuestas
+## Por qué importa: cambiar la forma en que esperas respuestas
 
 Tratar las promesas verbales como compromisos seguros agota tu energía mental. Esperar una respuesta para una fecha concreta te mantiene revisando el correo constantemente en lugar de concentrarte en tu trabajo, tus estudios o tu rutina diaria.
 
@@ -44,7 +44,7 @@ Tratar las promesas verbales como compromisos seguros agota tu energía mental. 
 | Sufre desgaste mental revisando el correo varias veces al día | Pone una alarma en el calendario a 14 días y se olvida del tema hasta entonces |
 | Interpreta el silencio como un fallo o falta de capacidad personal | Entiende el silencio como un fallo de organización de la empresa |
 
-### Cómo aplicarlo: el protocolo de pausa de 2 semanas
+## Cómo aplicarlo: el protocolo de pausa de 2 semanas
 
 Cuando un proceso de selección se ponga lento o supere la fecha prometida, usa esta estrategia de cuatro pasos para proteger tu tiempo:
 
@@ -55,10 +55,9 @@ Cuando un proceso de selección se ponga lento o supere la fecha prometida, usa 
 
 **Chequeo de cordura.** Enviar correos todos los días resulta molesto para los reclutadores y aumenta tu ansiedad. Por otro lado, esperar indefinidamente a que respondan te da una falsa esperanza en un proceso que ya no existe.
 
-### Cadena típica de un silencio corporativo
+## Cadena típica de un silencio corporativo
 
 Así es como suele romperse un proceso en la práctica:
-
 
 ```
 
@@ -73,11 +72,11 @@ Así es como suele romperse un proceso en la práctica:
 
 En este caso, el candidato invirtió 8 horas basándose en promesas claras. La desconexión ocurrió cuando las prioridades internas de la empresa cambiaron, dejando al reclutador sin respuesta. Al no pausar tu vida en el Día 5, evitas perder 10 días esperando una contestación que tal vez nunca llegue.
 
-### Recuperar el control de tu carrera
+## Recuperar el control de tu carrera
 
 El ghosting corporativo refleja fallos de organización dentro de las empresas, no tu valor como profesional. Al tratar las postulaciones de trabajo como tareas en segundo plano que no deben congelar tu día a día, proteges tu tiempo y mantienes el control sobre tu desarrollo profesional.
 
-#### Sources & Further Reading
+## Sources & Further Reading
 
 - [InfoJobs — El 52% de las empresas consultan las redes sociales de los candidatos antes de contratarlos](https://nosotros.infojobs.net/el-52-de-las-empresas-consultan-las-redes-sociales-de-los-candidatos-antes-de-contratarlos/)
 - [LinkedIn News — Research Talent 2026](https://news.linkedin.com/2026/LinkedIn-Research-Talent-2026)

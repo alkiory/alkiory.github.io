@@ -1,0 +1,87 @@
+---
+import HumanText from './HumanText.astro'
+import Icon from './Icon.astro'
+import MagicCircle from './MagicCircle.astro'
+import Reveal from './Reveal.astro'
+import { SITE, type Dictionary } from '../lib/content'
+import { localePath, type Locale } from '../lib/i18n'
+
+interface Props {
+  hero: Dictionary['hero']
+  lang: Locale
+}
+
+const { hero, lang } = Astro.props as Props
+---
+
+<section class="relative flex min-h-svh items-center overflow-hidden pt-24">
+  <div class="absolute inset-0 -z-10">
+    <img
+      src="/images/hero-tower.png"
+      alt=""
+      class="absolute inset-0 h-full w-full object-cover object-right opacity-55"
+      fetchpriority="high"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/20"></div>
+    <div class="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-background to-transparent"></div>
+  </div>
+
+  <div class="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 md:px-8 lg:grid-cols-[1.25fr_1fr]">
+    <div class="flex flex-col gap-8">
+      <Reveal class="flex items-center gap-3">
+        <span class="h-px w-10 bg-primary/60" aria-hidden="true"></span>
+        <HumanText text={hero.role} class="font-serif text-sm uppercase tracking-[0.32em] text-primary" delay={200} />
+      </Reveal>
+
+      <h1 class="font-serif font-semibold leading-none text-foreground">
+        <span class="grid">
+          <span data-hero-layer class="col-start-1 row-start-1 flex flex-col gap-2">
+            <HumanText text={hero.first} class="text-6xl tracking-wide md:text-8xl" delay={350} />
+            <HumanText text={hero.last} class="text-6xl tracking-wide text-primary md:text-8xl" delay={700} />
+          </span>
+          <span data-hero-layer class="invisible col-start-1 row-start-1 flex flex-col gap-2">
+            <HumanText text="Alkiory" class="text-6xl tracking-wide text-primary md:text-8xl" />
+          </span>
+        </span>
+      </h1>
+
+      <Reveal delay={500}>
+        <p class="max-w-xl text-pretty text-xl leading-relaxed text-muted-foreground">{hero.intro}</p>
+      </Reveal>
+
+      <Reveal delay={700} class="flex flex-wrap items-center gap-4">
+        <a
+          href={localePath(lang, '/portfolio')}
+          class="group inline-flex items-center gap-3 rounded-full bg-primary px-6 py-3 font-serif text-sm font-semibold uppercase tracking-[0.24em] text-primary-foreground transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_32px_-4px_var(--primary)]"
+        >
+          {hero.primary}
+          <Icon name="arrow-right" class="size-4 transition-transform group-hover:translate-x-1" />
+        </a>
+        <a
+          href={`mailto:${SITE.email}`}
+          class="inline-flex items-center rounded-full border border-border px-6 py-3 font-serif text-sm uppercase tracking-[0.24em] text-foreground transition-[color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-primary hover:text-primary"
+        >
+          {hero.secondary}
+        </a>
+      </Reveal>
+
+      <Reveal delay={900}>
+        <dl class="flex flex-wrap gap-x-10 gap-y-4 border-t border-border pt-6">
+          {hero.stats.map((stat) => (
+            <div class="flex flex-col-reverse gap-1">
+              <dt class="text-sm text-muted-foreground">{stat.label}</dt>
+              <dd class="font-serif text-2xl text-foreground">{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
+    </div>
+
+    <Reveal delay={300} class="relative mx-auto hidden aspect-square w-full max-w-md lg:block">
+      <MagicCircle class="absolute inset-0 h-full w-full text-primary/40" />
+      <div class="animate-float absolute inset-[14%] overflow-hidden rounded-full border border-primary/30 shadow-[0_0_80px_-20px_var(--primary)]">
+        <img src="/images/alkiory-emblem.png" alt={hero.emblemAlt} class="h-full w-full object-cover" loading="eager" />
+      </div>
+    </Reveal>
+  </div>
+</section>

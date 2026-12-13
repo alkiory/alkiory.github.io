@@ -1,7 +1,7 @@
 ---
 title: "Ocupado vs Productivo: el mito de la multitarea"
 publishDate: 2025-08-06 00:00:00
-img: https://images.unsplash.com/photo-1553877522-43269d4ea984
+img: ""
 img_alt: Persona rodeada de pantallas y tareas superpuestas
 description: Una mirada honesta sobre la multitarea y su impacto en la productividad real desde la experiencia profesional y cotidiana.
 tags:
@@ -59,7 +59,7 @@ No estás solo. Todos caemos en la trampa de "estar ocupados" sin ser efectivos.
 
 La productividad no es cuántas pestañas tienes abiertas, sino cuánta atención eres capaz de sostener.
 
-#### Fuentes y lecturas adicionales
+## Fuentes y lecturas adicionales
 
 - [Monsell (2003) — Task switching, Trends in Cognitive Sciences](https://www.sciencedirect.com/science/article/abs/pii/S1364661303000287)
 - [American Psychological Association — Multitasking: Switching costs](https://www.apa.org/topics/research/multitasking)

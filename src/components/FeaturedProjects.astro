@@ -1,0 +1,40 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import Icon from './Icon.astro'
+import ProjectCard from './ProjectCard.astro'
+import Reveal from './Reveal.astro'
+import SectionHeading from './SectionHeading.astro'
+import type { Dictionary } from '../lib/content'
+import { localePath, type Locale } from '../lib/i18n'
+
+interface Props {
+  featured: Dictionary['featured']
+  projects: CollectionEntry<'work'>[]
+  card: Dictionary['card']
+  lang: Locale
+}
+
+const { featured, projects, card, lang } = Astro.props as Props
+---
+
+<section class="mx-auto max-w-6xl px-5 py-28 md:px-8">
+  <div class="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+    <SectionHeading eyebrow={featured.eyebrow} title={featured.title} />
+    <a
+      href={localePath(lang, '/portfolio')}
+      class="group inline-flex items-center gap-2 font-serif text-sm uppercase tracking-[0.28em] text-primary"
+    >
+      {featured.all}
+      <Icon name="arrow-right" class="size-4 transition-transform group-hover:translate-x-1" />
+    </a>
+  </div>
+  <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    {
+      projects.slice(0, 6).map((project, i) => (
+        <Reveal delay={(i % 3) * 120}>
+          <ProjectCard project={project} index={i} lang={lang} labels={card} />
+        </Reveal>
+      ))
+    }
+  </div>
+</section>

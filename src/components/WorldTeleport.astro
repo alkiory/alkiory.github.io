@@ -1,0 +1,44 @@
+---
+interface Props {
+  places: Record<string, string>
+  label: string
+}
+
+const { places, label } = Astro.props as Props
+---
+
+<div
+  class="pointer-events-none fixed inset-0 z-[200] hidden opacity-0 transition-opacity duration-300 data-[active=true]:opacity-100"
+  data-teleport
+  data-active="false"
+  data-places={JSON.stringify(places)}
+  data-label={label}
+  aria-hidden="true"
+>
+  <div class="absolute inset-0 bg-background/95 backdrop-blur-md"></div>
+  <div class="relative flex h-full flex-col items-center justify-center gap-8 px-6">
+    <div class="relative w-full max-w-3xl overflow-hidden rounded-lg border border-primary/30 shadow-[0_0_100px_-30px_var(--primary)]">
+      <img src="/images/world-map.webp" alt="" class="w-full opacity-75" />
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 h-full w-full overflow-visible">
+        <line
+          data-teleport-line
+          x1="0"
+          y1="0"
+          x2="0"
+          y2="0"
+          stroke="var(--primary)"
+          stroke-width="0.4"
+          stroke-dasharray="100"
+          stroke-dashoffset="100"
+          stroke-linecap="round"
+        >
+        </line>
+      </svg>
+      <span
+        data-teleport-marker
+        class="absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary shadow-[0_0_18px_6px_var(--primary)]"
+      ></span>
+    </div>
+    <p class="font-serif text-sm uppercase tracking-[0.3em] text-primary" data-teleport-label></p>
+  </div>
+</div>

@@ -2,21 +2,65 @@
 // @font-face auto-hospedadas (Public Sans / Rubik) — @tailwindcss/vite
 // procesa este import junto a global.css y las @font-face terminan en
 // el CSS final sin conexión a fonts.googleapis.com en runtime.
-import "../styles/fonts.css";
-import "../styles/global.css";
+import { translations, type Lang } from "../data/i18n";
 
 interface Props {
   title?: string | undefined;
   description?: string | undefined;
+  lang?: string | undefined;
+  type?: "website" | "article" | undefined;
+  published?: Date | undefined;
+  updated?: Date | undefined;
+  tags?: string[] | undefined;
+  image?: string | undefined;
+  imageAlt?: string | undefined;
+  alternates?: { lang: string; href: string }[] | undefined;
+  jsonLd?: Record<string, unknown>[] | undefined;
 }
 
 const {
   title = "Alkiory Dev: Personal Site",
   description = "The personal site of Alkiory Dev",
+  lang: rawLang = "en",
+  type = "website",
+  published,
+  updated,
+  tags = [],
+  image,
+  imageAlt,
+  alternates = [],
+  jsonLd = [],
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const socialImageURL = new URL('/assets/shirotaka_rudeus_456x648.webp', Astro.site);
+const lang = (rawLang === "es" ? "es" : "en") as Lang;
+const t = translations[lang];
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? "https://alkiory.com");
+const defaultImage = new URL(
+  "/images/alkiory-emblem.png",
+  Astro.site ?? "https://alkiory.com",
+);
+const imageURL = image
+  ? new URL(image, Astro.site ?? "https://alkiory.com")
+  : defaultImage;
+const rssURL = new URL(`/${lang}/rss.xml`, Astro.site ?? "https://alkiory.com");
+const isArticle = type === "article";
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Sergio Campbell",
+  alternateName: "Alkiory",
+  jobTitle: "Software Engineer",
+  url: "https://alkiory.com",
+  sameAs: [
+    "https://github.com/alkiory",
+    "https://twitter.com/alkiory",
+    "https://www.linkedin.com/in/iamsergiocampbell",
+  ],
+};
+
+const structuredData = [person, ...jsonLd];
 ---
 
 <meta charset="UTF-8" />
@@ -27,39 +71,79 @@ const socialImageURL = new URL('/assets/shirotaka_rudeus_456x648.webp', Astro.si
 <!-- Basic Meta Tags -->
 <meta name="title" content={title} />
 <meta name="description" content={description} />
+<meta name="author" content="Sergio Campbell" />
 <link rel="canonical" href={canonicalURL} />
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  title={`${t.blog.indexTitle} — RSS`}
+  href={rssURL}
+/>
+
+<!-- Language alternates (ES/EN twins + x-default) -->
+{
+  alternates.map((alt) => (
+    <link
+      rel="alternate"
+      hreflang={alt.lang}
+      href={new URL(alt.href, Astro.site ?? "https://alkiory.com")}
+    />
+  ))
+}
+{
+  alternates.length > 0 && (
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={new URL(
+        alternates.find((alt) => alt.lang === "en")?.href ??
+          alternates[0].href,
+        Astro.site ?? "https://alkiory.com",
+      )}
+    />
+  )
+}
 
 <!-- Open Graph / Facebook -->
-<meta property="og:type" content="website" />
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content="Alkiory Dev" />
+<meta property="og:locale" content={lang === "es" ? "es_ES" : "en_GB"} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={socialImageURL} />
+<meta property="og:image" content={imageURL} />
+<meta property="og:image:alt" content={imageAlt ?? title} />
+{isArticle && <meta property="article:author" content="Sergio Campbell" />}
+{
+  isArticle &&
+    published && (
+      <meta property="article:published_time" content={published.toISOString()} />
+    )
+}
+{
+  isArticle &&
+    updated && (
+      <meta property="article:modified_time" content={updated.toISOString()} />
+    )
+}
+{isArticle && tags.map((tag) => <meta property="article:tag" content={tag} />)}
 
 <!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={canonicalURL} />
-<meta property="twitter:title" content={title} />
-<meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={socialImageURL} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@alkiory" />
+<meta name="twitter:url" content={canonicalURL} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageURL} />
 
 <!-- JSON-LD -->
-<script type="application/ld+json" is:inline>
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Sergio Campbell",
-    "jobTitle": "Software Engineer",
-    "url": "https://alkiory.com",
-    "sameAs": [
-      "https://github.com/alkiory",
-      "https://twitter.com/alkiory",
-      "https://www.linkedin.com/in/iamsergiocampbell"
-    ]
-  }
-</script>
+<script
+  type="application/ld+json"
+  is:inline
+  set:html={JSON.stringify(structuredData)}
+/>
 
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/svg+xml" href="/icon.svg" />
 
 <script is:inline>
   // This code is inlined in the head to make dark mode instant & blocking.

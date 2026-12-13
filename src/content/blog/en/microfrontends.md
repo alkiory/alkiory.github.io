@@ -2,7 +2,7 @@
 
 title: Microfrontends with Webpack, Vite, and PNPM Workspaces - What to Choose and When?
 publishDate: 2025-07-25 00:00:00
-img: https://cdn.pixabay.com/photo/2017/02/25/22/05/orchestra-2098877_1280.jpg
+img: ""
 img_alt: Symphony orchestra performing on stage, a metaphor for coordinating microfrontends
 description: Technical analysis of Webpack Module Federation, Vite + Workspaces, and PNPM Workspaces in microfrontend architecture, complemented with communication strategies, state management, and testing.
 tags:
@@ -21,13 +21,13 @@ However, the choice of architecture is not based solely on compilation speed. In
 
 ---
 
-### Webpack Module Federation
+## Webpack Module Federation
 
 Webpack **Module Federation** is an advanced microfrontend solution that loads modules from other applications at runtime. It allows different teams to build and deploy independent UI fragments. For example, a microfrontend can “expose” components (buttons, views) and another can import them dynamically without duplicating common libraries. Module Federation's `shared` dependency system prevents package duplication (e.g., shared React) and facilitates *lazy loading* of resources, improving initial performance. This makes it ideal for large-scale enterprise projects: each module can be published separately and updated without redeploying the entire application.
 
 - **Advantages:** Independent deployment, isolated versions, and lazy loading of modules. It also supports mixing technologies when necessary.
 
-- **Disadvantages:** Webpack and Module Federation have a steep learning curve. Configuration is complex (plugins, ports, CORS) and it is less agile in development than modern tools. Furthermore, it is a Webpack-centric solution (although plugins exist for other *bundlers*, they are still less mature). In summary, Webpack MF offers maximum control and scalability in exchange for greater complexity.
+- **Disadvantages:** Webpack and Module Federation have a steep learning curve. Configuration is complex (plugins, ports, CORS) and it is less agile in development than modern tools. Furthermore, it is a Webpack-centric solution (although plugins exist for other *bundlers*, they are still less mature). 
 
 <!-- end list -->
 
@@ -60,13 +60,13 @@ module.exports = {
 
 ---
 
-### Vite + Workspaces (monorepo)
+## Vite + Workspaces (monorepo)
 
 Vite is a modern *build tool* oriented towards development speed, using ESBuild and native ES modules. It integrates well into a monorepo with *workspaces* (e.g., Yarn or pnpm), where all microfrontends live in a single repository. This allows local dependencies to be shared without publishing external packages. Vite's development server is extremely fast, with almost instant hot reloading, which greatly accelerates the development experience. Vite has a growing ecosystem and requires very little configuration to get started, perfect for modern small/medium-scale projects.
 
 - **Advantages:** Ultra-fast development cycles and simple configuration. Facilitates sharing internal code (common component libraries) directly via *imports* in the monorepo. It aligns well with modern *frameworks* (React, Vue3, Svelte) and codebases that follow ES modules.
 
-- **Disadvantages:** Without an additional plugin, there is no dynamic microfrontend: Vite, by default, builds everything as a single composite application. To enable independent deployments, something like `@originjs/vite-plugin-federation` (a plugin that emulates Module Federation) must be used. Although this plugin exists and works, it is not yet as mature or standard as Webpack's. In production, a monorepo with Vite usually implies a single *build pipeline*, which can tie the versions of the fragments together. In summary, Vite + workspaces is ideal when prioritizing development speed and simplicity, sacrificing some deployment independence.
+- **Disadvantages:** Without an additional plugin, there is no dynamic microfrontend: Vite, by default, builds everything as a single composite application. To enable independent deployments, something like `@originjs/vite-plugin-federation` (a plugin that emulates Module Federation) must be used. Although this plugin exists and works, it is not yet as mature or standard as Webpack's. In production, a monorepo with Vite usually implies a single *build pipeline*, which can tie the versions of the fragments together. 
 
 <!-- end list -->
 
@@ -101,13 +101,13 @@ export default defineConfig({
 
 ---
 
-### PNPM Workspaces
+## PNPM Workspaces
 
 PNPM Workspaces offers efficient monorepo management. Unlike classic npm or Yarn, pnpm uses a global store for dependencies: each package is installed only once on disk and linked into the *workspaces*. This implies great advantages in projects with many microfrontends. For example, in npm v7 each *workspace* duplicates its dependencies (up to 100 identical packages if there are 100 microapps), but pnpm strictly deduplicates them. As a result, **npm** can fill gigabytes of `node_modules`, while **pnpm** only stores one copy per version. Hotjar found that migrating from npm to pnpm in their monorepo drastically reduced installation time and disk space. Additionally, pnpm provides advanced tools (*workspace* protocols, `--filter` flags) to execute commands on specific packages, which is useful in highly fragmented repositories.
 
 - **Advantages:** Much faster installations and less disk space occupied in `node_modules`, which improves team productivity. Facilitates version consistency between microfrontends (by pointing to identical dependencies). PNPM *workspaces* allow local development without packaging or publishing common components.
 
-- **Disadvantages:** As with any monorepo, deployment tends to be coordinated (unless combined with an independent *bundling* system). PNPM solves installation, but does not add *runtime* magic: microfrontends would still need to be built and served (which may imply a single global *bundle* if federation is not used). In summary, pnpm is excellent for the development workflow and maintenance of large repositories, but deployment independence depends on how *builds* are orchestrated.
+- **Disadvantages:** As with any monorepo, deployment tends to be coordinated (unless combined with an independent *bundling* system). PNPM solves installation, but does not add *runtime* magic: microfrontends would still need to be built and served (which may imply a single global *bundle* if federation is not used). 
 
 <!-- end list -->
 
@@ -132,7 +132,7 @@ packages:
 
 ---
 
-### When to Choose Each Approach?
+## When to Choose Each Approach?
 
 When deciding, it is advisable to reflect based on the project's objectives and limitations:
 
@@ -148,11 +148,11 @@ In addition to these technical factors, the **developer experience** is key. Vit
 
 ---
 
-### Deep Dive into Orchestration and Developer Experience 🎭
+## Deep Dive into Orchestration and Developer Experience
 
 The choice of tools like Webpack Module Federation, Vite, or PNPM Workspaces is fundamental for the **development and deployment** of microfrontends. However, the long-term success of a microfrontend architecture also depends on how communication, shared state, *testing*, and overall consistency are managed.
 
-#### 1\. Communication Strategies Between Microfrontends 💬
+### 1. Communication Strategies Between Microfrontends
 
 Beyond the direct import allowed by Module Federation, microfrontends often need to communicate in more complex ways. This is crucial for maintaining **deployment independence** without excessively coupling modules:
 
@@ -160,7 +160,7 @@ Beyond the direct import allowed by Module Federation, microfrontends often need
 - **Shared APIs:** For more direct functionalities, a microfrontend can expose a well-defined API (via an SDK or a common module) for others to consume. This is useful when there is a closer relationship between components.
 - **URL/Routes:** Communication through URL changes is a simple way to navigate between microfrontends. Application-level routing decides which microfrontend is loaded based on the current route.
 
-#### 2\. Shared State and Common Data Management 💾
+### 2. Shared State and Common Data Management
 
 When an application is split, the question arises of how to handle data that is relevant to multiple microfrontends (e.g., logged-in user information, a shopping cart).
 
@@ -169,7 +169,7 @@ When an application is split, the question arises of how to handle data that is 
 - **Web Workers:** For complex business logic or data processing that needs to be shared and not block the main thread.
 - **Backend Services:** The most reliable source for shared data is usually *backend* services. Microfrontends query data at startup and update it as needed, maintaining the single source of truth on the server.
 
-#### 3\. Testing Strategies for Microfrontends 🧪
+### 3. Testing Strategies for Microfrontends
 
 *Testing* in a distributed architecture presents unique challenges. It is vital to ensure that microfrontends work in isolation and, more importantly, that they interact correctly:
 
@@ -177,7 +177,7 @@ When an application is split, the question arises of how to handle data that is 
 - **Contract Testing:** Ensures that the APIs exposed by a microfrontend (or the events it emits) comply with the "contract" expected by other microfrontends that consume them. Tools like Pact or Cypress Component Testing with *mocks* can be useful.
 - **End-to-End (E2E) or Flow Testing:** Although independence is sought, it is inevitable to perform E2E tests that cover complete user flows across multiple microfrontends to detect integration problems in a simulated or real environment.
 
-#### 4\. User Experience (UI/UX) Consistency ✨
+### 4. User Experience (UI/UX) Consistency
 
 Maintaining a consistent UI/UX is a major challenge when multiple teams work on independent fragments.
 
@@ -186,22 +186,28 @@ Maintaining a consistent UI/UX is a major challenge when multiple teams work on 
 
 ---
 
-### Actionable Conclusion
+## Actionable Conclusion
 
 Ultimately, **there is no silver bullet**. The chosen architecture must respond to the needs of the people and the product. Each technology is a means to serve the team. The important thing is to thoughtfully evaluate the technical pros and cons (speed, deployment, maintenance, compatibility) and decide based on the real case, complementing that decision with solid strategies for communication, state management, and consistency between modules.
 
+If you are deciding between a split frontend and a single deployable app, the
+team side of that decision is in [People over stack](/en/blog/people-over-stack/).
+If what you need is the shape of the code itself, the note on
+[design patterns in TypeScript](/en/blog/design-patterns-javascript-typescript/)
+covers the three idioms this article assumes.
+
 ---
 
-### Recommended Resources
+## Recommended Resources
 
-- 📖 *Team Topologies* — on team structures and cognitive flow
-- 📺 Video: ["Vite and Module Federation Makes Micro-Frontends EASY\!"](https://www.youtube.com/watch?v=t-nchkL9yIg)
+- *Team Topologies* — on team structures and cognitive flow
+- Video: ["Vite and Module Federation Makes Micro-Frontends EASY!"](https://www.youtube.com/watch?v=t-nchkL9yIg)
 
 ---
 
-### Consulted Sources
+## Sources
 
-- [Implementing Micro-frontends with Vite Federation : A Practical Guide](https://medium.com/@charu.sharma517/implementing-micro-frontends-with-vite-federation-a-practical-guide-333351575861)
-- [Documentación de Proyecto de Microfrontends con Módulos Federados](https://rpenya.medium.com/documentaci%C3%B3n-de-proyecto-de-microfrontends-con-m%C3%B3dulos-federados-8943f5f85303)
-- Real conversations in development communities
-- Organizational engineering practices in tech companies
+- [Webpack Module Federation](https://webpack.js.org/concepts/module-federation/) — the runtime module sharing contract.
+- [Module Federation plugin for Vite](https://github.com/originjs/vite-plugin-federation) — the community plugin that emulates it.
+- [Vite guide](https://vite.dev/guide/) and [pnpm workspaces](https://pnpm.io/workspaces) — the monorepo side.
+- [Team Topologies](https://teamtopologies.com/) — team boundaries and cognitive load.

@@ -1,0 +1,56 @@
+---
+import HumanText from './HumanText.astro'
+import Icon from './Icon.astro'
+import Reveal from './Reveal.astro'
+import type { Dictionary, Role } from '../lib/content'
+import { localePath, type Locale } from '../lib/i18n'
+
+interface Props {
+  journey: Dictionary['journey']
+  experience: Role[]
+  lang: Locale
+}
+
+const { journey, experience, lang } = Astro.props as Props
+---
+
+<section class="relative overflow-hidden py-28">
+  <div class="absolute inset-0 -z-10">
+    <img src="/images/journey-road.png" alt="" class="absolute inset-0 h-full w-full object-cover opacity-30" loading="lazy" />
+    <div class="absolute inset-0 bg-gradient-to-b from-background via-background/70 to-background"></div>
+  </div>
+  <div class="mx-auto grid max-w-6xl gap-14 px-5 md:px-8 lg:grid-cols-[1fr_1.2fr]">
+    <div class="flex flex-col gap-6">
+      <div class="flex items-center gap-3">
+        <span class="h-px w-10 bg-primary/60" aria-hidden="true"></span>
+        <HumanText text={journey.eyebrow} class="font-serif text-sm uppercase tracking-[0.32em] text-primary" />
+      </div>
+      <HumanText
+        as="h2"
+        text={journey.title}
+        class="text-balance font-serif text-3xl font-semibold leading-tight text-foreground md:text-5xl"
+      />
+      <p class="max-w-md text-lg leading-relaxed text-muted-foreground">{journey.body}</p>
+      <a
+        href={localePath(lang, '/about')}
+        class="group inline-flex w-fit items-center gap-2 font-serif text-sm uppercase tracking-[0.28em] text-primary"
+      >
+        {journey.cta}
+        <Icon name="arrow-right" class="size-4 transition-transform group-hover:translate-x-1" />
+      </a>
+    </div>
+    <ol class="flex flex-col">
+      {experience.slice(0, 5).map((role, i) => (
+        <Reveal as="li" delay={i * 100} class="group border-b border-border py-5">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+            <p class="font-serif text-lg text-foreground transition-colors group-hover:text-primary">
+              {role.title}
+              {role.company ? <span class="text-muted-foreground"> · {role.company}</span> : null}
+            </p>
+            <p class="text-sm text-muted-foreground">{role.period}</p>
+          </div>
+        </Reveal>
+      ))}
+    </ol>
+  </div>
+</section>

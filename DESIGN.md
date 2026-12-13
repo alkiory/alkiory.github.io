@@ -1,0 +1,82 @@
+# Design notes — "Grimoire of the Six-Faced World"
+
+The site is a developer's grimoire: a portfolio written as if it were an
+adventurer's record from Mushoku Tensei. The reference is the world, not
+the anime stills — midnight ink, arcane gold, mana blue, an animated
+night sky, a magic circle, and a second writing system.
+
+## Palette
+
+Defined once in `src/styles/global.css` as CSS variables and exposed to
+Tailwind through `@theme inline`.
+
+| Token | Value | Role |
+| --- | --- | --- |
+| `--background` | `#0a0e1a` | page |
+| `--card` | `#111729` | plates, cards, code blocks |
+| `--foreground` | `#ece3cf` | text (parchment) |
+| `--muted-foreground` | `#ece3cf` / `#0a0e1a` mix | secondary text |
+| `--primary` | `#d4ae5c` | gold: rules, labels, buttons, runes |
+| `--accent` | `#6f9ad6` | mana blue: topics, links, glow |
+| `--border` | gold at 18% | hairlines |
+
+The site is dark only. Depth comes from ink tone, hairlines, a soft
+radial glow and a blurred backdrop on the chrome.
+
+## Type
+
+- **Cinzel** (`--font-serif`): headings, the wordmark, nav labels,
+  buttons. Always uppercase with wide tracking.
+- **EB Garamond** (`--font-sans`): body copy, 17px, 1.8 line height in
+  long reads.
+- Loaded from Google Fonts in `src/layouts/BaseLayout.astro`.
+
+## Layers
+
+`BaseLayout` stacks, back to front:
+
+1. `ArcaneBackground` — drifting veil gradient, a slow magic circle,
+   canvas motes that lean away from the pointer.
+2. Content.
+3. `MagicCursor` — gold dot, lagging ring, spark trail (fine pointers
+   only).
+4. `WorldTeleport` — a world-map wipe between top-level routes.
+5. `EasterEggs` — a quiet toast for the secrets.
+
+## The second script
+
+`src/lib/glyphs.ts` holds 26 stroke glyphs of the fan "Human Tongue"
+alphabet, drawn on a 20×24 grid. `HumanText` renders the Latin text for
+screen readers and a glyph layer for the eye. `src/scripts/human-tongue.ts`
+decodes on scroll, on hover, or in an infinite hero loop where
+"Alkiory" trades places with the full name. The header's **Human Tongue**
+button sets `html[data-tongue]` and flips the whole page.
+
+Rules:
+- screen readers always get the Latin text (`sr-only`);
+- accented vowels and ñ fold to a base glyph;
+- reduced motion and no JavaScript show Latin only.
+
+## Motion
+
+One reveal per block on scroll, hover glow on cards, a rotating magic
+circle, drifting motes, the cursor trail and the map wipe. Everything
+stops under `prefers-reduced-motion`, and the custom cursor is skipped
+there too.
+
+## Reading surfaces
+
+Blog posts and project write-ups share one template: back link, topic /
+date / reading time, title, lede, cover, a table of contents card, the
+`.md` prose styles, tags, related notes, previous/next and the author
+note. Long-form typography lives under `.md` in `src/styles/global.css`.
+
+## Editorial contract
+
+- One `<h1>` per page; headings are real text, not decoration.
+- Blog and project URLs, frontmatter, RSS feeds and the sitemap are
+  unchanged. All 188 pages still build.
+- Every post still has a canonical URL, hreflang twins, OG article tags,
+  JSON-LD and heading anchors from `heading-ids.mjs`.
+- UI copy lives in `src/lib/locales/{en,es}.ts`; blog and project titles
+  come from their content files, never from a second list.

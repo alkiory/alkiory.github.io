@@ -1,0 +1,137 @@
+import { onPointerMove } from './pointer'
+
+const SECRETS: Record<string, { message: string; className: string }> = {
+  roxy: { message: 'A certain blue-haired tutor nods in approval.', className: 'secret-roxy' },
+  eris: { message: 'Sword-King style debugging: hit it until it works.', className: 'secret-eris' },
+  sylphy: { message: 'Fitz says hi. The silent kind.', className: 'secret-sylphy' },
+}
+
+let toastTimer = 0
+let logoMessageTimer = 0
+
+function showToast(text: string, ms = 5000) {
+  const message = document.querySelector<HTMLElement>('[data-egg-message]')
+  if (!message || !text) return
+  message.classList.remove('hidden')
+  // Set the text after the live region is visible, so screen readers announce it.
+  requestAnimationFrame(() => {
+    message.textContent = text
+  })
+  window.clearTimeout(toastTimer)
+  toastTimer = window.setTimeout(() => {
+    message.classList.add('hidden')
+    message.textContent = ''
+  }, ms)
+}
+
+export function initChrome() {
+  initHeader()
+  initLogoEgg()
+  initEasterEggs()
+  initLanguageCookie()
+
+  onPointerMove((event) => {
+    const card = (event.target as Element | null)?.closest<HTMLElement>('.rune-card')
+    if (!card) return
+    const rect = card.getBoundingClientRect()
+    card.style.setProperty('--mx', `${event.clientX - rect.left}px`)
+    card.style.setProperty('--my', `${event.clientY - rect.top}px`)
+  })
+
+  console.log(
+    '%c✦ Alkiory %c\nThis time, I will write code without regrets.',
+    'color:#d4ae5c;font:600 16px serif;letter-spacing:.2em',
+    'color:#9fb6da;font:14px serif',
+  )
+}
+
+function initHeader() {
+  const header = document.querySelector<HTMLElement>('[data-site-header]')
+  const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')
+  const mobileNav = document.querySelector<HTMLElement>('[data-mobile-nav]')
+  if (!header) return
+
+  const onScroll = () => {
+    header.dataset.scrolled = String(window.scrollY > 24)
+  }
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+
+  if (!menuButton || !mobileNav) return
+  menuButton.addEventListener('click', () => {
+    const open = !mobileNav.classList.toggle('hidden')
+    menuButton.setAttribute('aria-expanded', String(open))
+    menuButton.setAttribute('aria-label', (open ? menuButton.dataset.closeLabel : menuButton.dataset.openLabel) ?? '')
+    menuButton.querySelector('[data-menu-open]')?.classList.toggle('hidden', open)
+    menuButton.querySelector('[data-menu-close]')?.classList.toggle('hidden', !open)
+    header.dataset.open = String(open)
+  })
+}
+
+function initLanguageCookie() {
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element | null)?.closest<HTMLElement>('[data-lang-switch]')
+    if (!link) return
+    document.cookie = `lang=${link.dataset.langSwitch};path=/;max-age=31536000;samesite=lax`
+  })
+}
+
+function initLogoEgg() {
+  const logo = document.querySelector<HTMLElement>('[data-logo-link]')
+  if (!logo) return
+  const quotes: string[] = JSON.parse(logo.dataset.logoQuotes ?? '[]')
+  const message = document.querySelector<HTMLElement>('[data-logo-message]')
+  const onHome = document.body.dataset.home === 'true'
+
+  logo.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
+    const sigil = logo.querySelector<HTMLElement>('[data-logo-sigil]')
+    sigil?.classList.add('is-summoning')
+    window.setTimeout(() => sigil?.classList.remove('is-summoning'), 900)
+
+    const quote = quotes[Math.floor(Math.random() * quotes.length)]
+    if (quote && onHome && message) {
+      message.textContent = quote
+      message.classList.remove('opacity-0')
+      window.clearTimeout(logoMessageTimer)
+      logoMessageTimer = window.setTimeout(() => {
+        message.classList.add('opacity-0')
+        window.setTimeout(() => {
+          message.textContent = ''
+        }, 300)
+      }, 3600)
+    } else if (quote) {
+      showToast(quote, 3200)
+    }
+
+    const href = logo.getAttribute('href') ?? ''
+    if (!href) return
+    event.preventDefault()
+    // On the home page the logo stays put, so the message can be read.
+    if (new URL(href, location.href).pathname === location.pathname) return
+    // Keyboard activation does not wait for the sigil animation.
+    window.setTimeout(() => location.assign(href), event.detail === 0 ? 0 : 750)
+  })
+}
+
+function initEasterEggs() {
+  let buffer = ''
+
+  const onKey = (event: KeyboardEvent) => {
+    const target = event.target as HTMLElement | null
+    if (target?.closest('input, textarea, [contenteditable="true"]')) return
+    if (event.key.length !== 1) return
+    buffer = (buffer + event.key.toLowerCase()).slice(-8)
+    const found = Object.keys(SECRETS).find((key) => buffer.endsWith(key))
+    if (!found) return
+    buffer = ''
+    const secret = SECRETS[found]
+    const root = document.documentElement
+    Object.values(SECRETS).forEach((entry) => root.classList.remove(entry.className))
+    root.classList.add(secret.className)
+    showToast(secret.message)
+    window.setTimeout(() => root.classList.remove(secret.className), 5000)
+  }
+
+  window.addEventListener('keydown', onKey)
+}

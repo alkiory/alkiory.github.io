@@ -1,7 +1,7 @@
 ---
 title: "RPI Framework: Research, Plan, Implement in AI Coding"
 publishDate: 2026-09-08 00:00:00
-img: https://i.postimg.cc/9FPCZGhF/Gemini-Generated-Image-sg8bxsg8bxsg8bxs.jpg
+img: ""
 img_alt: A view of the artificial intelligence and robotics exhibition at the Heinz Nixdorf MuseumsForum.
 description: "The RPI framework (Research, Plan, Implement) turns chaotic AI-assisted coding into predictable delivery. Learn how the three phases and the FAR/FACTS validation gates work."
 tags:
@@ -16,7 +16,7 @@ tags:
 
 The result is a workflow that trades a little speed for much better reliability. Fewer hallucinated libraries, less scope creep, and code that passes its own tests the first time — usually.
 
-### What Is the RPI Framework?
+## What Is the RPI Framework?
 
 RPI is a mental model and a set of working practices for pair-building software with an LLM. It was formally written up by **Patrick Robinson**, a San Antonio-based staff engineer and AI technical coach, in his article [Introducing the RPI Strategy](https://patrickarobinson.com/blog/introducing-rpi-strategy/), and it's published as an open [repository of the methodology](https://github.com/patrob/rpi-strategy) on GitHub.
 
@@ -24,11 +24,11 @@ Robinson credits a talk on context engineering — [Advanced Context Engineering
 
 Because several teams formalized the same idea around the same time, "who invented RPI" is a reasonable question with a few reasonable answers. What's consistent across every version is the core discipline: **separate understanding from decision-making from execution**, and validate between each.
 
-### How It Works: Three Phases, Two Gates
+## How It Works: Three Phases, Two Gates
 
 The framework breaks a coding task into three phases, each with a defined exit state. You should not half-enter the next phase until the previous one is genuinely complete.
 
-#### Phase 1 — Research: Build Context & Insight
+### Phase 1 — Research: Build Context & Insight
 
 The goal is to convert an initial request into a structured understanding of the problem: who it affects, what code is involved, and what options exist. You document what exists today — you do *not* suggest changes, critique, or plan.
 
@@ -38,7 +38,7 @@ The goal is to convert an initial request into a structured understanding of the
 
 A human reviews the research doc before moving on. This decision — what the problem *actually* is — is too important to delegate.
 
-#### Phase 2 — Plan: Decide What to Do & How
+### Phase 2 — Plan: Decide What to Do & How
 
 Now you turn the research into an executable path: a phased sequence of **atomic tasks**, each simple enough to be one command call or one file edit. Atomic tasks are the heart of the plan — they keep the AI on track, make progress easy to verify, and prevent the context window from overflowing.
 
@@ -47,7 +47,7 @@ Now you turn the research into an executable path: a phased sequence of **atomic
 
 The plan should be explicit enough that a fresh AI session — or a junior developer — could execute it without extra context.
 
-#### Phase 3 — Implement: Ship & Learn
+### Phase 3 — Implement: Ship & Learn
 
 With a validated plan, implementation becomes deliberately boring and mechanical. The AI reads the plan, executes task by task, and you validate after each one.
 
@@ -55,7 +55,7 @@ With a validated plan, implementation becomes deliberately boring and mechanical
 - **Checkboxes as checkpoints:** tasks in `plan.md` are ticked off as they complete. If the context window fills halfway, the checkboxes let the AI compact and resume exactly where it stopped.
 - **Choose your feedback loop:** *task-by-task* for maximum control, *phase-by-phase* to balance speed and control, or *whole-plan* when you're confident in the plan.
 
-### Why the Validation Scales Matter
+## Why the Validation Scales Matter
 
 The FAR and FACTS scales are the framework's guardrails. Without them, the three phases are just good advice. With them, failures get caught before they cost you hours:
 
@@ -69,7 +69,7 @@ The FAR and FACTS scales are the framework's guardrails. Without them, the three
 
 The framework leans on what AI does well — pattern matching, boilerplate generation, following checklists — while humans keep the strategic decisions and the validation.
 
-### How to Use RPI in Real Work
+## How to Use RPI in Real Work
 
 The practical recipe is short enough to start today:
 
@@ -82,7 +82,7 @@ The practical recipe is short enough to start today:
 
 **Sanity check on the cost.** A [case study in the Agentic Engineering docs](https://path.kilo.ai/introduction/patterns/rpi/) shows the trade-off clearly: removing a feature that touched 32 files took about 9 minutes of research, 4 minutes of planning, and 39 minutes of implementation — roughly 52 minutes total — with a build that passed on the first attempt and no review comments. That's slower than "just do it," but it's also *predictable and correct*, which is usually the point.
 
-### A Concrete Example
+## A Concrete Example
 
 Patrick Robinson's post uses the ticket *"Add ability for users to bulk delete their uploaded files."*
 
@@ -90,7 +90,7 @@ Patrick Robinson's post uses the ticket *"Add ability for users to bulk delete t
 - **Plan:** the AI produces a phased, atomic task list with checkboxes — add bulk-selection UI, build the confirmation modal with a file count, implement the backend delete API — and each phase passes FACTS.
 - **Implement:** the AI works through tasks, validating build, tests, and lint after each, keeping you in control of decisions while it handles the mechanics.
 
-### A Real Run: Adding Reading Time to This Blog
+## A Real Run: Adding Reading Time to This Blog
 
 To make this concrete, let's run the cycle on a real task in this very blog's codebase — an Astro site with bilingual content (`en`/`es`). The task: **show an estimated reading time on every post.**
 
@@ -128,13 +128,13 @@ Notice the scope decision in the Plan phase: I deliberately marked displaying it
 
 That's the payoff of the atomic tasks: the plan file itself became the progress tracker, and the build gate caught nothing because each change was small enough to reason about. The whole feature was three files and one new module.
 
-### Where It Fits in the Bigger Picture
+## Where It Fits in the Bigger Picture
 
 RPI is part of a wider shift in how teams use AI. The question is no longer "can the AI write code?" but "how do we direct it toward outcomes we can trust?" Frameworks like this one answer that by making the AI's work auditable: every phase produces an artifact, every artifact is scored, and the human reviews the important decisions.
 
 It isn't a silver bullet, and it isn't the right tool for every task. But for the complex, multi-file work where AI coding assistants are most useful — and most likely to go off the rails — putting a little structure in front of the model pays for itself quickly.
 
-#### Sources & Further Reading
+## Sources & Further Reading
 
 - [Patrick Robinson — Introducing the RPI Strategy](https://patrickarobinson.com/blog/introducing-rpi-strategy/)
 - [patrob/rpi-strategy — RPI Strategy for Agentic Engineering](https://github.com/patrob/rpi-strategy)

@@ -1,0 +1,89 @@
+---
+import HumanText from './HumanText.astro'
+import Sigil from './Sigil.astro'
+import { SITE, type Dictionary } from '../lib/content'
+import { localePath, type Locale } from '../lib/i18n'
+
+type NavItem = { href: string; label: string }
+
+interface Props {
+  lang: Locale
+  labels: Dictionary['footer']
+  nav: NavItem[]
+}
+
+const { lang, labels, nav } = Astro.props as Props
+const year = new Date().getFullYear()
+---
+
+<footer class="relative mt-32 border-t border-border">
+  <div class="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-[1.4fr_1fr_1fr] md:px-8">
+    <div class="flex flex-col gap-5">
+      <div class="flex items-center gap-3">
+        <Sigil class="size-9" />
+        <span class="font-serif text-base tracking-[0.32em] text-foreground">ALKIORY</span>
+      </div>
+      <p class="max-w-sm leading-relaxed text-muted-foreground">{labels.blurb}</p>
+      <HumanText
+        hidden
+        text={labels.hidden}
+        class="w-fit cursor-help font-serif text-sm italic text-muted-foreground"
+      />
+    </div>
+
+    <nav aria-label={labels.wayfinding}>
+      <p class="mb-4 font-serif text-sm uppercase tracking-[0.28em] text-primary">{labels.wayfinding}</p>
+      <ul class="flex flex-col gap-2">
+        {nav.map((item) => (
+          <li>
+            <a
+              href={localePath(lang, item.href)}
+              class="inline-block text-muted-foreground transition-[color,transform] duration-300 hover:translate-x-1 hover:text-foreground"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div>
+      <p class="mb-4 font-serif text-sm uppercase tracking-[0.28em] text-primary">{labels.correspondence}</p>
+      <ul class="flex flex-col gap-2">
+        <li>
+          <a
+            href={`mailto:${SITE.email}`}
+            class="inline-block text-muted-foreground transition-[color,transform] duration-300 hover:translate-x-1 hover:text-foreground"
+          >
+            {SITE.email}
+          </a>
+        </li>
+        <li>
+          <a
+            href={SITE.github}
+            target="_blank"
+            rel="noreferrer"
+            class="inline-block text-muted-foreground transition-[color,transform] duration-300 hover:translate-x-1 hover:text-foreground"
+          >
+            GitHub
+          </a>
+        </li>
+        <li>
+          <a
+            href={SITE.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            class="inline-block text-muted-foreground transition-[color,transform] duration-300 hover:translate-x-1 hover:text-foreground"
+          >
+            LinkedIn
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-border">
+    <p class="mx-auto max-w-6xl px-5 py-6 font-serif text-sm uppercase tracking-[0.28em] text-muted-foreground md:px-8">
+      © {year} Alkiory · {labels.inscribed}
+    </p>
+  </div>
+</footer>

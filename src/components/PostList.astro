@@ -1,0 +1,47 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import Icon from './Icon.astro'
+import Reveal from './Reveal.astro'
+import { formatDate } from '../lib/dates'
+import { slugFromId } from '../lib/routes-names'
+import type { Locale } from '../lib/i18n'
+
+interface Props {
+  posts: CollectionEntry<'blog'>[]
+  lang: Locale
+}
+
+const { posts, lang } = Astro.props as Props
+---
+
+<ul class="flex flex-col border-t border-border">
+  {
+    posts.map((post, i) => (
+      <Reveal as="li" delay={Math.min(i, 6) * 60}>
+        <a
+          href={`/${lang}/blog/${slugFromId(post.id)}/`}
+          class="row-soft group grid grid-cols-[1fr_auto] items-center gap-6 border-b border-border py-6 md:grid-cols-[9rem_1fr_auto]"
+        >
+          <span class="hidden flex-col gap-1 md:flex">
+            <span class="font-serif text-sm uppercase tracking-[0.24em] text-accent">
+              {post.data.tags[0] ?? ''}
+            </span>
+            <time
+              datetime={post.data.publishDate.toISOString().slice(0, 10)}
+              class="text-xs uppercase tracking-[0.18em] text-muted-foreground"
+            >
+              {formatDate(post.data.publishDate, lang)}
+            </time>
+          </span>
+          <span class="text-pretty font-serif text-lg leading-snug text-foreground transition-[color,transform] duration-300 group-hover:translate-x-2 group-hover:text-primary md:text-xl">
+            {post.data.title}
+          </span>
+          <Icon
+            name="arrow-up-right"
+            class="size-5 text-muted-foreground transition-colors group-hover:text-primary"
+          />
+        </a>
+      </Reveal>
+    ))
+  }
+</ul>

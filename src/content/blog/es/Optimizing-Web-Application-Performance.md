@@ -1,7 +1,7 @@
 ---
 title: Optimizando el rendimiento de aplicaciones web con WebAssembly y TypeScript
 publishDate: 2024-01-09 00:00:00
-img: https://cdn.pixabay.com/photo/2017/08/25/19/11/tuning-world-2681096_1280.jpg
+img: ""
 img_alt: Primer plano de un proceso de ajuste mecánico, metáfora visual de la optimización de rendimiento de una aplicación.
 description: WebAssembly ejecuta código casi nativo en el navegador. Así funciona, cómo encaja con un codebase TypeScript y las formas realistas de usarlo — sin el error común de creer que TypeScript compila a wasm.
 tags:
@@ -15,7 +15,7 @@ tags:
 
 La ventaja clave de rendimiento es predecible: wasm tiene un modelo tipado y fijo y opera sobre una memoria lineal que el motor puede optimizar de forma agresiva, por eso brilla en trabajo intensivo en cómputo como procesamiento de imágenes, criptografía, simulación y matemáticas.
 
-### Una corrección primero: TypeScript no compila a WebAssembly
+## Una corrección primero: TypeScript no compila a WebAssembly
 
 Hay un error muy extendido, y vale la pena aclararlo antes de seguir: **TypeScript no compila a WebAssembly.** TypeScript es un superconjunto de JavaScript, y se *borra* en tiempo de compilación — el resultado sigue siendo JavaScript. Si quieres escribir código que se convierta en wasm, necesitas un lenguaje que realmente apunte al backend de wasm.
 
@@ -26,7 +26,7 @@ Hay dos rutas realistas:
 
 Así que el planteamiento honesto es: mantienes tu *aplicación* en TypeScript, y compilas a wasm solo el **módulo crítico de rendimiento** desde Rust o AssemblyScript.
 
-### Integrar un módulo Wasm en un proyecto TypeScript
+## Integrar un módulo Wasm en un proyecto TypeScript
 
 Usando el camino Rust + wasm-pack, el flujo es:
 
@@ -51,7 +51,7 @@ const sum = add(40, 2);
 
 Como la instanciación del módulo wasm es asíncrona, lo inicializas una vez al arrancar (normalmente con un `await` a nivel superior o en el bootstrap de la app) y guardas la referencia para el resto de la sesión.
 
-### Dónde compensa de verdad Wasm
+## Dónde compensa de verdad Wasm
 
 Wasm no es un interruptor genérico de "hazlo más rápido". Compensa cuando la parte caliente es:
 
@@ -61,7 +61,7 @@ Wasm no es un interruptor genérico de "hazlo más rápido". Compensa cuando la 
 
 Un ejemplo clásico es un Fibonacci o una transformación grande de arrays donde el coste funcional de la versión JS (que el JIT no siempre elimina) se acumula. La versión wasm ejecuta el mismo bucle sobre un modelo numérico fijo y evita ese coste.
 
-### Consideraciones de seguridad
+## Consideraciones de seguridad
 
 Wasm corre en un **sandbox** sin acceso directo a los recursos del host — no puede tocar el DOM, archivos o red sin pasar por una función importada. Eso es un beneficio real de seguridad. Pero las precauciones prácticas son:
 
@@ -69,11 +69,11 @@ Wasm corre en un **sandbox** sin acceso directo a los recursos del host — no p
 - **Define un `importObject` adecuado** — define qué funciones del host puede llamar el módulo, así que es tu frontera de seguridad.
 - **Vigila el tamaño del módulo.** Un binario wasm ya está compilado, pero sigue viajando por la red, así que los bytes importan.
 
-### Conclusión
+## Conclusión
 
 WebAssembly es una herramienta real y bien soportada, pero *específica*. No lo añadas por defecto. Súmalo a las pocas funciones calientes, intensivas en cómputo y estables de tu app, deja el resto en TypeScript, y conseguirás la ganancia sin el coste.
 
-#### Fuentes y lecturas recomendadas
+### Fuentes y lecturas recomendadas
 
 - [WebAssembly — sitio oficial](https://webassembly.org/)
 - [MDN Web Docs — WebAssembly](https://developer.mozilla.org/en-US/docs/WebAssembly)

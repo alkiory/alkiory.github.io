@@ -1,0 +1,31 @@
+---
+import HumanText from './HumanText.astro'
+import { cn } from '../lib/utils'
+
+interface Props {
+  eyebrow: string
+  title: string
+  description?: string
+  as?: 'h1' | 'h2'
+  class?: string
+}
+
+const { eyebrow, title, description, as = 'h2', class: className } = Astro.props as Props
+const TitleTag = as as any
+---
+
+<div class={cn('flex flex-col gap-4', className)}>
+  <div class="flex items-center gap-3">
+    <span class="h-px w-10 bg-primary/60" aria-hidden="true" />
+    <HumanText text={eyebrow} class="font-serif text-sm uppercase tracking-[0.32em] text-primary" />
+  </div>
+  <HumanText
+    as={TitleTag}
+    text={title}
+    class={cn(
+      'text-balance font-serif font-semibold tracking-wide text-foreground',
+      as === 'h1' ? 'text-4xl leading-tight md:text-6xl' : 'text-3xl leading-tight md:text-5xl',
+    )}
+  />
+  {description ? <p class="max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">{description}</p> : null}
+</div>

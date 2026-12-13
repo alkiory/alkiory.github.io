@@ -1,14 +1,16 @@
 ---
-import { getCollection, render } from "astro:content";
-import BaseLayout from "../../../layouts/BaseLayout.astro";
-import { Image } from "astro:assets";
+import { getCollection, render, type CollectionEntry } from "astro:content";
 
-import Hero from "../../../components/ui/Hero.astro";
-import Icon from "../../../components/ui/icon.astro";
-import Pill from "../../../components/ui/Pill.astro";
-import { ROUTE_NAMES, splitContentId } from "../../../lib/routes-names";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Icon from "../../../components/Icon.astro";
+import RuneCard from "../../../components/RuneCard.astro";
+import { ROUTE_NAMES, splitContentId, slugFromId } from "../../../lib/routes-names";
 import { getTranslations, type Lang } from "../../../data/i18n";
 import { readingTime } from "../../../lib/reading-time";
+import { tocFromMarkdown } from "../../../lib/toc";
+import { entriesForLang } from "../../../lib/content-helpers";
+import { formatDate, isoDate, isoDateTime } from "../../../lib/dates";
+import { tagSlug } from "../../../lib/tags";
 
 export async function getStaticPaths() {
   const allBlogPost = await getCollection("blog");
@@ -25,160 +27,247 @@ export async function getStaticPaths() {
 
 const lang = (Astro.url.pathname.split("/")[1] as Lang) || "en";
 
-const { blog } = Astro.props;
+const { blog } = Astro.props as { blog: CollectionEntry<"blog"> };
 const { Content } = await render(blog);
 
 const t = getTranslations(lang);
 const readingMinutes = readingTime(blog.body ?? "");
+const toc = tocFromMarkdown(blog.body ?? "");
+const slug = slugFromId(blog.id);
+const key = blog.data.translationKey ?? slug;
+
+const allPosts = await getCollection("blog");
+const langPosts = entriesForLang(allPosts, lang);
+
+// `langPosts` is newest-first: the entry above this one is newer.
+const index = langPosts.findIndex((post) => post.id === blog.id);
+const newer = index > 0 ? langPosts[index - 1] : undefined;
+const older =
+  index >= 0 && index < langPosts.length - 1 ? langPosts[index + 1] : undefined;
+
+const related = langPosts
+  .filter((post) => post.id !== blog.id)
+  .map((post) => ({
+    post,
+    shared: post.data.tags.filter((tag) => blog.data.tags.includes(tag)).length,
+  }))
+  .filter((item) => item.shared > 0)
+  .sort(
+    (a, b) =>
+      b.shared - a.shared ||
+      b.post.data.publishDate.getTime() - a.post.data.publishDate.getTime(),
+  )
+  .slice(0, 3)
+  .map((item) => item.post);
+
+const twin = allPosts.find((post) => {
+  const parts = splitContentId(post.id);
+  return parts.lang !== lang && (post.data.translationKey ?? parts.slug) === key;
+});
+const twinLang = twin ? splitContentId(twin.id).lang : lang === "es" ? "en" : "es";
+
+const alternates = [
+  { lang, href: `/${lang}${ROUTE_NAMES.BLOG}/${slug}/` },
+  ...(twin
+    ? [
+        {
+          lang: twinLang,
+          href: `/${twinLang}${ROUTE_NAMES.BLOG}/${slugFromId(twin.id)}/`,
+        },
+      ]
+    : []),
+];
+
+const canonical = new URL(
+  `/${lang}${ROUTE_NAMES.BLOG}/${slug}/`,
+  Astro.site ?? "https://alkiory.com",
+).toString();
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: blog.data.title,
+    description: blog.data.description,
+    datePublished: isoDateTime(blog.data.publishDate),
+    dateModified: isoDateTime(blog.data.updatedDate ?? blog.data.publishDate),
+    inLanguage: lang,
+    author: {
+      "@type": "Person",
+      name: "Sergio Campbell",
+      alternateName: "Alkiory",
+      url: "https://alkiory.com",
+    },
+    image: blog.data.img
+      ? new URL(blog.data.img, Astro.site ?? "https://alkiory.com").toString()
+      : undefined,
+    keywords: blog.data.tags.join(", "),
+    mainEntityOfPage: canonical,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: t.blog.indexTitle,
+        item: new URL(`/${lang}/blog/`, Astro.site ?? "https://alkiory.com").toString(),
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: blog.data.title,
+        item: canonical,
+      },
+    ],
+  },
+];
 ---
 
-<BaseLayout title={blog.data.title} description={blog.data.description}>
-  <div class="stack gap-20">
-    <div class="stack gap-15">
-      <header>
-        <div class="wrapper stack gap-2">
-          <a
-            class="flex items-center gap-1"
-            href={`/${lang}${ROUTE_NAMES.BLOG}/`}
-            ><Icon icon="arrow-left" />
-            <span>Back</span></a
-          >
-          <Hero title={blog.data.title} align="center">
-            <div class="details">
-              <div class="tags">
-                {blog.data.tags.map((tag: string) => <Pill>{tag}</Pill>)}
-              </div>
-              <p class="description">{blog.data.description}</p>
-              <p class="reading-time">
-                {readingMinutes} {t.blog.readingTime}
-              </p>
-            </div>
-          </Hero>
-        </div>
-      </header>
-      <article class="wrapper">
-        <div class="stack gap-10 content">
-          {
-            blog.data.img && (
-              <Image
-                class="image"
-                src={blog.data.img}
-                alt={blog.data.img_alt || ""}
-                width={1920}
-                height={1080}
-              />
-            )
-          }
-          <div class="markdown-content">
-            <Content />
-          </div>
-        </div>
-      </article>
+<BaseLayout
+  lang={lang}
+  type="article"
+  title={`${blog.data.title} — Alkiory`}
+  description={blog.data.description}
+  published={blog.data.publishDate}
+  updated={blog.data.updatedDate}
+  tags={blog.data.tags}
+  image={blog.data.img || undefined}
+  imageAlt={blog.data.img_alt}
+  alternates={alternates}
+  jsonLd={jsonLd}
+>
+  <article class="mx-auto max-w-3xl px-5 pb-24 pt-32 md:px-8 md:pt-40">
+    <a
+      href={`/${lang}${ROUTE_NAMES.BLOG}/`}
+      class="group inline-flex items-center gap-2 font-serif text-sm uppercase tracking-[0.28em] text-muted-foreground transition-colors hover:text-primary"
+    >
+      <Icon name="arrow-right" class="size-4 rotate-180 transition-transform group-hover:-translate-x-1" />
+      {t.blog.back}
+    </a>
+
+    <p class="mt-10 flex flex-wrap items-center gap-x-3 gap-y-1 font-serif text-sm uppercase tracking-[0.28em]">
+      {blog.data.tags[0] && <span class="text-accent">{blog.data.tags[0]}</span>}
+      <span class="text-muted-foreground" aria-hidden="true">·</span>
+      <time datetime={isoDate(blog.data.publishDate)} class="text-muted-foreground">
+        {formatDate(blog.data.publishDate, lang)}
+      </time>
+      <span class="text-muted-foreground" aria-hidden="true">·</span>
+      <span class="text-muted-foreground">{readingMinutes} {t.blog.readingTime}</span>
+    </p>
+
+    <h1 class="mt-5 text-balance font-serif text-4xl font-semibold leading-tight text-foreground md:text-5xl">
+      {blog.data.title}
+    </h1>
+    <p class="mt-6 text-pretty text-xl leading-relaxed text-muted-foreground">{blog.data.description}</p>
+
+    {
+      blog.data.img && (
+        <figure class="mt-10">
+          <img
+            src={blog.data.img}
+            alt={blog.data.img_alt || ""}
+            width="1280"
+            height="720"
+            loading="eager"
+            decoding="async"
+            class="w-full rounded-lg border border-border"
+          />
+        </figure>
+      )
+    }
+
+    {
+      toc.length > 2 && (
+        <RuneCard class="mt-10 p-6">
+          <p class="font-serif text-sm uppercase tracking-[0.28em] text-primary">{t.blog.onThisPage}</p>
+          <nav class="mt-4" aria-label={t.blog.onThisPage}>
+            <ul class="flex list-none flex-col gap-2 border-l border-border pl-4">
+              {toc.map((item) => (
+                <li class={item.depth === 3 ? "pl-4" : ""}>
+                  <a href={`#${item.id}`} class="text-muted-foreground transition-colors hover:text-primary">
+                    {item.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </RuneCard>
+      )
+    }
+
+    <div class="md mt-12">
+      <Content />
     </div>
-  </div>
+
+    {
+      blog.data.tags.length > 0 && (
+        <ul class="mt-12 flex flex-wrap gap-2 border-t border-border pt-8">
+          {blog.data.tags.map((tag) => (
+            <li>
+              <a
+                href={`/${lang}${ROUTE_NAMES.BLOG}/tag/${tagSlug(tag)}/`}
+                class="chip inline-block rounded-full border border-border px-3 py-1 font-serif text-sm uppercase tracking-[0.2em] text-muted-foreground"
+              >
+                {tag}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    <p class="mt-10 border-l-2 border-primary pl-5 text-muted-foreground italic">{t.blog.author}</p>
+
+    {
+      related.length > 0 && (
+        <section class="mt-16" aria-label={t.blog.related}>
+          <h2 class="font-serif text-2xl font-semibold text-foreground">{t.blog.related}</h2>
+          <ul class="mt-6 flex flex-col border-t border-border">
+            {related.map((post) => (
+              <li class="border-b border-border">
+                <a
+                  href={`/${lang}${ROUTE_NAMES.BLOG}/${slugFromId(post.id)}/`}
+                  class="group flex items-center justify-between gap-6 py-4"
+                >
+                  <span class="font-serif text-lg text-foreground transition-colors group-hover:text-primary">
+                    {post.data.title}
+                  </span>
+                  <Icon name="arrow-up-right" class="size-4 shrink-0 text-muted-foreground" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      (newer || older) && (
+        <nav class="mt-12 grid gap-4 border-t border-border pt-8 md:grid-cols-2" aria-label={t.blog.moreNotes}>
+          <div>
+            {older && (
+              <a href={`/${lang}${ROUTE_NAMES.BLOG}/${slugFromId(older.id)}/`} class="group flex flex-col gap-1">
+                <span class="font-serif text-sm uppercase tracking-[0.28em] text-muted-foreground">
+                  {t.blog.previous}
+                </span>
+                <span class="text-foreground transition-colors group-hover:text-primary">{older.data.title}</span>
+              </a>
+            )}
+          </div>
+          <div class="md:text-right">
+            {newer && (
+              <a href={`/${lang}${ROUTE_NAMES.BLOG}/${slugFromId(newer.id)}/`} class="group flex flex-col gap-1">
+                <span class="font-serif text-sm uppercase tracking-[0.28em] text-muted-foreground">
+                  {t.blog.next}
+                </span>
+                <span class="text-foreground transition-colors group-hover:text-primary">{newer.data.title}</span>
+              </a>
+            )}
+          </div>
+        </nav>
+      )
+    }
+  </article>
 </BaseLayout>
-
-<style>
-  header {
-    padding-bottom: 2.5rem;
-    border-bottom: 1px solid var(--gray-800);
-  }
-
-  .back-link {
-    display: none;
-  }
-
-  .details {
-    display: flex;
-    flex-direction: column;
-    padding: 0.5rem;
-    gap: 1.5rem;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .tags {
-    display: flex;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-  }
-
-  .description {
-    font-size: var(--text-lg);
-    max-width: 54ch;
-  }
-
-  .reading-time {
-    font-size: var(--text-lg);
-    opacity: 0.8;
-  }
-
-  .image {
-    width: 70%;
-    margin-inline: auto;
-  }
-
-  .content {
-    max-width: 110ch;
-    margin-inline: auto;
-  }
-
-  .content > :global(* + *) {
-    margin-top: 1rem;
-  }
-
-  .content :global(h1),
-  .content :global(h2),
-  .content :global(h3),
-  .content :global(h4),
-  .content :global(h5) {
-    margin: 1.5rem 0;
-  }
-
-  .content :global(img) {
-    border-radius: 1.5rem;
-    box-shadow: var(--shadow-sm);
-    background: var(--gradient-subtle);
-    border: 1px solid var(--gray-800);
-  }
-
-  .content :global(blockquote) {
-    font-size: var(--text-lg);
-    font-family: var(--font-brand);
-    font-weight: 600;
-    line-height: 1.1;
-    padding-inline-start: 1.5rem;
-    border-inline-start: 0.25rem solid var(--accent-dark);
-    color: var(--gray-0);
-  }
-
-  .back-link,
-  .content :global(a) {
-    text-decoration: 1px solid underline transparent;
-    text-underline-offset: 0.25em;
-    transition: text-decoration-color var(--theme-transition);
-  }
-
-  .back-link:hover,
-  .back-link:focus,
-  .content :global(a:hover),
-  .content :global(a:focus) {
-    text-decoration-color: currentColor;
-  }
-
-  @media (min-width: 50em) {
-    .back-link {
-      display: block;
-      align-self: flex-start;
-    }
-
-    .details {
-      flex-direction: row;
-      gap: 2.5rem;
-    }
-
-    .content :global(blockquote) {
-      font-size: var(--text-2xl);
-    }
-  }
-</style>

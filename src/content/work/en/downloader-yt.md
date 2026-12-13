@@ -19,7 +19,7 @@ tags:
   - Web App
 ---
 
-#### 🧠 Project Overview
+## Project Overview
 
 YouTube Audio Downloader is a focused utility for a common offline-listening
 workflow: paste a permitted YouTube URL, choose a video or playlist, and
@@ -42,23 +42,23 @@ locally from a residential connection. The implementation does not try to
 hide or bypass that restriction; it keeps the behavior explicit and asks
 operators to keep `yt-dlp` current.
 
-#### ✨ Core Features
+## Core Features
 
 - **High-quality MP3 conversion** with FFmpeg and embedded cover art from
-  the source media where available.
+ the source media where available.
 - **Playlist support** capped at 50 videos by default, with a configurable
-  limit to protect the host from accidental oversized jobs.
+ limit to protect the host from accidental oversized jobs.
 - **Asynchronous download jobs** tracked through `/api/download/<job_id>`
-  so the browser can poll long-running work without holding the original
-  request open.
+ so the browser can poll long-running work without holding the original
+ request open.
 - **Responsive interface** designed for desktop and mobile use, including
-  user-friendly handling of `429` responses and `Retry-After` headers.
+ user-friendly handling of `429` responses and `Retry-After` headers.
 - **Configurable resource controls** for concurrent workers, timeouts,
-  source file size, bitrate and download directory.
+ source file size, bitrate and download directory.
 - **Docker-first deployment** with a ready-to-run Compose setup and a
-  published Docker Hub repository for repeatable image-based installs.
+ published Docker Hub repository for repeatable image-based installs.
 
-#### 🏗️ Architecture: Request, Job and Media Pipeline
+## Architecture: Request, Job and Media Pipeline
 
 The service is a small Flask application with an explicit boundary between
 request validation, background download work and file delivery.
@@ -79,77 +79,77 @@ graph LR
 The flow is designed around a few clear boundaries:
 
 - **The browser never executes a downloader process.** It sends a URL to
-  the API and receives a job identifier, while the backend owns extraction,
-  conversion and cleanup.
+ the API and receives a job identifier, while the backend owns extraction,
+ conversion and cleanup.
 - **Validation happens before work is scheduled.** The URL must belong to
-  an allowed YouTube domain and is checked against private, loopback,
-  link-local, reserved and CGNAT address ranges to reduce SSRF risk.
+ an allowed YouTube domain and is checked against private, loopback,
+ link-local, reserved and CGNAT address ranges to reduce SSRF risk.
 - **The job endpoint is intentionally pollable.** Status polling uses the
-  default rate limit rather than the stricter download limit, so a long
-  conversion can be followed once per second without exhausting the user's
-  download quota.
+ default rate limit rather than the stricter download limit, so a long
+ conversion can be followed once per second without exhausting the user's
+ download quota.
 - **Output limits are applied at the boundary.** File size, timeout,
-  playlist size and concurrent worker settings keep a self-hosted instance
-  from becoming an uncontrolled media-processing queue.
+ playlist size and concurrent worker settings keep a self-hosted instance
+ from becoming an uncontrolled media-processing queue.
 
-#### 🧰 Technologies Used
+## Technologies Used
 
-🐍 **Backend and media processing**
+ **Backend and media processing**
 
 - **Python 3.11+** running a Flask web application and its API routes.
 - **yt-dlp** for extracting permitted YouTube video and playlist media.
 - **FFmpeg** for audio conversion and metadata/cover-art embedding.
 - **Flask-Limiter**, with optional Redis support, for configurable hourly
-  and daily per-IP limits.
+ and daily per-IP limits.
 - A small filesystem-backed job flow for finished files and temporary
-  processing output.
+ processing output.
 
-🐳 **Packaging and operations**
+ **Packaging and operations**
 
 - **Docker** with a minimal runtime image, a non-root user and dropped
-  Linux capabilities.
+ Linux capabilities.
 - **Docker Compose** for a one-command local stack exposed on port 5000.
 - Environment-based controls such as `MAX_PLAYLIST_SIZE`,
-  `MAX_DOWNLOADS_PER_HOUR`, `MAX_DOWNLOADS_PER_DAY`,
-  `MAX_CONCURRENT_DOWNLOADS`, `DOWNLOAD_TIMEOUT`, `BITRATE` and
-  `MAX_FILE_SIZE_MB`.
+ `MAX_DOWNLOADS_PER_HOUR`, `MAX_DOWNLOADS_PER_DAY`,
+ `MAX_CONCURRENT_DOWNLOADS`, `DOWNLOAD_TIMEOUT`, `BITRATE` and
+ `MAX_FILE_SIZE_MB`.
 - Python tests covering URL validation, playlist routing, rate limiting,
-  media processing options and download endpoints.
+ media processing options and download endpoints.
 
-#### 🔐 Security by Design
+## Security by Design
 
-✅ **SSRF protection**
+ **SSRF protection**
 
 The URL validator uses a YouTube domain allowlist and validates both IPv4
 and IPv6 resolution. Private, loopback, link-local, reserved and documented
 CGNAT ranges are rejected before a downloader process can access them.
 
-✅ **Input and filesystem safety**
+ **Input and filesystem safety**
 
 URLs are validated before processing, filenames are sanitized to prevent
 path traversal, source and output sizes are capped, and the API returns
 generic client-facing errors instead of leaking internal stack traces.
 
-✅ **XSS prevention**
+ **XSS prevention**
 
 Dynamic values are rendered through DOM-safe APIs and `textContent` rather
 than raw HTML injection. That matters in a media tool because titles,
 channel names and playlist metadata originate outside the application.
 
-✅ **Container hardening**
+ **Container hardening**
 
 The Docker image runs as a non-root user, drops all capabilities and enables
 `no-new-privileges`. The runtime is intentionally kept small so the service
 has a narrow and inspectable attack surface.
 
-✅ **Abuse controls**
+ **Abuse controls**
 
 Hourly and daily per-IP download limits, maximum playlist size, concurrent
 worker limits and timeouts make the operational cost visible and adjustable.
 Rate limiting is disabled for local development by default and must be
 explicitly enabled for online deployments, where `render.yaml` opts in.
 
-#### 🚀 Run It with Docker
+## Run It with Docker
 
 The repository is ready for a local Compose deployment:
 
@@ -168,7 +168,7 @@ to pull an image instead of building from source. Always use the tool only
 for content you have permission to download and comply with YouTube's Terms
 of Service and applicable law.
 
-#### 🧪 Verification and Failure Handling
+## Verification and Failure Handling
 
 The backend test suite exercises the parts most likely to regress in a
 utility like this:
@@ -184,36 +184,36 @@ when appropriate and presents generic errors without exposing backend
 implementation details. This keeps upstream restrictions and local resource
 limits understandable instead of making them look like random failures.
 
-#### 📈 Current Outcome
+## Current Outcome
 
-✔️ A complete Flask + yt-dlp + FFmpeg workflow for permitted audio
+ A complete Flask + yt-dlp + FFmpeg workflow for permitted audio
 extraction, with single-video and playlist support.
 
-✔️ A job-based API that stays responsive while longer downloads are being
+ A job-based API that stays responsive while longer downloads are being
 processed.
 
-✔️ Security controls that address SSRF, XSS, path traversal, rate abuse,
+ Security controls that address SSRF, XSS, path traversal, rate abuse,
 resource exhaustion and container privilege.
 
-✔️ Reproducible Docker deployment through Compose and a published Docker
+ Reproducible Docker deployment through Compose and a published Docker
 Hub image, with configuration documented for local and online environments.
 
-#### 🔗 Get Started
+## Get Started
 
 Ready to inspect the code or run the container?
 
-- 🐳 **[Pull the downloader image from Docker Hub](https://hub.docker.com/repository/docker/iamsergiocampbell/downloader-yt/general)**
-- 💻 **[Read the source and security documentation on GitHub](https://github.com/alkiory/downloader-yt)**
+- **[Pull the downloader image from Docker Hub](https://hub.docker.com/repository/docker/iamsergiocampbell/downloader-yt/general)**
+- **[Read the source and security documentation on GitHub](https://github.com/alkiory/downloader-yt)**
 
 Use Docker Hub when you want the shortest path to a repeatable local
 installation. Use GitHub when you want to review the validator, job flow,
 test suite or hardening decisions before building your own image.
 
-##### 🧠 Building a self-hosted utility?
+### Building a self-hosted utility?
 
 If you are packaging a media, automation or data-processing tool for
 reliable self-hosted use and want to discuss job queues, resource limits or
-container security, feel free to reach out 🚀
+container security, feel free to reach out
 
 > **Legal notice:** This project is intended for personal use. Downloading
 > content from YouTube may violate YouTube's Terms of Service. You are

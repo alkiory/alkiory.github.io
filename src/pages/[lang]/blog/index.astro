@@ -1,41 +1,50 @@
 ---
 import { getCollection } from "astro:content";
-import BlogPreview from "../../../components/blog-preview.astro";
-import Grid from "../../../components/Grid.astro";
-import Hero from "../../../components/ui/Hero.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import { getTranslations } from "../../../data/i18n";
+import PostList from "../../../components/PostList.astro";
+import Reveal from "../../../components/Reveal.astro";
+import SectionHeading from "../../../components/SectionHeading.astro";
+import { getDictionary } from "../../../lib/content";
 import { entriesForLang } from "../../../lib/content-helpers";
+import { tagCounts } from "../../../lib/tags";
+import type { Locale } from "../../../lib/i18n";
 
-export async function getStaticPaths() {
-  const locales = ["es", "en"];
-
-  return locales.map((lang) => ({
-    params: { lang },
-  }));
+export function getStaticPaths() {
+  return (["en", "es"] as const).map((lang) => ({ params: { lang } }));
 }
 
-const lang = (Astro.url.pathname.split("/")[1] as "es" | "en") || "en";
-const t = getTranslations(lang);
+const lang = (Astro.params.lang === "es" ? "es" : "en") as Locale;
+const dict = getDictionary(lang);
 
-// Full list scoped to current `lang`, newest-first. Same filter
-// contract as the home page (see `lib/content-helpers.ts`).
-const allBlogPost = entriesForLang(await getCollection("blog"), lang);
+const posts = entriesForLang(await getCollection("blog"), lang);
+const topics = tagCounts(posts.map((post) => post.data.tags));
 ---
 
-<BaseLayout title={t.blog.title} description={t.blog.description}>
-  <div class="stack gap-20">
-    <main class="wrapper stack gap-8">
-      <Hero title={t.blog.title} tagline={t.blog.description} align="start" />
-      <Grid variant="offset">
-        {
-          allBlogPost.map((blog) => (
-            <li>
-              <BlogPreview blog={blog} />
-            </li>
-          ))
-        }
-      </Grid>
-    </main>
-  </div>
+<BaseLayout
+  lang={lang}
+  title={`${dict.blog.metaTitle} — Alkiory`}
+  description={dict.blog.metaDescription}
+  alternates={[
+    { lang: "es", href: "/es/blog/" },
+    { lang: "en", href: "/en/blog/" },
+  ]}
+>
+  <section class="mx-auto max-w-5xl px-5 pb-12 pt-40 md:px-8">
+    <SectionHeading as="h1" eyebrow={dict.blog.eyebrow} title={dict.blog.title} description={dict.blog.description} />
+    <Reveal delay={120} class="mt-10 flex flex-wrap gap-2">
+      {
+        topics.slice(0, 10).map((topic) => (
+          <a
+            href={`/${lang}/blog/tag/${topic.slug}/`}
+            class="chip rounded-full border border-border px-4 py-1.5 font-serif text-sm uppercase tracking-[0.2em] text-muted-foreground"
+          >
+            {topic.label} <span class="text-primary">{topic.count}</span>
+          </a>
+        ))
+      }
+    </Reveal>
+    <div class="mt-16">
+      <PostList posts={posts} lang={lang} />
+    </div>
+  </section>
 </BaseLayout>

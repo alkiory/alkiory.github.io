@@ -1,7 +1,7 @@
 ---
 title: "Debugging como un Pro: Overrides de Contenido y Headers en DevTools"
 publishDate: 2025-09-10 00:00:00
-img: https://i.postimg.cc/Y9p6wsFT/unnamed.png
+img: ""
 img_alt: Ejemplo de Overrides en Chrome DevTools
 description: Aprende a usar Content & Headers Overrides en Chrome DevTools para acelerar debugging, simular escenarios y probar fixes sin tocar el backend.
 tags:

@@ -17,7 +17,7 @@ tags:
   - ArquitecturaHexagonal
 ---
 
-#### 🧠 Visión general del proyecto
+## Visión general del proyecto
 
 Objetivo: Permitir que usuarios puedan gestionar sus finanzas personales fácilmente desde cualquier dispositivo, visualizando métricas clave y patrones de gasto.
 Funcionalidades actuales:
@@ -28,7 +28,7 @@ Gestión de transacciones (crear, editar, eliminar).
 UX responsiva con soporte para instalación como app (PWA).
 Gráficas interactivas para insights visuales.
 
-#### 🏗️ Arquitectura: Hexagonal (Ports & Adapters)
+## Arquitectura: Hexagonal (Ports & Adapters)
 
 Aplicamos el patrón de arquitectura hexagonal para desacoplar dominios de infraestructura y preparar el código para escalabilidad y pruebas.
 
@@ -47,9 +47,9 @@ Testear fácilmente reglas de negocio (dominio puro).
 Cambiar proveedores sin alterar la lógica central.
 Adaptar el backend a otros frontends (mobile, CLI, etc.).
 
-#### 🧰 Tecnologías utilizadas
+## Tecnologías utilizadas
 
-🔙 Backend (NestJS + TypeORM)
+ Backend (NestJS + TypeORM)
 NestJS como framework escalable con soporte para testing e inyección de dependencias.
 TypeORM + PostgreSQL para ORM y base de datos relacional.
 Redis para caching (tokens, sesiones).
@@ -57,7 +57,7 @@ Passport.js + OAuth2 para autenticación con Google.
 JWT para tokens de acceso y refresh.
 Arquitectura hexagonal para separar dominio, aplicación e infraestructura.
 
-#### 🎨 Frontend (React + TailwindCSS)
+## Frontend (React + TailwindCSS)
 
 React con Hooks y Context para gestión de estado ligero.
 TailwindCSS para UI moderna y responsiva.
@@ -65,16 +65,16 @@ Recharts para gráficas interactivas (pie, bar, etc.).
 localStorage para persistencia de tokens (PWA-ready).
 React Router DOM para navegación declarativa.
 
-#### 📦 Infraestructura y despliegue
+## Infraestructura y despliegue
 
 Firebase Hosting para el frontend + PWA + HTTPS automático.
 Render.com para el backend con PostgreSQL y Redis conectados externamente.
 Google Cloud Console para configurar OAuth2.
 CORS, CSRF y seguridad por entorno controlada.
 
-#### 🌐 Navegación de usuario y flujos
+## Navegación de usuario y flujos
 
-🧭 Flujo de navegación general
+ Flujo de navegación general
 
 ```mermaid
 graph LR
@@ -88,7 +88,7 @@ graph LR
   F --> I[Ver breakdown de categorías]
 ```
 
-🧪 Casos de uso principales
+ Casos de uso principales
 
 ```mermaid
 graph LR
@@ -99,19 +99,19 @@ graph LR
   A --> F[DELETE /transaction/:id]
 ```
 
-#### 🔐 Decisiones técnicas clave
+## Decisiones técnicas clave
 
-✅ 1. OAuth sin contraseña
+ 1. OAuth sin contraseña
 Usuarios creados vía Google no tienen password (null) y son autenticados solo vía OAuth.
 Esto se maneja sin afectar flujos de autorización ni persistencia.
-✅ 2. JWT + localStorage para PWA
+ 2. JWT + localStorage para PWA
 Se migró de cookies httpOnly a localStorage para permitir el uso de BudgetGenius como Progressive Web App.
 Esto también facilita el funcionamiento offline y reintentos en background.
-✅ 3. Firebase Hosting para frontend
+ 3. Firebase Hosting para frontend
 Permite aprovechar PWA, HTTPS, telemetría, redirects y más.
 Reemplazamos Vercel para centralizar en una plataforma que ofrece mejor integración con el navegador.
 
-#### 📊 Gráficas y visualización de datos
+## Gráficas y visualización de datos
 
 Se incluyó un componente ExpenseCategories con visualización en tiempo real de:
 Total de gastos
@@ -119,33 +119,33 @@ Categoría más costosa
 Distribución porcentual con colores y tooltips
 Estas métricas vienen de un único servicio overviewService.getBreakdownByCategory() reutilizado en varias vistas, cumpliendo el principio DRY.
 
-#### 📈 Resultado actual
+## Resultado actual
 
-✔️ MVP funcional desplegado
+ MVP funcional desplegado
 
-✔️ Usuarios pueden autenticarse y usar la app
+ Usuarios pueden autenticarse y usar la app
 
-✔️ Infraestructura completa: BD, backend, frontend y OAuth
+ Infraestructura completa: BD, backend, frontend y OAuth
 
-✔️ Base sólida para continuar escalando a features premium
+ Base sólida para continuar escalando a features premium
 
-#### 📝 Próximos pasos
+## Próximos pasos
 
 Soporte offline completo (transacciones en background)
 Notificaciones push con Firebase
 Subscripciones premium y pasarela de pagos
 Exportación de datos financieros (CSV, PDF)
 
-#### 📎 Entonces
+## Entonces
 
 BudgetGenius demuestra cómo es posible construir una app funcional, robusta y moderna con herramientas open-source, buenas prácticas y decisiones arquitectónicas pensadas a largo plazo.
 Esperamos que esta experiencia te sirva como guía para tu próximo MVP, startup o proyecto de aprendizaje.
 ¿Quieres explorar el código o contribuir?
 
-- 🌐  Demostración [Budget Genius IA](https://budgetgeniusia.web.app)
+- Demostración [Budget Genius IA](https://budgetgeniusia.web.app)
 
-- 🔗 Repositorio Fullstack (NestJS) (private repo)
+- Repositorio Fullstack (NestJS) (private repo)
 
-##### 🧠 ¿Te interesa construir algo similar?
+### ¿Te interesa construir algo similar?
 
-Síguenos en LinkedIn o contáctanos para colaborar 🚀
+Síguenos en LinkedIn o contáctanos para colaborar

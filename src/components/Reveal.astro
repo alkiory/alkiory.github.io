@@ -1,0 +1,14 @@
+---
+interface Props {
+  as?: string
+  class?: string
+  delay?: number
+}
+
+const { as: tag = 'div', class: className, delay = 0 } = Astro.props as Props
+const Tag = tag as any
+---
+
+<Tag class:list={['reveal', className]} style={`transition-delay:${delay}ms`}>
+  <slot />
+</Tag>

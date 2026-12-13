@@ -1,7 +1,7 @@
 ---
 title: Native App Development vs. Hybrid App Development
 publishDate: 2024-02-26 00:00:00
-img: https://cdn.pixabay.com/photo/2023/01/24/10/30/gearstick-7740670_1280.jpg
+img: ""
 img_alt: Car gear stick, a metaphor for choosing between native and hybrid development
 description: |
   The decision between native and hybrid app development has been ongoing for years.
@@ -18,7 +18,7 @@ tags:
 - Decision matrix
 ---
 
-### Native App Development vs. Hybrid App Development: A Decision Framework
+## Native App Development vs. Hybrid App Development: A Decision Framework
 
 The debate between native and hybrid development has been ongoing for years, and
 both options have their own advantages and disadvantages. To choose well, it helps
@@ -30,7 +30,7 @@ desktop.
 This article breaks down what each approach is *for* — not just what each one *is*
 — and gives a decision matrix you can map your project's profile against.
 
-#### Native Apps: Power and Performance
+### Native Apps: Power and Performance
 
 Native apps are built using the programming language and tools provided by the
 target platform's operating system. For iOS, that is Swift or Objective-C; for
@@ -55,7 +55,7 @@ product is the same on iOS and Android — same screens, same business rules,
 roughly the same UI — paying that cost twice from day one is the most expensive
 way to buy performance you'll probably never need.
 
-#### Hybrid Apps: Versatility and Efficiency
+### Hybrid Apps: Versatility and Efficiency
 
 Hybrid apps are built using web technologies — HTML, CSS, JavaScript (or a
 slightly higher-level abstraction on top of them) — and then packaged in a native
@@ -64,14 +64,14 @@ There are *two distinct categories* under the "hybrid" umbrella, and they trade
 off very differently:
 
 1. **JavaScript-bridge hybrid (React Native, NativeScript, Kmm + bridge)** — the
-   JS thread talks to native widgets over a bridge. UI components are real native
-   widgets; the JS layer is the orchestration. Performance is closer to native
-   because the rendered pixels come from the OS, not from a webview. Discord's
-   mobile app is a well-known example of a feature-rich React Native app.
+ JS thread talks to native widgets over a bridge. UI components are real native
+ widgets; the JS layer is the orchestration. Performance is closer to native
+ because the rendered pixels come from the OS, not from a webview. Discord's
+ mobile app is a well-known example of a feature-rich React Native app.
 2. **Webview hybrid (Ionic, Cordova, Capacitor)** — the entire UI is HTML/CSS/JS
-   inside a webview, with a thin native shell. Very fast to build, very portable
-   across platforms that have a webview, but every animation / scroll / form
-   interaction pays the cost of being a web page inside an app.
+ inside a webview, with a thin native shell. Very fast to build, very portable
+ across platforms that have a webview, but every animation / scroll / form
+ interaction pays the cost of being a web page inside an app.
 
 **Rapid development:** A single codebase runs on every platform with a webview or
 JS bridge, dramatically reducing time and engineering cost to ship the first
@@ -82,7 +82,7 @@ and Android is a canonical example.
 uniformly across every platform; there is no "the iOS bug is fixed but Android is
 two sprints behind" gap.
 
-#### A Decision Matrix
+### A Decision Matrix
 
 Before picking an approach, lay the project's profile against this matrix. Each
 criterion is rated on a coarse scale; the right column summarizes the *cost*
@@ -102,7 +102,7 @@ Read this matrix as a *shape check*, not a score: a "yes" on most rows on the
 right does not mean "hybrid". A "no" on most rows on the right means "stop and
 re-evaluate".
 
-#### Practical Example: a To-Do List Application
+### Practical Example: a To-Do List Application
 
 To illustrate the differences end to end, consider a simple to-do list app — a
 project small enough that you can walk through every choice a real team would
@@ -197,22 +197,20 @@ interaction goes through the webview, and on lower-end Android devices a 60fps
 list scroll can drop below 30fps — which is fine for a to-do list and *not fine*
 for a game or a real-time chart.
 
-#### In summary
-
 **Choose from your product's profile, not your favorite stack.** A guideline:
 
 - Pick **native** when the app's core feature *is* the platform interaction:
-  camera-heavy, real-time, navigation-heavy, or uses the very latest OS APIs
-  you can't ship without. Plan to fund two platform specialists — or accept that
-  parity will lag.
+ camera-heavy, real-time, navigation-heavy, or uses the very latest OS APIs
+ you can't ship without. Plan to fund two platform specialists — or accept that
+ parity will lag.
 - Pick **JS-bridge hybrid** when you have a JavaScript team that can own one
-  codebase and your product's bottlenecks are *not* deep in the platform layer
-  (most consumer apps fall here). Accept that the occasional OS-level feature
-  will need a small native shim.
+ codebase and your product's bottlenecks are *not* deep in the platform layer
+ (most consumer apps fall here). Accept that the occasional OS-level feature
+ will need a small native shim.
 - Pick **webview hybrid** when the app is essentially content + forms + light
-  interactivity (admin tools, dashboards, internal apps) — and when shipping a
-  matching web app on the same day matters. Accept that any "60fps fluid" UX bet
-  has to be re-checked on real low-end Android.
+ interactivity (admin tools, dashboards, internal apps) — and when shipping a
+ matching web app on the same day matters. Accept that any "60fps fluid" UX bet
+ has to be re-checked on real low-end Android.
 
 There is no universally correct answer. The cost of *picking wrong* is usually
 not the rewrite itself — it is the year of features you didn't ship while paying

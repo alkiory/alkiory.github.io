@@ -1,0 +1,14 @@
+---
+import { cn } from '../lib/utils'
+
+const { class: className } = Astro.props as { class?: string }
+---
+
+<svg viewBox="0 0 48 48" fill="none" class={cn('text-primary', className)} aria-hidden="true">
+  <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="1.2" />
+  <circle cx="24" cy="24" r="18.5" stroke="currentColor" stroke-width="0.6" stroke-dasharray="1.5 2.5" />
+  <path d="M24 6 L39.6 33 L8.4 33 Z" stroke="currentColor" stroke-width="0.6" opacity="0.5" />
+  <path d="M15 37 L24 11 L33 37" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M18.5 27.5 C21 25.5 27 25.5 29.5 27.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+  <path d="M24 5.5 L26 9 L24 12.5 L22 9 Z" fill="var(--accent)" />
+</svg>

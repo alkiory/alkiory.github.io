@@ -1,7 +1,7 @@
 ---
 title: "Busy vs. Productive: The Myth of Multitasking"
 publishDate: 2025-08-06 00:00:00
-img: https://images.unsplash.com/photo-1553877522-43269d4ea984
+img: ""
 img_alt: Person surrounded by screens and overlapping tasks
 description: An honest look at multitasking and its impact on real productivity from a professional and daily life perspective.
 tags:
@@ -61,7 +61,7 @@ You're not alone. We all fall into the trap of "being busy" without being effect
 
 Productivity isn't about how many tabs you have open, but how much attention you are capable of sustaining.
 
-#### Sources & Further Reading
+## Sources & Further Reading
 
 - [Monsell (2003) — Task switching, Trends in Cognitive Sciences](https://www.sciencedirect.com/science/article/abs/pii/S1364661303000287)
 - [American Psychological Association — Multitasking: Switching costs](https://www.apa.org/topics/research/multitasking)
