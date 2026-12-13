@@ -10,11 +10,10 @@ import { localePath, type Locale } from '../lib/i18n'
 interface Props {
   featured: Dictionary['featured']
   projects: CollectionEntry<'work'>[]
-  card: Dictionary['card']
   lang: Locale
 }
 
-const { featured, projects, card, lang } = Astro.props as Props
+const { featured, projects, lang } = Astro.props as Props
 ---
 
 <section class="mx-auto max-w-6xl px-5 py-28 md:px-8">
@@ -32,7 +31,7 @@ const { featured, projects, card, lang } = Astro.props as Props
     {
       projects.slice(0, 6).map((project, i) => (
         <Reveal delay={(i % 3) * 120}>
-          <ProjectCard project={project} index={i} lang={lang} labels={card} />
+          <ProjectCard project={project} lang={lang} />
         </Reveal>
       ))
     }

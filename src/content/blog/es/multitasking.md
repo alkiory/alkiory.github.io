@@ -53,7 +53,7 @@ No se trata de eliminar toda multitarea, sino de identificar cuándo realmente n
 * **Descansos sin pantalla** entre bloques de trabajo.
 * **Lista corta de prioridades**: elegir 1 o 2 tareas clave al día que definan si fue productivo.
 
-### Entonces
+### La decisión, en la práctica
 
 No estás solo. Todos caemos en la trampa de "estar ocupados" sin ser efectivos. Pero cada vez que eliges hacer **menos, pero mejor**, estás entrenando tu mente para lo que realmente importa.
 

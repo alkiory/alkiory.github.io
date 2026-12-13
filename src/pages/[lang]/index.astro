@@ -26,7 +26,7 @@ const projects = entriesForLang(await getCollection("work"), lang);
 <BaseLayout lang={lang}>
   <Hero hero={dict.hero} lang={lang} />
   <Pillars pillars={dict.pillars} />
-  <FeaturedProjects featured={dict.featured} projects={projects} card={dict.card} lang={lang} />
+  <FeaturedProjects featured={dict.featured} projects={projects} lang={lang} />
   <JourneyTeaser journey={dict.journey} experience={dict.experience} lang={lang} />
   <section class="mx-auto max-w-6xl px-5 py-28 md:px-8">
     <div class="mb-12 flex flex-col justify-between gap-8 md:flex-row md:items-end">

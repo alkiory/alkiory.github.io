@@ -13,8 +13,6 @@ tags:
 
 When we think about debugging, most developers picture `console.log()` or breakpoints. But there's a lesser-known, highly powerful technique: **Content & Headers Overrides in DevTools**.
 
----
-
 ## What is it?
 
 It's the ability to **modify server responses directly from your browser**, without changing the real *backend*. This includes files (HTML, CSS, JS, images) and HTTP headers (`CORS`, `cache-control`, `Content-Type`, etc.).
@@ -26,8 +24,6 @@ Chrome DevTools allows you to:
 - Disable the cache automatically when overrides are active.
 
 Think of it as a browser-based ***sandbox***.
-
----
 
 ## How does it work?
 
@@ -50,8 +46,6 @@ Once configured, you can start overriding content.
 
 **Pro-Tip**: Changes you make are automatically saved and will persist as long as DevTools is open. The overridden files will have a purple dot icon next to them in both the **Network** and **Sources** panels. To keep track of all your local changes, open the **Changes** panel by pressing `Ctrl+Shift+P` (Windows/Linux) or `Cmd+Shift+P` (Mac) and typing "Show Changes".
 
----
-
 ## Practical Use Cases
 
 - **Testing fixes without touching the *backend***: For example, patching a JS bug in production locally before deploying it.
@@ -62,23 +56,17 @@ Once configured, you can start overriding content.
 - **Faster validation in complex environments**: In companies with long deployment pipelines, overrides accelerate local checks and allow you to quickly test a fix or feature without going through the entire build and deploy cycle.
 - **Experimenting with performance**: You can remove render-blocking resources or test different asset loading strategies to see their impact on page speed.
 
----
-
 ## Limitations
 
 - Changes made in the **Elements** panel DOM are not saved. To make a persistent change, you must edit the file directly in the **Sources** panel.
 - Inline CSS in HTML cannot be overridden from **Styles**; edit it from **Sources** instead.
 - Overrides are local to your machine and browser profile; they do not affect other users.
 
----
-
-## Conclusion
+## Where I landed
 
 **Overrides in DevTools** turn your browser into a local testing lab. They streamline the *test–fail–adjust* cycle, reduce backend dependency, and allow you to simulate real-world scenarios that would otherwise be difficult to reproduce.
 
 More than just a debugging trick, it's a **productivity booster and a developer learning accelerator**.
-
----
 
 ## References
 

@@ -19,7 +19,7 @@ tags:
   - ClientSide
 ---
 
-## Project Overview
+## Why I built it
 
 Have you ever uploaded a photo of your ID or a bank statement to an
 online "Image to PDF" converter? Most of us have, but the reality is
@@ -31,7 +31,7 @@ With that concern in mind, I built my own solution and used it to
 put a key principle into practice: **system design strictly driven
 by use cases and simplicity (YAGNI)**.
 
-Current Features:
+### What it does
 
 - **100% client-side and private:** images never leave your
  device. Works completely offline.
@@ -109,28 +109,28 @@ The pipeline in detail:
  `Blob`, attached to an ephemeral anchor tag, triggered for
  download, and cleaned up from memory via `URL.revokeObjectURL`.
 
-## Key Technical Decisions
+## Decisions that shaped the build
 
- 1. Zero bytes transferred
+### Zero bytes transferred
 
 Images are processed in the browser's RAM. Total privacy, zero
 latency, and full offline support. The use case — converting
 sensitive documents — is precisely the worst possible scenario for
 uploading bytes to a third party.
 
- 2. Native HTML5 instead of node_modules
+### Native HTML5 instead of node_modules
 
 The Canvas 2D API, native Drag & Drop, and `<input type="file">`
 replaced hundreds of megabytes of dependencies. The only external
 artifact is `pdf-lib.min.js`, served locally next to the HTML.
 
- 3. Redaction is a privacy feature, not a design one
+### Redaction is a privacy feature, not a design one
 
 Being able to cover sensitive data with blackout boxes *before*
 generating the PDF is part of the same privacy contract: the edit
 never touches the original image and never leaves the browser.
 
- 4. $0/mo infrastructure
+### $0/mo infrastructure
 
 No backend, no containers, no cron jobs, no pipelines. The entire
 operation is a GitHub Pages deployment (or opening `index.html`
@@ -150,7 +150,7 @@ graph LR
   GEN --> DL["Instant download<br/>straight from memory"]
 ```
 
-## Current Outcome
+## Where it stands today
 
  Full app in production on GitHub Pages — two static files, zero
 pipeline.
@@ -164,7 +164,7 @@ Node runner or host dependencies.
  Offline-capable: once loaded, the page needs no connection at
 all.
 
-## Conclusion
+## What I'd keep, what I'd change
 
 Sometimes the best architecture is not the one that adds more layers
 or microservices, but the one brave enough to **remove them** when

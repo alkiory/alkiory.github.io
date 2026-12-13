@@ -1,0 +1,22 @@
+---
+import type { TocItem } from '../lib/toc'
+
+interface Props {
+  toc: TocItem[]
+  label: string
+}
+
+const { toc, label } = Astro.props as Props
+---
+
+<nav aria-label={label}>
+  <ul class="flex flex-col gap-2 text-sm leading-snug">
+    {toc.map((item) => (
+      <li class={item.depth === 3 ? 'pl-4' : ''}>
+        <a href={`#${item.id}`} class="text-muted-foreground transition-colors hover:text-primary">
+          {item.text}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

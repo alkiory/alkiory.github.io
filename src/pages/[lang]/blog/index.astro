@@ -3,7 +3,6 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import PostList from "../../../components/PostList.astro";
 import Reveal from "../../../components/Reveal.astro";
-import SectionHeading from "../../../components/SectionHeading.astro";
 import { getDictionary } from "../../../lib/content";
 import { entriesForLang } from "../../../lib/content-helpers";
 import { tagCounts } from "../../../lib/tags";
@@ -29,22 +28,32 @@ const topics = tagCounts(posts.map((post) => post.data.tags));
     { lang: "en", href: "/en/blog/" },
   ]}
 >
-  <section class="mx-auto max-w-5xl px-5 pb-12 pt-40 md:px-8">
-    <SectionHeading as="h1" eyebrow={dict.blog.eyebrow} title={dict.blog.title} description={dict.blog.description} />
-    <Reveal delay={120} class="mt-10 flex flex-wrap gap-2">
-      {
-        topics.slice(0, 10).map((topic) => (
-          <a
-            href={`/${lang}/blog/tag/${topic.slug}/`}
-            class="chip rounded-full border border-border px-4 py-1.5 font-serif text-sm uppercase tracking-[0.2em] text-muted-foreground"
-          >
-            {topic.label} <span class="text-primary">{topic.count}</span>
-          </a>
-        ))
-      }
+  <section class="mx-auto max-w-4xl px-5 pb-20 pt-40 md:px-8">
+    <h1 class="font-sans text-[clamp(2.4rem,5vw,3.6rem)] font-semibold leading-[1.1] tracking-[-0.01em] text-foreground">
+      {dict.blog.title}
+    </h1>
+    <p class="mt-5 max-w-2xl text-pretty text-[1.25rem] italic leading-relaxed text-muted-foreground">
+      {dict.blog.description}
+    </p>
+
+    <Reveal delay={120}>
+      <p class="mt-8 text-sm leading-relaxed text-muted-foreground">
+        <span class="italic">{dict.blog.topics}: </span>
+        {
+          topics.slice(0, 10).map((topic, i) => (
+            <Fragment>
+              {i > 0 ? ", " : ""}
+              <a href={`/${lang}/blog/tag/${topic.slug}/`} class="transition-colors hover:text-primary">
+                {topic.label}
+              </a>
+            </Fragment>
+          ))
+        }
+      </p>
     </Reveal>
-    <div class="mt-16">
-      <PostList posts={posts} lang={lang} />
+
+    <div class="mt-14">
+      <PostList posts={posts} lang={lang} heading="h2" />
     </div>
   </section>
 </BaseLayout>

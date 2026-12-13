@@ -62,7 +62,7 @@ Emphasizing the collaboration has clear advantages — more robust products, dig
 
 The rule of thumb: design technology **with** the operational user, not **for** them. Collaboration is the foundation of efficiency in Industry 4.0.
 
-## Conclusion
+## Where I landed
 
 **Mind and hands do not compete. They collaborate.**
 

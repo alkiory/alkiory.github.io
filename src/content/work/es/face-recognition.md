@@ -9,7 +9,7 @@ tags:
 - OpenCV
 ---
 
-## Visión general del proyecto
+## Por qué lo construí
 
 Objetivo: un script de Python autónomo, en un solo archivo, que
 convierta cualquier webcam de laptop o USB en un detector de
@@ -80,7 +80,7 @@ Esta forma nos permite:
  de dejar el dispositivo de cámara bloqueado cuando el usuario
  cierra la ventana.
 
-## Tecnologías utilizadas
+## El stack, pieza por pieza
 
  Runtime / bibliotecas
 
@@ -105,9 +105,9 @@ Esta forma nos permite:
 - Cualquier editor estándar — el script es un único archivo
  Python sin scaffolding de proyecto.
 
-## Decisiones técnicas clave
+## Decisiones que marcaron el build
 
- 1. Haar cascades en lugar de un detector DNN
+### Haar cascades en lugar de un detector DNN
 
 Los detectores de rostros DNN (YuNet, RetinaFace, MediaPipe) son
 más precisos, pero todos ellos arrastran un archivo de modelo
@@ -117,7 +117,7 @@ correr", las Haar cascades bajan la vara lo suficiente como para
 que un lector sin background en ML pueda mapear el código línea
 por línea.
 
- 2. Cámara por defecto como fuente de entrada
+### Cámara por defecto como fuente de entrada
 
 `cv2.VideoCapture(0)` funciona en cualquier laptop y en cualquier
 webcam USB que se registre como `/dev/video0`. No hay flag de
@@ -125,14 +125,14 @@ CLI que configurar, no hay path de dispositivo que adivinar. La
 primera ejecución "simplemente funciona" en el hardware más
 común.
 
- 3. Entregable de un solo archivo
+### Entregable de un solo archivo
 
 Sin `requirements.txt`, sin layout de paquete, sin entry-point.
 El repositorio es el archivo. El trade-off es que escalar más
 allá de un demo (logging, múltiples cámaras, modo headless)
 requeriría reestructurar — pero no es lo que el script busca.
 
-## Resultado actual
+## Dónde está hoy
 
  Script autónomo que corre en una instalación limpia de Python
 con un único `pip install`.
@@ -149,7 +149,7 @@ DNN, cambiar la cámara por un archivo de video o envolver el
 bucle en un endpoint Flask — el enmarcado del pipeline hace
 que cualquiera de estos sea un cambio localizado.
 
-## Conclusión
+## Qué conservaría y qué cambiaría
 
 La detección de rostros en tiempo real es un "hola mundo" con
 una webcam: suficientemente pequeño para caber en un archivo,

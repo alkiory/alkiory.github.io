@@ -1,40 +1,24 @@
 ---
 import type { CollectionEntry } from 'astro:content'
 import HumanText from './HumanText.astro'
-import Icon from './Icon.astro'
 import RuneCard from './RuneCard.astro'
-import { elementFor, type Dictionary } from '../lib/content'
 import { slugFromId } from '../lib/routes-names'
 import type { Locale } from '../lib/i18n'
 
 interface Props {
   project: CollectionEntry<'work'>
-  index: number
   lang: Locale
-  labels: Dictionary['card']
   heading?: 'h2' | 'h3'
 }
 
-const { project, index, lang, labels, heading = 'h3' } = Astro.props as Props
+const { project, lang, heading = 'h3' } = Astro.props as Props
 const slug = slugFromId(project.id)
-const element = elementFor(slug, lang)
 ---
 
 <RuneCard class="group h-full">
-  <a href={`/${lang}/portfolio/${slug}/`} class="flex h-full flex-col gap-5 p-7">
-    <div class="flex items-center justify-between">
-      <span class="font-serif text-sm uppercase tracking-[0.3em] text-muted-foreground">
-        {labels.spell} {String(index + 1).padStart(2, '0')}{element ? ` · ${element}` : ''}
-      </span>
-      <Icon
-        name="arrow-up-right"
-        class="size-5 text-primary transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-      />
-    </div>
+  <a href={`/${lang}/portfolio/${slug}/`} class="flex h-full flex-col gap-4 p-7">
     <HumanText as={heading} text={project.data.title} class="font-serif text-2xl text-foreground" />
     <p class="flex-1 leading-relaxed text-muted-foreground">{project.data.description}</p>
-    <ul class="flex flex-wrap gap-2" aria-label={labels.tech}>
-      {project.data.tags.map((tag) => <li class="rounded-full border border-border px-3 py-1 text-sm text-foreground/80">{tag}</li>)}
-    </ul>
+    <p class="text-sm text-muted-foreground">{project.data.tags.join(', ')}</p>
   </a>
 </RuneCard>

@@ -65,7 +65,7 @@ Building transparent overlays with global input hooks and profiling the isolated
 2. **Repetitive idle loops:** Triggering idle animations with `Math.random()` frequently repeated the same gesture twice in a row, breaking the illusion of an autonomous pet. Replacing pure randomness with a non-repeating shuffle bag across the seven idle behaviors (`lookAround`, `groom`, `blink`, `earTwitch`, `stretch`, `curiousTilt`, and `tailFlick`) made idle transitions feel noticeably more organic.
 3. **WebView2 rendering cost and animation loop tuning:** The initial isolated Windows profile showed an average 3.55% total system CPU usage (56.85% of a single logical core) and 503.6 MB of RAM. After optimizing rendering and animation updates, a second telemetry capture cut CPU consumption by **19.4%** (down to **2.86%** average) and trimmed idle memory down to **429.3 MB**.
 
-## Verifiable Results
+## What I checked
 
 Automated GitHub Actions workflows compile and publish release binaries across all three desktop platforms. In release `v0.1.10` (commit `110881e`), native installer footprints remained compact:
 
@@ -87,7 +87,7 @@ To measure the actual impact after performance optimizations on Windows, I ran a
 | **Exclusive RAM** | **483.34 MB** average (median 484.94 MB; min. 429.28 MB / max. 515.24 MB) | Contained across **7 active processes** (`ElChambeador.exe` + *WebView2* workers), dropping to ~429 MB when idle. |
 | **Stability Under Load** | **±9.86 MB** RAM standard deviation | Zero memory leaks during continuous execution; brief CPU spikes align strictly with rapid typing and cursor bursts. |
 
-## Conclusion
+## What I'd keep, what I'd change
 
 **elChambeador** proves that choosing the right primitives from day one matters for desktop apps that run all day alongside your workflow: delegating global input capture to **Rust** and rendering to **SVG with `animejs**` inside **Tauri v2** is enough to ship native **2–5 MB** installers without bundling a full Chromium runtime.
 

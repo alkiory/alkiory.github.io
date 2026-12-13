@@ -2,9 +2,8 @@
 import { getCollection, render, type CollectionEntry } from "astro:content";
 
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import Icon from "../../../components/Icon.astro";
+import ArticleLayout from "../../../components/ArticleLayout.astro";
 import ArticleNav from "../../../components/ArticleNav.astro";
-import ArticleToc from "../../../components/ArticleToc.astro";
 import { ROUTE_NAMES, splitContentId, slugFromId } from "../../../lib/routes-names";
 import { getDictionary } from "../../../lib/content";
 import { articleLinks } from "../../../lib/article";
@@ -40,7 +39,6 @@ const toc = tocFromMarkdown(blog.body ?? "");
 const allPosts = await getCollection("blog");
 const langPosts = entriesForLang(allPosts, lang);
 
-// `langPosts` is newest-first: the entry above this one is newer.
 const index = langPosts.findIndex((post) => post.id === blog.id);
 const newer = index > 0 ? langPosts[index - 1] : undefined;
 const older =
@@ -87,6 +85,8 @@ const jsonLd = [
       ? new URL(blog.data.img, Astro.site ?? "https://alkiory.com").toString()
       : undefined,
     keywords: blog.data.tags.join(", "),
+    articleSection: blog.data.tags[0],
+    wordCount: (blog.body ?? "").trim().split(/\s+/).length,
     mainEntityOfPage: canonical,
   },
   {
@@ -123,100 +123,62 @@ const jsonLd = [
   alternates={alternates}
   jsonLd={jsonLd}
 >
-  <article class="mx-auto max-w-3xl px-5 pb-24 pt-32 md:px-8 md:pt-40">
-    <a
-      href={`/${lang}${ROUTE_NAMES.BLOG}/`}
-      class="group inline-flex items-center gap-2 font-serif text-sm uppercase tracking-[0.28em] text-muted-foreground transition-colors hover:text-primary"
-    >
-      <Icon name="arrow-right" class="size-4 rotate-180 transition-transform group-hover:-translate-x-1" />
-      {dict.blog.back}
-    </a>
+  <ArticleLayout
+    title={blog.data.title}
+    description={blog.data.description}
+    lang={lang}
+    date={blog.data.publishDate}
+    readingMinutes={readingMinutes}
+    tags={blog.data.tags}
+    toc={toc}
+    backHref={`/${lang}${ROUTE_NAMES.BLOG}/`}
+    backLabel={dict.blog.back}
+    tocLabel={dict.blog.onThisPage}
+    tagsLabel={dict.blog.topics}
+    cover={blog.data.img || undefined}
+    coverAlt={blog.data.img_alt}
+    tagHref={(tag) => `/${lang}${ROUTE_NAMES.BLOG}/tag/${tagSlug(tag)}/`}
+  >
+    <Content />
 
-    <p class="mt-10 flex flex-wrap items-center gap-x-3 gap-y-1 font-serif text-sm uppercase tracking-[0.28em]">
-      {blog.data.tags[0] && <span class="text-accent">{blog.data.tags[0]}</span>}
-      <span class="text-muted-foreground" aria-hidden="true">·</span>
-      <time datetime={isoDate(blog.data.publishDate)} class="text-muted-foreground">
-        {formatDate(blog.data.publishDate, lang)}
-      </time>
-      <span class="text-muted-foreground" aria-hidden="true">·</span>
-      <span class="text-muted-foreground">{readingMinutes} {dict.blog.readingTime}</span>
-    </p>
+    <Fragment slot="end">
+      <p class="mt-12 border-l-2 border-primary pl-5 text-muted-foreground italic">{dict.blog.author}</p>
 
-    <h1 class="mt-5 text-balance font-serif text-4xl font-semibold leading-tight text-foreground md:text-5xl">
-      {blog.data.title}
-    </h1>
-    <p class="mt-6 text-pretty text-xl leading-relaxed text-muted-foreground">{blog.data.description}</p>
+      {
+        related.length > 0 && (
+          <section class="mt-16" aria-label={dict.blog.related}>
+            <h2 class="text-2xl font-semibold text-foreground">{dict.blog.related}</h2>
+            <ul class="mt-4 flex flex-col">
+              {related.map((post) => (
+                <li class="border-b border-border first:border-t">
+                  <a
+                    href={`/${lang}${ROUTE_NAMES.BLOG}/${slugFromId(post.id)}/`}
+                    class="group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4"
+                  >
+                    <span class="font-serif text-lg leading-snug text-foreground transition-colors group-hover:text-primary">
+                      {post.data.title}
+                    </span>
+                    <time
+                      datetime={isoDate(post.data.publishDate)}
+                      class="text-sm text-muted-foreground"
+                    >
+                      {formatDate(post.data.publishDate, lang)}
+                    </time>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
 
-    {
-      blog.data.img && (
-        <figure class="mt-10">
-          <img
-            src={blog.data.img}
-            alt={blog.data.img_alt || ""}
-            width="1280"
-            height="720"
-            loading="eager"
-            decoding="async"
-            class="w-full rounded-lg border border-border"
-          />
-        </figure>
-      )
-    }
-
-    <ArticleToc toc={toc} label={dict.blog.onThisPage} />
-
-    <div class="md mt-12">
-      <Content />
-    </div>
-
-    {
-      blog.data.tags.length > 0 && (
-        <ul class="mt-12 flex flex-wrap gap-2 border-t border-border pt-8">
-          {blog.data.tags.map((tag) => (
-            <li>
-              <a
-                href={`/${lang}${ROUTE_NAMES.BLOG}/tag/${tagSlug(tag)}/`}
-                class="chip inline-block rounded-full border border-border px-3 py-1 font-serif text-sm uppercase tracking-[0.2em] text-muted-foreground"
-              >
-                {tag}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )
-    }
-
-    <p class="mt-10 border-l-2 border-primary pl-5 text-muted-foreground italic">{dict.blog.author}</p>
-
-    {
-      related.length > 0 && (
-        <section class="mt-16" aria-label={dict.blog.related}>
-          <h2 class="font-serif text-2xl font-semibold text-foreground">{dict.blog.related}</h2>
-          <ul class="mt-6 flex flex-col border-t border-border">
-            {related.map((post) => (
-              <li class="border-b border-border">
-                <a
-                  href={`/${lang}${ROUTE_NAMES.BLOG}/${slugFromId(post.id)}/`}
-                  class="group flex items-center justify-between gap-6 py-4"
-                >
-                  <span class="font-serif text-lg text-foreground transition-colors group-hover:text-primary">
-                    {post.data.title}
-                  </span>
-                  <Icon name="arrow-up-right" class="size-4 shrink-0 text-muted-foreground" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    <ArticleNav
-      previous={older && { href: `/${lang}${ROUTE_NAMES.BLOG}/${slugFromId(older.id)}/`, title: older.data.title }}
-      next={newer && { href: `/${lang}${ROUTE_NAMES.BLOG}/${slugFromId(newer.id)}/`, title: newer.data.title }}
-      previousLabel={dict.blog.previous}
-      nextLabel={dict.blog.next}
-      label={dict.blog.moreNotes}
-    />
-  </article>
+      <ArticleNav
+        previous={older && { href: `/${lang}${ROUTE_NAMES.BLOG}/${slugFromId(older.id)}/`, title: older.data.title }}
+        next={newer && { href: `/${lang}${ROUTE_NAMES.BLOG}/${slugFromId(newer.id)}/`, title: newer.data.title }}
+        previousLabel={dict.blog.previous}
+        nextLabel={dict.blog.next}
+        label={dict.blog.moreNotes}
+      />
+    </Fragment>
+  </ArticleLayout>
 </BaseLayout>

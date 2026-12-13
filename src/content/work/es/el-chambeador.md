@@ -87,7 +87,7 @@ Para medir el impacto real tras las optimizaciones de rendimiento en Windows, ej
 | **Memoria RAM exclusiva** | **483,34 MB** promedio (mediana 484,94 MB; mín. 429,28 MB / máx. 515,24 MB) | Consumo contenido en **7 procesos activos** (`ElChambeador.exe` + subprocesos de *WebView2*), bajando a ~429 MB cuando entra en reposo. |
 | **Estabilidad bajo actividad** | Desviación estándar de **±9,86 MB** en RAM | Sin fugas de memoria en ejecución continua; los picos puntuales responden únicamente a ráfagas rápidas de teclado y ratón. |
 
-## Conclusión
+## Qué conservaría y qué cambiaría
 
 **elChambeador** demuestra que elegir las herramientas adecuadas desde el inicio marca la diferencia en aplicaciones de escritorio que conviven todo el día con el usuario: delegar la captura global de eventos a **Rust** y el renderizado a **SVG con `animejs**` dentro de **Tauri v2** basta para distribuir instaladores nativos de **2 a 5 MB** sin arrastrar un motor Chromium completo.
 

@@ -20,7 +20,7 @@ tags:
   - Firebase
 ---
 
-## Project Overview
+## Why I built it
 
 Language History — *La Historia de Nuestra Voz* — is an interactive
 atlas built around a simple question: **how can a complex story about
@@ -89,7 +89,7 @@ This separation gives the project a few useful properties:
  archive are shipped with the build, avoiding hotlinking and CORS
  surprises during a presentation or classroom session.
 
-## Technologies Used
+## The stack, piece by piece
 
  **Presentation**
 
@@ -164,7 +164,7 @@ expected files, valid binary signatures and acceptable size limits before
 assets are published. A Docker + Nginx alternative is also documented for
 self-hosted deployments.
 
-## Current Outcome
+## Where it stands today
 
  A visually rich, backend-free atlas that loads historical data from a
 versioned local source.

@@ -43,8 +43,6 @@ Even outside of work, we have normalized multitasking: cooking while listening t
 
 And the result is similar: less presence, more exhaustion, less enjoyment.
 
----
-
 ## So, What Do We Do?
 
 It's not about eliminating all multitasking, but about identifying when it truly **sabotages** us. Here are some practical ideas:

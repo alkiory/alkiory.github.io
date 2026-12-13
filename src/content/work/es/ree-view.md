@@ -25,7 +25,7 @@ tags:
   - recharts
 ---
 
-## Visión general del proyecto
+## Por qué lo construí
 
 Objetivo: tomar la **API pública de REE (`apidatos`)** y convertirla en
 un visualizador que responda las preguntas que de verdad se le hacen a
@@ -96,9 +96,9 @@ Esta forma nos permite:
  invirtiendo una variable de entorno, así el loop de UI nunca se
  bloquea esperando a la API pública.
 
-## Tecnologías utilizadas
+## El stack, pieza por pieza
 
- Frontend (`frontend/`)
+### Frontend (`frontend/`)
 
 - **React 19** con render concurrente para aguantar el dashboard
  pesado en gráficos sin trabarse en rangos largos de fechas.
@@ -116,7 +116,7 @@ Esta forma nos permite:
 - **react-datepicker** para el input de rango de fechas, con hooks
  de validación atados al contrato del resolver.
 
- Backend (`backend/`)
+### Backend (`backend/`)
 
 - **NestJS 10** como framework de aplicación — los módulos, el DI,
  los decorators y los hooks de lifecycle calzan 1:1 con la superficie
@@ -132,9 +132,9 @@ Esta forma nos permite:
 - **class-validator** + **class-transformer** para validar la forma
  de los inputs en cada argumento de resolver.
 
-## Decisiones técnicas clave
+## Decisiones que marcaron el build
 
- 1. GraphQL como contrato, REST como upstream
+### GraphQL como contrato, REST como upstream
 
 REE expone endpoints REST cuya forma cambia por categoría.
 Envolviéndolos detrás de una única capa de resolvers GraphQL, el
@@ -144,7 +144,7 @@ backend absorbe cada cambio de JSON del upstream en un adaptador
 chico. Si mañana REE retira un endpoint, sólo se mueve
 `ReeClientService`.
 
- 2. Caché read-through en MongoDB con TTL de 24h
+### Caché read-through en MongoDB con TTL de 24h
 
 La API pública de REE queda muy por debajo de las
 requests-por-segundo que un visualizador produce naturalmente (cada
@@ -154,14 +154,14 @@ vence los documentos pasadas las 24h, así el costo en estado estable
 sobre REE baja de "cada interacción de página" a "una consulta por
 (endpoint, día)".
 
- 3. `@nestjs/throttler` para proteger al upstream
+### `@nestjs/throttler` para proteger al upstream
 
 La caché oculta el caso *caliente*; `@nestjs/throttler` sobre la
 capa de resolvers oculta los casos *frío* y *de abuso*. Juntos
 mantienen al proyecto bien dentro de los límites de la API pública
 de REE sin sacrificar la respuesta del frontend.
 
- 4. El smoke test es posible end-to-end gracias al stack healthchecked de Compose
+### El smoke test es posible end-to-end gracias al stack healthchecked de Compose
 
 El **contrato end-to-end de 6 fases** que ejecuta `verify-stack.sh`
 (cubierto arriba en ``) solo funciona porque el Compose de 3
@@ -169,7 +169,7 @@ servicios pinea el orden de arranque en healthchecks — sin ese
 gate, CI vería `up --build` como "running" antes de que el backend
 terminara de arrancar, y el smoke test mentiría.
 
-## Infraestructura y despliegue
+## Cómo corre
 
 El proyecto entero se entrega como un Compose de Docker de 3
 servicios, y el mismo stack también se puede levantar en modo dev
@@ -220,7 +220,7 @@ docker-compose up -d --build
 # MongoDB   → mongodb://localhost:27017     (DB: energy-balance)
 ```
 
-## Resultado actual
+## Dónde está hoy
 
  Visualizador fullstack desplegable con un único
 `docker-compose up` y consultable end-to-end vía GraphQL.
@@ -231,10 +231,10 @@ sesiones exploratorias intensas, con TTL de 24h regulable por env.
  Smoke test pasando las 6 fases end-to-end — stack-up, cada resolver
 y el guard de rate-limit.
 
- Frontend utilizable contra un backend mockeado en dev, así el
+### Frontend utilizable contra un backend mockeado en dev, así el
 loop de UI nunca se bloquea esperando a la API pública.
 
-## Conclusión
+## Qué conservaría y qué cambiaría
 
 Ree View demuestra que una fuente de datos pública en tiempo real
 puede alimentar un producto de datos con forma de producción sin

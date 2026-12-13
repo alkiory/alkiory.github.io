@@ -155,22 +155,6 @@
     border-color: color-mix(in oklab, var(--primary) 55%, transparent);
     color: var(--foreground);
   }
-  .row-soft {
-    position: relative;
-    isolation: isolate;
-  }
-  .row-soft::before {
-    content: '';
-    position: absolute;
-    inset: 0 -0.75rem;
-    z-index: -1;
-    border-radius: 0.375rem;
-    background: transparent;
-    transition: background-color 0.3s ease;
-  }
-  .row-soft:hover::before {
-    background-color: color-mix(in oklab, var(--card) 55%, transparent);
-  }
 }
 
 /* Rune card glow follows the pointer */
@@ -286,10 +270,29 @@
 .md {
   color: var(--foreground);
   font-size: 1.1875rem;
-  line-height: 1.75;
+  line-height: 1.8;
+  text-wrap: pretty;
 }
 .md > * + * {
-  margin-top: 1.4em;
+  margin-top: 1.5em;
+}
+.md > p:first-of-type::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  font-family: var(--font-serif);
+  font-size: 3.5em;
+  line-height: 0.82;
+  color: var(--primary);
+}
+@media (max-width: 640px) {
+  .md > p:first-of-type::first-letter {
+    float: none;
+    margin: 0;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+  }
 }
 .md h2,
 .md h3,
@@ -304,8 +307,6 @@
 }
 .md h2 {
   font-size: 2rem;
-  padding-bottom: 0.4em;
-  border-bottom: 1px solid var(--border);
 }
 .md h3 {
   font-size: 1.45rem;
@@ -364,10 +365,21 @@
   margin-top: 0.45em;
 }
 .md blockquote {
-  border-left: 2px solid var(--primary);
-  padding: 0.2em 0 0.2em 1.2em;
-  color: var(--muted-foreground);
+  margin: 2.4em 0;
+  padding: 0;
+  font-family: var(--font-serif);
+  font-size: 1.35em;
   font-style: italic;
+  line-height: 1.5;
+  color: var(--foreground);
+}
+.md blockquote::before {
+  content: '“';
+  display: block;
+  margin-bottom: 0.1em;
+  font-size: 2.4em;
+  line-height: 0.5;
+  color: var(--primary);
 }
 .md blockquote p + p {
   margin-top: 0.8em;

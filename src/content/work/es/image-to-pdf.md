@@ -19,7 +19,7 @@ tags:
   - ClientSide
 ---
 
-## Visión general del proyecto
+## Por qué lo construí
 
 ¿Alguna vez subiste una foto de tu DNI o un documento bancario a un
 convertidor online de "Imagen a PDF"? La mayoría de nosotros lo hizo,
@@ -111,29 +111,29 @@ El pipeline en detalle:
  un `Blob`, se attacha a un anchor efímero, se dispara la
  descarga y se limpia de memoria con `URL.revokeObjectURL`.
 
-## Decisiones técnicas clave
+## Decisiones que marcaron el build
 
- 1. 0 bytes transferidos
+### 0 bytes transferidos
 
 Las imágenes se procesan en la memoria RAM del navegador. Privacidad
 total, latencia cero y compatible offline. El caso de uso —
 convertir documentos sensibles — es exactamente el peor escenario
 posible para subir bytes a un tercero.
 
- 2. HTML5 nativo en lugar de node_modules
+### HTML5 nativo en lugar de node_modules
 
 La Canvas 2D API, el Drag & Drop nativo y `<input type="file">`
 sustituyeron a cientos de megabytes en dependencias. El único
 artefacto externo es `pdf-lib.min.js`, servido localmente junto al
 HTML.
 
- 3. La redacción es un feature de privacidad, no de diseño
+### La redacción es un feature de privacidad, no de diseño
 
 Poder tapar datos sensibles con cajas negras *antes* de generar el
 PDF es parte del mismo contrato de privacidad: la edición nunca
 toca la imagen original ni sale del navegador.
 
- 4. Infraestructura $0/mes
+### Infraestructura $0/mes
 
 Sin backend, sin contenedores, sin cron jobs, sin pipelines. Toda la
 operación es un GitHub Pages (o abrir `index.html` directo en el
@@ -152,7 +152,7 @@ graph LR
   GEN --> DL["Descarga instantánea<br/>desde memoria"]
 ```
 
-## Resultado actual
+## Dónde está hoy
 
  App completa en producción en GitHub Pages — dos archivos
 estáticos, cero pipeline.
@@ -166,7 +166,7 @@ sin runner de Node ni dependencias de host.
  Compatible offline: una vez cargada, la página no necesita
 conexión para nada.
 
-## Conclusión
+## Qué conservaría y qué cambiaría
 
 A veces, la mejor arquitectura no es la que añade más capas o
 microservicios, sino la que tiene la valentía de **eliminarlos**

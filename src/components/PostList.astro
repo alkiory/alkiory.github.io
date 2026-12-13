@@ -1,6 +1,5 @@
 ---
 import type { CollectionEntry } from 'astro:content'
-import Icon from './Icon.astro'
 import Reveal from './Reveal.astro'
 import { formatDate } from '../lib/dates'
 import { slugFromId } from '../lib/routes-names'
@@ -9,9 +8,11 @@ import type { Locale } from '../lib/i18n'
 interface Props {
   posts: CollectionEntry<'blog'>[]
   lang: Locale
+  heading?: 'h2' | 'h3'
 }
 
-const { posts, lang } = Astro.props as Props
+const { posts, lang, heading = 'h3' } = Astro.props as Props
+const Heading = heading
 ---
 
 <ul class="flex flex-col border-t border-border">
@@ -20,26 +21,22 @@ const { posts, lang } = Astro.props as Props
       <Reveal as="li" delay={Math.min(i, 6) * 60}>
         <a
           href={`/${lang}/blog/${slugFromId(post.id)}/`}
-          class="row-soft group grid grid-cols-[1fr_auto] items-center gap-6 border-b border-border py-6 md:grid-cols-[9rem_1fr_auto]"
+          class="group grid gap-2 border-b border-border py-7 md:grid-cols-[7.5rem_minmax(0,1fr)] md:gap-8"
         >
-          <span class="hidden flex-col gap-1 md:flex">
-            <span class="font-serif text-sm uppercase tracking-[0.24em] text-accent">
-              {post.data.tags[0] ?? ''}
-            </span>
-            <time
-              datetime={post.data.publishDate.toISOString().slice(0, 10)}
-              class="text-xs uppercase tracking-[0.18em] text-muted-foreground"
-            >
-              {formatDate(post.data.publishDate, lang)}
-            </time>
-          </span>
-          <span class="text-pretty font-serif text-lg leading-snug text-foreground transition-[color,transform] duration-300 group-hover:translate-x-2 group-hover:text-primary md:text-xl">
-            {post.data.title}
-          </span>
-          <Icon
-            name="arrow-up-right"
-            class="size-5 text-muted-foreground transition-colors group-hover:text-primary"
-          />
+          <time
+            datetime={post.data.publishDate.toISOString().slice(0, 10)}
+            class="text-sm italic text-muted-foreground md:pt-2"
+          >
+            {formatDate(post.data.publishDate, lang)}
+          </time>
+          <div>
+            <Heading class="text-pretty text-[1.4rem] font-semibold leading-snug text-foreground transition-colors group-hover:text-primary">
+              {post.data.title}
+            </Heading>
+            <p class="mt-2 max-w-2xl text-pretty leading-relaxed text-muted-foreground">
+              {post.data.description}
+            </p>
+          </div>
         </a>
       </Reveal>
     ))

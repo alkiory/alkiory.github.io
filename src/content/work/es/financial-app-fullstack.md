@@ -17,7 +17,7 @@ tags:
   - ArquitecturaHexagonal
 ---
 
-## Visión general del proyecto
+## Por qué lo construí
 
 Objetivo: Permitir que usuarios puedan gestionar sus finanzas personales fácilmente desde cualquier dispositivo, visualizando métricas clave y patrones de gasto.
 Funcionalidades actuales:
@@ -47,9 +47,9 @@ Testear fácilmente reglas de negocio (dominio puro).
 Cambiar proveedores sin alterar la lógica central.
 Adaptar el backend a otros frontends (mobile, CLI, etc.).
 
-## Tecnologías utilizadas
+## El stack, pieza por pieza
 
- Backend (NestJS + TypeORM)
+### Backend (NestJS + TypeORM)
 NestJS como framework escalable con soporte para testing e inyección de dependencias.
 TypeORM + PostgreSQL para ORM y base de datos relacional.
 Redis para caching (tokens, sesiones).
@@ -65,14 +65,14 @@ Recharts para gráficas interactivas (pie, bar, etc.).
 localStorage para persistencia de tokens (PWA-ready).
 React Router DOM para navegación declarativa.
 
-## Infraestructura y despliegue
+## Cómo corre
 
 Firebase Hosting para el frontend + PWA + HTTPS automático.
 Render.com para el backend con PostgreSQL y Redis conectados externamente.
 Google Cloud Console para configurar OAuth2.
 CORS, CSRF y seguridad por entorno controlada.
 
-## Navegación de usuario y flujos
+## Cómo se mueve la gente por la app
 
  Flujo de navegación general
 
@@ -99,15 +99,15 @@ graph LR
   A --> F[DELETE /transaction/:id]
 ```
 
-## Decisiones técnicas clave
+## Decisiones que marcaron el build
 
- 1. OAuth sin contraseña
+### OAuth sin contraseña
 Usuarios creados vía Google no tienen password (null) y son autenticados solo vía OAuth.
 Esto se maneja sin afectar flujos de autorización ni persistencia.
- 2. JWT + localStorage para PWA
+### JWT + localStorage para PWA
 Se migró de cookies httpOnly a localStorage para permitir el uso de BudgetGenius como Progressive Web App.
 Esto también facilita el funcionamiento offline y reintentos en background.
- 3. Firebase Hosting para frontend
+### Firebase Hosting para frontend
 Permite aprovechar PWA, HTTPS, telemetría, redirects y más.
 Reemplazamos Vercel para centralizar en una plataforma que ofrece mejor integración con el navegador.
 
@@ -119,7 +119,7 @@ Categoría más costosa
 Distribución porcentual con colores y tooltips
 Estas métricas vienen de un único servicio overviewService.getBreakdownByCategory() reutilizado en varias vistas, cumpliendo el principio DRY.
 
-## Resultado actual
+## Dónde está hoy
 
  MVP funcional desplegado
 

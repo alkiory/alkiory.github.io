@@ -20,7 +20,7 @@ tags:
   - SingleBinary
 ---
 
-## Project Overview
+## Why I built it
 
 Goal: give a home lab host a single page that answers the four
 questions I keep asking it — *is the host alive, is the network
@@ -28,7 +28,7 @@ alive, are my containers healthy, what am I actually running* — and
 nothing more than that. No historical graphs, no alerts, no agent
 fleet.
 
-Current Features:
+### What it does
 
 - Four auto-refreshing cards: **Hardware** (CPU, memory, swap,
  disks, optional temperature), **Network** (interfaces, link
@@ -76,9 +76,9 @@ This structure allows us to:
  until the first tick completes, so a reverse proxy can hold
  health checks without ever serving a half-initialized page.
 
-## Technologies Used
+## The stack, piece by piece
 
- Backend (Go standard library)
+### Backend (Go standard library)
 
 - Go 1.25 with `net/http`, `html/template`, `embed.FS`, and
  `log/slog` from the stdlib. No web framework, no template
@@ -92,7 +92,7 @@ This structure allows us to:
  (`compose.yml`, `compose.yaml`, `docker-compose.yml`,
  `docker-compose.yaml`, depth-3, symlinks skipped).
 
- Frontend (vanilla JavaScript + handcrafted CSS)
+### Frontend (vanilla JavaScript + handcrafted CSS)
 
 - One HTML template (`layout.html`) plus four card partials in
  `web/templates/partials/`.
@@ -102,7 +102,7 @@ This structure allows us to:
  endpoints with `fetch()` and replaces the card innerHTML.
 - No React, no HTMX, no framework, no build step.
 
-## Infrastructure and Deployment
+## How it runs
 
 - Multi-stage `Dockerfile`: Go 1.25 builder, `alpine:3.20`
  runtime with embedded assets and a non-root `appuser` account.
@@ -117,7 +117,7 @@ This structure allows us to:
 - No persistent storage, no migrations, one volume-less container
  per host.
 
-## User Navigation and Flows
+## How people move through it
 
 <!-- canonical: ../snippets/user-navigation-en.md -->
 
@@ -132,7 +132,7 @@ graph LR
   GET_READY["GET /readyz"] --> READY["ready / 503 priming"]
 ```
 
- Cold-start sequence:
+### Cold-start sequence
 
 <!-- canonical: ../snippets/cold-start-en.md -->
 
@@ -146,9 +146,9 @@ graph LR
   F --> G["/readyz 200 ready"]
 ```
 
-## Key Technical Decisions
+## Decisions that shaped the build
 
- 1. Snapshot + Poller over direct handler calls
+### Snapshot + Poller over direct handler calls
 
 The first version bound Docker SDK calls straight into HTTP
 handlers. Every browser refresh hit the socket proxy at 100% CPU.
@@ -156,7 +156,7 @@ Moving the collection into a single goroutine that atomically
 swaps `snapshot.Snapshot` reduced RSS from pegged to under 50 MB
 and removed flicker.
 
- 2. Docker is a guest of the host, not a friend
+### Docker is a guest of the host, not a friend
 
 The dashboard talks to Docker only through a TCP socket proxy
 (`tecnativa/docker-socket-proxy`). Mounting
@@ -164,13 +164,13 @@ The dashboard talks to Docker only through a TCP socket proxy
 is a bug in the host; the socket proxy keeps that surface narrow
 and inspectable.
 
- 3. The four cards are the entire feature surface
+### The four cards are the entire feature surface
 
 A historical-graph view, an alerting pipeline, and an agent fleet
 are out of scope. A home lab does not need Datadog; it needs the
 only browser tab you keep open.
 
-## Data Visualization and Card Contents
+## What the page shows
 
 Each card pulls straight from the snapshot. There is no
 "dashboard-as-config" — the cards have a fixed shape and the
@@ -192,7 +192,7 @@ poller decides what fills them.
  `homelab.*` labels. Only `http:` and `https:` URLs are
  rendered as links.
 
-## Current Outcome
+## Where it stands today
 
  Single-binary service in production across multiple home lab
 hosts.
@@ -207,7 +207,7 @@ restarting the dashboard.
  Build is reproducible: `go build .` from Go 1.25 reproduces
 the binary byte-for-byte against the vendored lockfile.
 
-## Conclusion
+## What I'd keep, what I'd change
 
 hm-dashboard proves you can self-host a single page that covers
 the four questions a home lab actually gets asked, with one Go

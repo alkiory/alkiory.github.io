@@ -12,9 +12,7 @@ tags:
 - DOM
 ---
 
-## Understanding the Critical Rendering Path (CRP) in Web Development
-
----
+## What the critical rendering path actually is
 
 The **Critical Rendering Path (CRP)** is a key concept in web performance optimization, focusing on how browsers convert HTML, CSS, and JavaScript into pixels on a screen. Understanding the CRP helps developers optimize their websites for faster load times and better user experiences. In this article, we’ll explore the CRP in detail, explain its components, and provide practical tips and resources for optimization.
 
@@ -30,7 +28,7 @@ The Critical Rendering Path refers to the sequence of steps the browser takes to
 
 ## Steps of the Critical Rendering Path
 
-### 1. Parsing HTML and Building the DOM
+### Parsing HTML and Building the DOM
 
 The browser begins by parsing the HTML document to construct the DOM. The DOM is a tree-like structure that represents the content and structure of the web page.
 
@@ -63,7 +61,7 @@ The browser begins by parsing the HTML document to construct the DOM. The DOM is
               └── Welcome to my website.
   ```
 
-### 2. Parsing CSS and Building the CSSOM
+### Parsing CSS and Building the CSSOM
 
 Simultaneously, the browser parses the CSS files to construct the CSSOM, which represents the styles applied to the DOM elements.
 
@@ -88,7 +86,7 @@ Simultaneously, the browser parses the CSS files to construct the CSSOM, which r
       └── color: blue
   ```
 
-### 3. Creating the Render Tree
+### Creating the Render Tree
 
 The browser combines the DOM and CSSOM to create the Render Tree, which represents the visual elements on the screen.
 
@@ -101,14 +99,14 @@ The browser combines the DOM and CSSOM to create the Render Tree, which represen
       └── RenderP
   ```
 
-### 4. Layout
+### Layout
 
 The browser calculates the layout of each element in the Render Tree, determining their size and position on the screen.
 
 - **Example:**
  - The browser determines the position and size of the `<h1>` and `<p>` elements based on the applied styles.
 
-### 5. Painting
+### Painting
 
 Finally, the browser paints the pixels to the screen, rendering the visual representation of the web page.
 
@@ -116,7 +114,7 @@ Finally, the browser paints the pixels to the screen, rendering the visual repre
 
 Optimizing the CRP involves minimizing the time it takes for a browser to render the page. Here are some practical tips:
 
-### 1. Minimize Critical Resources
+### Minimize Critical Resources
 
 - **Inline Critical CSS:** Place critical CSS directly in the HTML `<head>` to reduce render-blocking resources.
 
@@ -131,7 +129,7 @@ Optimizing the CRP involves minimizing the time it takes for a browser to render
   </style>
   ```
 
-### 2. Defer Non-Essential JavaScript
+### Defer Non-Essential JavaScript
 
 - **Async and Defer Attributes:** Use the `async` and `defer` attributes to load JavaScript files without blocking the rendering.
 
@@ -139,12 +137,12 @@ Optimizing the CRP involves minimizing the time it takes for a browser to render
   <script src="script.js" defer></script>
   ```
 
-### 3. Optimize CSS Delivery
+### Optimize CSS Delivery
 
 - **Critical CSS:** Extract and inline only the critical CSS needed for above-the-fold content.
  - Tools like [Critical](https://github.com/addyosmani/critical) can automate this process.
 
-### 4. Minimize Render-Blocking Resources
+### Minimize Render-Blocking Resources
 
 - **Load CSS First:** Ensure CSS files are loaded before rendering content. Use the `<link>` tag with the `rel="stylesheet"` attribute in the `<head>`.
 
@@ -167,8 +165,6 @@ Optimizing the CRP involves minimizing the time it takes for a browser to render
  - [Critical on GitHub](https://github.com/addyosmani/critical)
 
 Understanding and optimizing the Critical Rendering Path is essential for enhancing web performance. By focusing on efficient HTML, CSS, and JavaScript delivery, you can ensure faster load times and a better user experience. Utilize the tools and techniques discussed to analyze and optimize your web pages, making them more responsive and user-friendly.
-
----
 
 *Sources & Further Reading:*
 

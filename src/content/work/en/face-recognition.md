@@ -10,7 +10,7 @@ tags:
 - OpenCV
 ---
 
-## Project Overview
+## Why I built it
 
 Goal: a self-contained, single-file Python script that turns any
 default laptop or USB webcam into a live face detector — useful as
@@ -25,7 +25,7 @@ OpenCV Haar cascade classifier that ships with the library, so the
 script is clone-and-run on any machine that has Python 3 and a
 working camera.
 
-Current features:
+### What it does
 
 - Opens the default camera with `cv2.VideoCapture(0)` and reads
  frames in a tight `while True` loop.
@@ -75,7 +75,7 @@ This shape lets us:
  risk of leaving the camera device locked when the user closes
  the window.
 
-## Technologies Used
+## The stack, piece by piece
 
  Runtime / libraries
 
@@ -96,9 +96,9 @@ This shape lets us:
 - Any standard editor — the script is a single Python file with
  no project scaffolding.
 
-## Key Technical Decisions
+## Decisions that shaped the build
 
- 1. Haar cascades instead of a DNN detector
+### Haar cascades instead of a DNN detector
 
 DNN face detectors (YuNet, RetinaFace, MediaPipe) are more
 accurate, but every one of them pulls a model file plus a
@@ -107,21 +107,21 @@ script whose value proposition is "clone, install, run",
 Haar cascades lower the bar enough that a reader without any ML
 background can mentally map the code line by line.
 
- 2. Default camera as the input source
+### Default camera as the input source
 
 `cv2.VideoCapture(0)` works on any laptop and on any USB
 webcam that registers as `/dev/video0`. There is no CLI flag to
 configure, no path to a device to guess. The first run "just
 works" on the most common hardware.
 
- 3. Single-file deliverable
+### Single-file deliverable
 
 No `requirements.txt`, no package layout, no entry-point. The
 repository is the file. The trade-off is that scaling beyond a
 demo (logging, multiple cameras, headless mode) would require
 restructuring — but that is not what the script is for.
 
-## Current Outcome
+## Where it stands today
 
  Self-contained script that runs on a fresh Python install with
 one `pip install`.
@@ -136,7 +136,7 @@ quit — no `LED stays on after Ctrl+C` surprises.
 camera for a video file, or wrap the loop in a Flask endpoint —
 the framing of the pipeline makes any of these a localized edit.
 
-## Conclusion
+## What I'd keep, what I'd change
 
 Real-time face detection is a "hello world" with a webcam: small
 enough to fit in one file, big enough to surface every concept a

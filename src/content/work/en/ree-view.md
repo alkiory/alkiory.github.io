@@ -25,7 +25,7 @@ tags:
   - recharts
 ---
 
-## Project Overview
+## Why I built it
 
 Goal: turn the **public REE (`apidatos`) API** into a visualizer that
 answers the questions a curious reader of the Spanish grid actually
@@ -42,7 +42,7 @@ and an energy-type filter (renewable vs. non-renewable), and the
 backend caches every REE response in MongoDB with a 24h TTL so a
 heavy exploratory session never trips REE's rate limits.
 
-Current features:
+### What it does
 
 - **Date-range filter** through `react-datepicker`, with validation on
  both ends so the GraphQL resolver never sees a malformed range.
@@ -89,9 +89,9 @@ This shape lets us:
  flipping one env var, so the UI loop never blocks on the public
  API.
 
-## Technologies Used
+## The stack, piece by piece
 
- Frontend (`frontend/`)
+### Frontend (`frontend/`)
 
 - **React 19** with concurrent rendering to keep the chart-heavy
  dashboard responsive on long date ranges.
@@ -109,7 +109,7 @@ This shape lets us:
 - **react-datepicker** for the date-range input, with validation
  hooks bound to the resolver contract.
 
- Backend (`backend/`)
+### Backend (`backend/`)
 
 - **NestJS 10** as the application framework — modules, DI,
  decorators and lifecycle hooks line up 1:1 with the GraphQL surface
@@ -124,9 +124,9 @@ This shape lets us:
 - **class-validator** + **class-transformer** for input shape
  validation on every resolver argument.
 
-## Key Technical Decisions
+## Decisions that shaped the build
 
- 1. GraphQL as the contract, REST as the upstream
+### GraphQL as the contract, REST as the upstream
 
 REE exposes REST endpoints whose shape changes per category.
 Wrapping them behind a single GraphQL resolver layer means the React
@@ -136,7 +136,7 @@ backend absorbs every change in the upstream JSON into a small
 adapter. If REE retires an endpoint tomorrow, only `ReeClientService`
 moves.
 
- 2. MongoDB read-through cache with a 24h TTL
+### MongoDB read-through cache with a 24h TTL
 
 The public REE API caps well below the requests-per-second a
 visualizer naturally produces (every filter change is a new query).
@@ -145,14 +145,14 @@ collection with a TTL index that expires documents after 24h, so the
 steady-state cost on REE drops from "every page interaction" to
 "one query per (endpoint, day)".
 
- 3. `@nestjs/throttler` to protect the upstream
+### `@nestjs/throttler` to protect the upstream
 
 The cache hides the *hot* case; `@nestjs/throttler` on the resolver
 layer hides the *cold* and *abuse* cases. Together they keep the
 project well within REE's public API limits without sacrificing
 responsiveness on the frontend.
 
- 4. The smoke test is end-to-end possible because of the healthchecked Compose stack
+### The smoke test is end-to-end possible because of the healthchecked Compose stack
 
 The **6-phase end-to-end contract** exercised by `verify-stack.sh`
 (covered under `` above) only works because the 3-service Compose
@@ -160,7 +160,7 @@ file gates its startup ordering on healthchecks — without that gate,
 CI would happily see `up --build` as "running" before the backend had
 finished booting, and the smoke test would lie.
 
-## Infrastructure and Deployment
+## How it runs
 
 The whole stack ships as a 3-service Docker Compose file, and the
 same stack can also be brought up locally with two `pnpm dev`
@@ -209,7 +209,7 @@ docker-compose up -d --build
 # MongoDB   → mongodb://localhost:27017     (DB: energy-balance)
 ```
 
-## Current Outcome
+## Where it stands today
 
  Full-stack visualizer deployable with a single
 `docker-compose up` and queryable end-to-end through GraphQL.
@@ -220,10 +220,10 @@ exploratory sessions, with a 24h TTL knob tunable via env.
  Smoke test passing the 6 end-to-end phases — stack-up, every
 resolver and the rate-limit guard.
 
- Frontend usable against a mocked backend in dev so the UI loop
+### Frontend usable against a mocked backend in dev so the UI loop
 never blocks on the public API.
 
-## Conclusion
+## What I'd keep, what I'd change
 
 Ree View shows that a public, real-time data source can power a
 production-shaped data product without taking on any cloud

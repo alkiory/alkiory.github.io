@@ -133,7 +133,7 @@ Además de estos factores técnicos, la **experiencia de desarrollo** es clave. 
 
 La elección de herramientas como Webpack Module Federation, Vite o PNPM Workspaces es fundamental para el **desarrollo y despliegue** de microfrontends. Sin embargo, el éxito a largo plazo de una arquitectura de microfrontends también depende de cómo se manejan la comunicación, el estado compartido, el *testing* y la consistencia general.
 
-### 1. Estrategias de Comunicación entre Microfrontends
+### Estrategias de Comunicación entre Microfrontends
 
 Más allá de la importación directa que permite Module Federation, los microfrontends a menudo necesitan comunicarse de formas más complejas. Esto es crucial para mantener la **independencia de despliegue** sin acoplar excesivamente los módulos:
 
@@ -141,7 +141,7 @@ Más allá de la importación directa que permite Module Federation, los microfr
 - **APIs Compartidas:** Para funcionalidades más directas, un microfrontend puede exponer una API bien definida (mediante un SDK o un módulo común) para que otros la consuman. Esto es útil cuando hay una relación más estrecha entre componentes.
 - **URL/Rutas:** La comunicación a través de cambios de URL es una forma sencilla de navegación entre microfrontends. El enrutamiento a nivel de aplicación decide qué microfrontend se carga basándose en la ruta actual.
 
-### 2. Gestión del Estado Compartido y Datos Comunes
+### Gestión del Estado Compartido y Datos Comunes
 
 Cuando se divide una aplicación, surge la pregunta de cómo manejar datos que son relevantes para múltiples microfrontends (ej., la información del usuario logueado, un carrito de compras).
 
@@ -150,7 +150,7 @@ Cuando se divide una aplicación, surge la pregunta de cómo manejar datos que s
 - **Web Workers:** Para lógica de negocio compleja o procesamiento de datos que deben ser compartidos y no bloquear el hilo principal.
 - **Servicios Backend:** La fuente más confiable para datos compartidos suelen ser los servicios *backend*. Los microfrontends consultan los datos al inicio y los actualizan según sea necesario, manteniendo la fuente de la verdad en el servidor.
 
-### 3. Estrategias de Testing para Microfrontends
+### Estrategias de Testing para Microfrontends
 
 El *testing* en una arquitectura distribuida presenta desafíos únicos. Es vital asegurar que los microfrontends funcionan de forma aislada y, lo que es más importante, que interactúan correctamente:
 
@@ -158,14 +158,14 @@ El *testing* en una arquitectura distribuida presenta desafíos únicos. Es vita
 - **Testing de Contrato (Contract Testing):** Asegura que las APIs expuestas por un microfrontend (o los eventos que emite) cumplen con el "contrato" esperado por otros microfrontends que los consumen. Herramientas como Pact o Cypress Component Testing con *mocks* pueden ser útiles.
 - **Testing End-to-End (E2E) o de Flujo:** Aunque se busca la independencia, es inevitable realizar pruebas E2E que cubran los flujos de usuario completos a través de múltiples microfrontends para detectar problemas de integración en un entorno simulado o real.
 
-### 4. Consistencia de la Experiencia de Usuario (UI/UX)
+### Consistencia de la Experiencia de Usuario (UI/UX)
 
 Mantener una UI/UX coherente es un gran desafío cuando múltiples equipos trabajan en fragmentos independientes.
 
 - **Sistemas de Diseño (Design Systems):** La adopción de un **Design System** robusto y compartido (con una librería de componentes comunes) es fundamental. Esto garantiza que todos los microfrontends utilicen los mismos estilos, tipografías y componentes (botones, formularios, etc.), ofreciendo una experiencia unificada al usuario final.
 - **Equipos de Gobernanza/Coordinación:** Puede ser útil tener un pequeño equipo de "plataforma" o "UX/UI" que establezca directrices, mantenga el Design System y ofrezca soporte a los equipos de microfrontends para asegurar la coherencia.
 
-## Conclusión Accionable
+## Dónde aterricé
 
 En definitiva, **no existe una bala de plata**. La arquitectura elegida debe responder a las necesidades de las personas y del producto. Cada tecnología es un medio al servicio del equipo. Lo importante es evaluar reflexivamente los pros y contras técnicos (velocidad, despliegue, mantenimiento, compatibilidad) y decidir en función del caso real, complementando esa decisión con estrategias sólidas para la comunicación, gestión de estado y consistencia entre los módulos.
 
@@ -176,7 +176,7 @@ necesitás es la forma del código, la nota sobre
 [patrones de diseño en TypeScript](/es/blog/Desmitificando-los-Patrones-de-Diseno/)
 cubre los tres modismos que asume este artículo.
 
-## Recursos recomendados
+## Lo que leí después
 
 - *Team Topologies* — sobre estructuras de equipo y flujo cognitivo
 - Video: ["Vite and Module Federation Makes Micro-Frontends EASY!"](https://www.youtube.com/watch?v=t-nchkL9yIg)

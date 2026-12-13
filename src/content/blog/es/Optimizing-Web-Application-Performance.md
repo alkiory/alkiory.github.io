@@ -69,7 +69,7 @@ Wasm corre en un **sandbox** sin acceso directo a los recursos del host — no p
 - **Define un `importObject` adecuado** — define qué funciones del host puede llamar el módulo, así que es tu frontera de seguridad.
 - **Vigila el tamaño del módulo.** Un binario wasm ya está compilado, pero sigue viajando por la red, así que los bytes importan.
 
-## Conclusión
+## Dónde aterricé
 
 WebAssembly es una herramienta real y bien soportada, pero *específica*. No lo añadas por defecto. Súmalo a las pocas funciones calientes, intensivas en cómputo y estables de tu app, deja el resto en TypeScript, y conseguirás la ganancia sin el coste.
 

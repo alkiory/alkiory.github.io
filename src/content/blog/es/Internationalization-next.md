@@ -23,7 +23,7 @@ La **internacionalización**, también conocida como **i18n** (abreviatura de "i
 
 > Los fragmentos de código siguen la configuración actual de next-intl para el App Router. La librería evoluciona rápido — si algo cambió, revisa la [documentación oficial](https://next-intl.dev/docs/getting-started/app-router/with-i18n-routing).
 
-## 1. Instalando Dependencias
+## Instalando Dependencias
 
 Para empezar, instala las dependencias necesarias ejecutando el siguiente comando en tu terminal:
 
@@ -47,7 +47,7 @@ npm install next-intl
             └── page.tsx (6)
 ```
 
-## 2. Configurando next-intl (next.config)
+## Configurando next-intl (next.config)
 
 El antiguo wrapper `withIntl()` ya no existe. La integración actual usa la fábrica `createNextIntlPlugin` de `next-intl/plugin`, que conecta tu configuración de i18n por petición con los Server Components:
 
@@ -70,7 +70,7 @@ const nextConfig = {};
 module.exports = withNextIntl(nextConfig);
 ```
 
-## 3. Creando Archivos de Traducción
+## Creando Archivos de Traducción
 
 Crea archivos de traducción para cada idioma que desees admitir en tu aplicación. Por ejemplo, puedes tener archivos como `en.json` para inglés y `es.json` para español, ubicados en un directorio como `public/locales`.
 
@@ -84,7 +84,7 @@ Ejemplo:
 }
 ```
 
-## 4. Configurando next.config.mjs
+## Configurando next.config.mjs
 
 Ahora, configura el plugin que crea un alias para proporcionar tu configuración de i18n (especificada en el siguiente paso) a los **Componentes del Servidor**.
 
@@ -108,7 +108,7 @@ const nextConfig = {};
 module.exports = withNextIntl(nextConfig);
 ```
 
-## 5. Configurando i18n.ts
+## Configurando i18n.ts
 
 next-intl crea una configuración una vez por solicitud. Aquí puedes proporcionar mensajes y otras opciones dependiendo del idioma del usuario.
 
@@ -140,13 +140,13 @@ const withNextIntl = createNextIntlPlugin(
 );
 ```
 
-## 6. Configurando middleware.ts
+## Configurando middleware.ts
 
 El middleware coincide con un idioma para la solicitud y maneja las redirecciones y reescrituras en consecuencia.
 
 ```js
 //src/middleware.ts
-import createMiddleware 
+import createMiddleware
 from 'next-intl/middleware';
 export default createMiddleware({
 // Una lista de todos los idiomas admitidos
@@ -161,7 +161,7 @@ export const config = {
 };
 ```
 
-## 7. Configurando app/[locale]/layout.tsx
+## Configurando app/[locale]/layout.tsx
 
 El `locale` que coincidió con el middleware está disponible a través del parámetro `locale` y se puede utilizar para configurar el idioma del documento.
 

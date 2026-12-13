@@ -19,7 +19,7 @@ tags:
   - Web App
 ---
 
-## Project Overview
+## Why I built it
 
 YouTube Audio Downloader is a focused utility for a common offline-listening
 workflow: paste a permitted YouTube URL, choose a video or playlist, and
@@ -92,7 +92,7 @@ The flow is designed around a few clear boundaries:
  playlist size and concurrent worker settings keep a self-hosted instance
  from becoming an uncontrolled media-processing queue.
 
-## Technologies Used
+## The stack, piece by piece
 
  **Backend and media processing**
 
@@ -168,7 +168,7 @@ to pull an image instead of building from source. Always use the tool only
 for content you have permission to download and comply with YouTube's Terms
 of Service and applicable law.
 
-## Verification and Failure Handling
+## When things break
 
 The backend test suite exercises the parts most likely to regress in a
 utility like this:
@@ -184,7 +184,7 @@ when appropriate and presents generic errors without exposing backend
 implementation details. This keeps upstream restrictions and local resource
 limits understandable instead of making them look like random failures.
 
-## Current Outcome
+## Where it stands today
 
  A complete Flask + yt-dlp + FFmpeg workflow for permitted audio
 extraction, with single-video and playlist support.

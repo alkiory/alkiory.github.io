@@ -19,7 +19,7 @@ tags:
   - Aplicación web
 ---
 
-## Visión general del proyecto
+## Por qué lo construí
 
 YouTube Audio Downloader es una herramienta enfocada en un flujo común de
 escucha offline: pegar una URL de YouTube permitida, elegir un video o una
@@ -94,7 +94,7 @@ El flujo está diseñado alrededor de límites claros:
  timeout, tamaño de playlist y workers concurrentes evitan convertir una
  instalación autoalojada en una cola de procesamiento sin control.
 
-## Tecnologías utilizadas
+## El stack, pieza por pieza
 
  **Backend y procesamiento multimedia**
 
@@ -176,7 +176,7 @@ Usa siempre la herramienta únicamente con contenido que tengas permiso de
 descargar y cumple los Términos de Servicio de YouTube y la legislación
 aplicable.
 
-## Verificación y manejo de fallos
+## Cuando algo falla
 
 La suite de tests del backend cubre las áreas con mayor riesgo de regresión
 en una herramienta de este tipo:
@@ -192,7 +192,7 @@ polling cuando corresponde y muestra errores genéricos sin revelar detalles
 de implementación. Así las restricciones del upstream y los límites locales
 se entienden, en vez de parecer fallos aleatorios.
 
-## Resultado actual
+## Dónde está hoy
 
  Flujo completo Flask + yt-dlp + FFmpeg para extraer audio permitido,
 con soporte para videos individuales y playlists.

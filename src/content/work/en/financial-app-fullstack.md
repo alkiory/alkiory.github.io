@@ -18,10 +18,10 @@ tags:
   - HexagonalArchitecture
 ---
 
-## Project Overview
+## Why I built it
 
 Goal: Allow users to easily manage their personal finances from any device, visualizing key metrics and spending patterns.
-Current Features:
+### What it does
 
 Google sign-up and login (OAuth2).
 Dashboard with a monthly summary.
@@ -50,9 +50,9 @@ Easily test business rules (pure domain).
 Change providers without altering core logic.
 Adapt the backend to other frontends (mobile, CLI, etc.).
 
-## Technologies Used
+## The stack, piece by piece
 
- Backend (NestJS + TypeORM)
+### Backend (NestJS + TypeORM)
 NestJS as a scalable framework with support for testing and dependency injection.
 TypeORM + PostgreSQL for ORM and relational database.
 Redis for caching (tokens, sessions).
@@ -68,16 +68,16 @@ Recharts for interactive charts (pie, bar, etc.).
 localStorage for token persistence (PWA-ready).
 React Router DOM for declarative navigation.
 
-## Infraestructura y despliegue
+## Cómo corre
 
 Firebase Hosting for frontend + PWA + automatic HTTPS.
 Render.com for the backend with externally connected PostgreSQL and Redis.
 Google Cloud Console for OAuth2 configuration.
 CORS, CSRF, and environment-controlled security.
 
-## Navegación de usuario y flujos
+## Cómo se mueve la gente por la app
 
- General Navigation Flow
+### General Navigation Flow
 
 ```mermaid
 graph LR
@@ -91,7 +91,7 @@ graph LR
   F --> I[Ver breakdown de categorías]
 ```
 
- Key Use Cases
+### Key Use Cases
 
 ```mermaid
 graph LR
@@ -102,21 +102,21 @@ graph LR
   A --> F[DELETE /transaction/:id]
 ```
 
-## Key Technical Decisions
+## Decisions that shaped the build
 
- 1. Passwordless OAuth
+### Passwordless OAuth
 Users created via Google have no password (null) and are authenticated solely via OAuth.
 This is managed without affecting authorization flows or persistence.
 
- 2. JWT + localStorage for PWA
+### JWT + localStorage for PWA
 Migrated from httpOnly cookies to localStorage to enable BudgetGenius's use as a Progressive Web App.
 This also facilitates offline functionality and background retries.
 
- 3. Firebase Hosting for Frontend
+### Firebase Hosting for Frontend
 Leverages PWA, HTTPS, telemetry, redirects, and more.
 Replaced Vercel to centralize on a platform offering better browser integration.
 
-## Charts and Data Visualization
+## What the page shows
 
 An ExpenseCategories component was included with real-time visualization of:
 
@@ -124,7 +124,7 @@ Total expenses
 Most expensive category
 Percentage distribution with colors and tooltips These metrics come from a single overviewService.getBreakdownByCategory() service, reused across multiple views, adhering to the DRY principle.
 
-## Current Outcome
+## Where it stands today
 
  Functional MVP deployed
 
@@ -141,7 +141,7 @@ Push notifications with Firebase
 Premium subscriptions and payment gateway
 Financial data export (CSV, PDF)
 
-## Conclusion
+## What I'd keep, what I'd change
 
 BudgetGenius demonstrates how it's possible to build a functional, robust, and modern app with open-source tools, good practices, and long-term architectural decisions.
 We hope this experience serves as a guide for your next MVP, startup, or learning project.

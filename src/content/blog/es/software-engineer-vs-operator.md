@@ -62,7 +62,7 @@ Enfatizar la colaboración tiene ventajas claras — productos más robustos, in
 
 La regla práctica: diseñar tecnología **con** el usuario operativo, no **para** él. La colaboración es la base de la eficiencia en la Industria 4.0.
 
-## Conclusión
+## Dónde aterricé
 
 **Mente y manos no compiten. Colaboran.**
 

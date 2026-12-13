@@ -19,7 +19,7 @@ tags:
   - Firebase
 ---
 
-## Visión general del proyecto
+## Por qué lo construí
 
 Language History — *La Historia de Nuestra Voz* — nace de una pregunta
 sencilla: **¿cómo convertir una historia compleja sobre lenguaje,
@@ -91,7 +91,7 @@ Esta separación aporta varias ventajas:
  archivo multimedia histórico viajan con el build, evitando problemas
  de hotlinking y CORS durante una presentación o una clase.
 
-## Tecnologías utilizadas
+## El stack, pieza por pieza
 
  **Presentación**
 
@@ -166,7 +166,7 @@ los recursos esperados, firmas binarias válidas y límites de tamaño
 aceptables antes de publicar los assets. También se documenta una
 alternativa con Docker + Nginx para despliegues autoalojados.
 
-## Resultado actual
+## Dónde está hoy
 
  Un atlas backend-free visualmente rico que carga la historia desde una
 fuente local versionada.

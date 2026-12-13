@@ -21,7 +21,7 @@ tags:
   - BinarioUnico
 ---
 
-## Visión general del proyecto
+## Por qué lo construí
 
 Objetivo: darle a un host de home lab una sola página que responda
 las cuatro preguntas que le hago seguido — *¿el host está vivo?,
@@ -78,9 +78,9 @@ Esta estructura nos permite:
  reverso puede retener los health checks sin servir jamás una
  página medio inicializada.
 
-## Tecnologías utilizadas
+## El stack, pieza por pieza
 
- Backend (Go standard library)
+### Backend (Go standard library)
 
 - Go 1.25 con `net/http`, `html/template`, `embed.FS` y
  `log/slog` de la stdlib. Sin framework web, sin motor de
@@ -94,7 +94,7 @@ Esta estructura nos permite:
  (`compose.yml`, `compose.yaml`, `docker-compose.yml`,
  `docker-compose.yaml`, profundidad 3, symlinks saltados).
 
- Frontend (JavaScript vanilla + CSS artesanal)
+### Frontend (JavaScript vanilla + CSS artesanal)
 
 - Un template HTML (`layout.html`) más cuatro parciales de tarjeta
  en `web/templates/partials/`.
@@ -105,7 +105,7 @@ Esta estructura nos permite:
  tarjeta.
 - Sin React, sin HTMX, sin framework, sin paso de build.
 
-## Infraestructura y despliegue
+## Cómo corre
 
 - `Dockerfile` multi-stage: builder con Go 1.25, runtime
  `alpine:3.20` con assets embebidos y un usuario no-root
@@ -121,7 +121,7 @@ Esta estructura nos permite:
 - Sin almacenamiento persistente, sin migraciones, un contenedor
  sin volúmenes por host.
 
-## Navegación de usuario y flujos
+## Cómo se mueve la gente por la app
 
 <!-- canonical: ../snippets/user-navigation-es.md -->
 
@@ -136,7 +136,7 @@ graph LR
   GET_READY["GET /readyz"] --> READY["ready / 503 priming"]
 ```
 
- Secuencia de arranque en frío:
+### Secuencia de arranque en frío
 
 <!-- canonical: ../snippets/cold-start-es.md -->
 
@@ -150,9 +150,9 @@ graph LR
   F --> G["/readyz 200 ready"]
 ```
 
-## Decisiones técnicas clave
+## Decisiones que marcaron el build
 
- 1. Snapshot + Poller en lugar de llamadas directas en los
+### Snapshot + Poller en lugar de llamadas directas en los
 handlers
 
 La primera versión ataba las llamadas al Docker SDK directo en
@@ -161,7 +161,7 @@ proxy al 100% CPU. Mover la recolección a un único goroutine que
 hace swap atómico de `snapshot.Snapshot` redujo la RSS de saturada
 a menos de 50 MB y eliminó el parpadeo.
 
- 2. Docker es invitado del host, no amigo
+### Docker es invitado del host, no amigo
 
 El dashboard habla con Docker solo a través de un socket proxy
 TCP (`tecnativa/docker-socket-proxy`). Montar
@@ -169,13 +169,13 @@ TCP (`tecnativa/docker-socket-proxy`). Montar
 dashboard es un bug en el host; el socket proxy mantiene esa
 superficie angosta e inspeccionable.
 
- 3. Las cuatro tarjetas son toda la superficie de features
+### Las cuatro tarjetas son toda la superficie de features
 
 Una vista de históricos, un pipeline de alertas y una flota de
 agentes están fuera del alcance. Un home lab no necesita Datadog;
 necesita la única pestaña del navegador que dejas abierta.
 
-## Visualización de datos y contenido de las tarjetas
+## Qué muestra la página
 
 Cada tarjeta lee directo del snapshot. No hay
 "dashboard-as-config" — las tarjetas tienen forma fija y el
@@ -199,7 +199,7 @@ poller decide qué las llena.
  `dashboard.*` / `homelab.*`. Solo URLs `http:` y `https:` se
  renderizan como links.
 
-## Resultado actual
+## Dónde está hoy
 
  Servicio de un solo binario en producción en varios hosts de
 home lab.
@@ -214,7 +214,7 @@ se recupera sin reiniciar el dashboard.
  Build reproducible: `go build .` desde Go 1.25 reproduce el
 binario byte-a-byte contra el lockfile versionado.
 
-## Conclusión
+## Qué conservaría y qué cambiaría
 
 hm-dashboard demuestra que se puede auto‑hospedar una sola página
 que cubre las cuatro preguntas que un home lab realmente recibe,

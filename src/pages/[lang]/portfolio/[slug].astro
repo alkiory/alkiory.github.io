@@ -1,16 +1,15 @@
 ---
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import Icon from "../../../components/Icon.astro";
+import ArticleLayout from "../../../components/ArticleLayout.astro";
 import ArticleNav from "../../../components/ArticleNav.astro";
-import ArticleToc from "../../../components/ArticleToc.astro";
 import { ROUTE_NAMES, splitContentId, slugFromId } from "../../../lib/routes-names";
+import { entriesForLang } from "../../../lib/content-helpers";
+import { isoDate, isoDateTime } from "../../../lib/dates";
+import { tocFromMarkdown } from "../../../lib/toc";
+import { getDictionary } from "../../../lib/content";
 import { articleLinks } from "../../../lib/article";
 import { toLocale } from "../../../lib/i18n";
-import { entriesForLang } from "../../../lib/content-helpers";
-import { formatDate, isoDate, isoDateTime } from "../../../lib/dates";
-import { tocFromMarkdown } from "../../../lib/toc";
-import { elementFor, getDictionary } from "../../../lib/content";
 
 export async function getStaticPaths() {
   const allProjects = await getCollection("work");
@@ -32,12 +31,10 @@ const { Content } = await render(project);
 
 const dict = getDictionary(lang);
 const toc = tocFromMarkdown(project.body ?? "");
-const element = elementFor(slugFromId(project.id), lang);
 
 const allProjects = await getCollection("work");
 const langProjects = entriesForLang(allProjects, lang);
 const index = langProjects.findIndex((item) => item.id === project.id);
-const spellNumber = index + 1;
 const newer = index > 0 ? langProjects[index - 1] : undefined;
 const older =
   index >= 0 && index < langProjects.length - 1
@@ -115,70 +112,32 @@ const hasMermaid =
   jsonLd={jsonLd}
   withMermaid={hasMermaid}
 >
-  <article class="mx-auto max-w-3xl px-5 pb-24 pt-32 md:px-8 md:pt-40">
-    <a
-      href={`/${lang}${ROUTE_NAMES.WORK}/`}
-      class="group inline-flex items-center gap-2 font-serif text-sm uppercase tracking-[0.28em] text-muted-foreground transition-colors hover:text-primary"
-    >
-      <Icon name="arrow-right" class="size-4 rotate-180 transition-transform group-hover:-translate-x-1" />
-      {dict.portfolio.back}
-    </a>
+  <ArticleLayout
+    title={project.data.title}
+    description={project.data.description}
+    lang={lang}
+    date={project.data.publishDate}
+    tags={project.data.tags}
+    toc={toc}
+    backHref={`/${lang}${ROUTE_NAMES.WORK}/`}
+    backLabel={dict.portfolio.back}
+    tocLabel={dict.blog.onThisPage}
+    tagsLabel={dict.card.tech}
+    cover={project.data.img || undefined}
+    coverAlt={project.data.img_alt}
+  >
+    <Content />
 
-    <p class="mt-10 flex flex-wrap items-center gap-x-3 gap-y-1 font-serif text-sm uppercase tracking-[0.28em]">
-      <span class="text-accent">
-        {dict.card.spell} {String(spellNumber).padStart(2, "0")}{element ? ` · ${element}` : ""}
-      </span>
-      <span class="text-muted-foreground" aria-hidden="true">·</span>
-      <time datetime={isoDate(project.data.publishDate)} class="text-muted-foreground">
-        {formatDate(project.data.publishDate, lang)}
-      </time>
-    </p>
+    <Fragment slot="end">
+      <p class="mt-12 border-l-2 border-primary pl-5 text-muted-foreground italic">{dict.portfolio.author}</p>
 
-    <h1 class="mt-5 text-balance font-serif text-4xl font-semibold leading-tight text-foreground md:text-5xl">
-      {project.data.title}
-    </h1>
-    <p class="mt-6 text-pretty text-xl leading-relaxed text-muted-foreground">{project.data.description}</p>
-
-    {
-      project.data.tags.length > 0 && (
-        <ul class="mt-6 flex flex-wrap gap-2" aria-label={dict.portfolio.stack}>
-          {project.data.tags.map((tag) => (
-            <li class="rounded-full border border-border px-3 py-1 text-sm text-foreground/80">{tag}</li>
-          ))}
-        </ul>
-      )
-    }
-
-    {
-      project.data.img && (
-        <figure class="mt-10">
-          <img
-            src={project.data.img}
-            alt={project.data.img_alt || ""}
-            width="1280"
-            height="720"
-            loading="eager"
-            decoding="async"
-            class="w-full rounded-lg border border-border"
-          />
-        </figure>
-      )
-    }
-
-    <ArticleToc toc={toc} label={dict.blog.onThisPage} />
-
-    <div class="md mt-12">
-      <Content />
-    </div>
-
-    <p class="mt-10 border-l-2 border-primary pl-5 text-muted-foreground italic">{dict.portfolio.author}</p>
-
-    <ArticleNav
-      previous={older && { href: `/${lang}${ROUTE_NAMES.WORK}/${slugFromId(older.id)}/`, title: older.data.title }}
-      next={newer && { href: `/${lang}${ROUTE_NAMES.WORK}/${slugFromId(newer.id)}/`, title: newer.data.title }}
-      previousLabel={dict.portfolio.previous}
-      nextLabel={dict.portfolio.next}
-      label={dict.portfolio.moreProjects}
-    />
-  </article>
+      <ArticleNav
+        previous={older && { href: `/${lang}${ROUTE_NAMES.WORK}/${slugFromId(older.id)}/`, title: older.data.title }}
+        next={newer && { href: `/${lang}${ROUTE_NAMES.WORK}/${slugFromId(newer.id)}/`, title: newer.data.title }}
+        previousLabel={dict.portfolio.previous}
+        nextLabel={dict.portfolio.next}
+        label={dict.portfolio.moreProjects}
+      />
+    </Fragment>
+  </ArticleLayout>
 </BaseLayout>

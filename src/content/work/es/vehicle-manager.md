@@ -24,7 +24,7 @@ tags:
   - OfflineFirst
 ---
 
-## Visión general del proyecto
+## Por qué lo construí
 
 Objetivo: responder las preguntas que de verdad se le hacen a un
 vehículo — *¿cuánto llevo gastado en combustible?, ¿cuánto me está
@@ -91,7 +91,7 @@ Las tres viven en su propia capa:
  `VehicleDatabase`, preferencias en DataStore y las
  implementaciones de repositorio.
 
-## Tecnologías utilizadas
+## El stack, pieza por pieza
 
 - **Kotlin** como único lenguaje, con **Jetpack Compose** y
  **Material 3** para la UI declarativa.
@@ -120,7 +120,7 @@ Las tres viven en su propia capa:
  (≈ 4 MB) enlazado directamente y el repositorio de la app
  vinculado como "Ver en GitHub".
 
-## Infraestructura y despliegue
+## Cómo corre
 
 - **Distribución directa:** APK de release descargable desde la
  landing — sin Play Store por ahora, con "próximamente en Google
@@ -136,7 +136,7 @@ Las tres viven en su propia capa:
  API keys ni servicios de terceros que monitorear — el "deploy"
  de la app es un archivo APK.
 
-## Navegación de usuario y flujos
+## Cómo se mueve la gente por la app
 
 ```mermaid
 graph LR
@@ -156,9 +156,9 @@ rellenar odómetro, litros y precio → el coste total y el L/100km
 se calculan solos → guardar → el odómetro nuevo actualiza
 dashboard, estadísticas y línea de tiempo de una vez.
 
-## Decisiones técnicas clave
+## Decisiones que marcaron el build
 
- 1. Privacidad por diseño: cero cuentas, cero servidores
+### Privacidad por diseño: cero cuentas, cero servidores
 
 La alternativa obvia era un backend con login sincronizando
 vehículos entre dispositivos. La descarté: los datos de
@@ -168,7 +168,7 @@ local, sin registro y sin telemetría, la app funciona idéntica en
 avión y en wifi, y "¿qué pasa con tus datos?" tiene una respuesta
 de una línea: *no salen de tu teléfono*.
 
- 2. `core/` + `feature/` en lugar de un paquete por capa
+### `core/` + `feature/` en lugar de un paquete por capa
 
 Organizar por capas globales (`ui/`, `domain/`, `data/` en la
 raíz) hace que añadir una pantalla toque tres carpetas distintas
@@ -177,7 +177,7 @@ cada funcionalidad encapsulada — el módulo `fuel/` no sabe que
 existe `statistics/` — dejando en `core/` sólo lo que realmente
 es transversal.
 
- 3. WorkManager para recordatorios, no alarma manual
+### WorkManager para recordatorios, no alarma manual
 
 La primera versión programaba alarmas directo con
 `AlarmManager`, y al reiniciar el teléfono se perdían. Los
@@ -187,14 +187,14 @@ reinicio, los reprograma automáticamente y deja el estado de
 permisos de notificación visible en Ajustes en lugar de fallar
 en silencio.
 
- 4. Esquemas de Room versionados y exportados
+### Esquemas de Room versionados y exportados
 
 `app/schemas` guarda el JSON de cada versión del esquema (ya van
 cinco), lo que convierte cada migración en un artefacto revisable
 y testeable con `room-testing` en lugar de un "confía en mí" que
 explota en los usuarios que actualizan desde la Play Store.
 
- 5. Backup JSON portátil como única forma de mover datos
+### Backup JSON portátil como única forma de mover datos
 
 Sin nube y sin cuenta, el backup exportable/importable es la
 única vía de migración entre teléfonos. Elegir JSON simple
@@ -202,7 +202,7 @@ Sin nube y sin cuenta, el backup exportable/importable es la
 que el archivo sea legible, versionable y rescatable incluso si
 la app desaparece mañana.
 
-## Resultado actual
+## Dónde está hoy
 
  Versión **0.3.0** publicada (2026-03-07) con changelog
 SemVer: permisos de notificación visibles en Ajustes, ajustes
@@ -222,7 +222,7 @@ privacidad, sirviendo la descarga del APK.
  Repositorio abierto bajo licencia MIT, listo para recibir
 issues y PRs de los amigos que probaron la idea.
 
-## Conclusión
+## Qué conservaría y qué cambiaría
 
 Vehicle Manager demuestra que una app de "uso personal" no
 necesita volverse un producto con backend para ser útil para

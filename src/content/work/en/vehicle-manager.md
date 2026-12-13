@@ -24,7 +24,7 @@ tags:
   - OfflineFirst
 ---
 
-## Project Overview
+## Why I built it
 
 Goal: answer the questions a vehicle actually gets asked — *how
 much have I spent on fuel, what is every kilometer costing me,
@@ -39,7 +39,7 @@ idea, I decided to publish it: an APK downloadable from its own
 landing page, a repository on GitHub under the MIT license, and a
 public changelog.
 
-Current features:
+### What it does
 
 - **Vehicles:** create and edit brand, license plate and odometer,
  with a list of registered vehicles.
@@ -89,7 +89,7 @@ Each layer lives on its own:
  `VehicleDatabase` class, DataStore preferences and the
  repository implementations.
 
-## Technologies Used
+## The stack, piece by piece
 
 - **Kotlin** as the only language, with **Jetpack Compose** and
  **Material 3** for declarative UI.
@@ -116,7 +116,7 @@ Each layer lives on its own:
  <https://vehicle-manager-landing.vercel.app/>, linking the APK
  (≈ 4 MB) directly and the app repository as "View on GitHub".
 
-## Infrastructure and Deployment
+## How it runs
 
 - **Direct distribution:** release APK downloadable from the
  landing page — no Play Store for now, with "coming soon to
@@ -132,7 +132,7 @@ Each layer lives on its own:
  no third-party services to monitor — the app's "deploy" is a
  single APK file.
 
-## User Navigation and Flows
+## How people move through it
 
 ```mermaid
 graph LR
@@ -152,9 +152,9 @@ odometer, liters and price → total cost and L/100km calculate
 themselves → save → the new odometer updates dashboard,
 statistics and timeline in one go.
 
-## Key Technical Decisions
+## Decisions that shaped the build
 
- 1. Privacy by design: zero accounts, zero servers
+### Privacy by design: zero accounts, zero servers
 
 The obvious alternative was a backend with login syncing vehicles
 across devices. I dropped it: a person's fuel and expense data is
@@ -163,7 +163,7 @@ local Room/SQLite, no signup and no telemetry, the app behaves
 identically on a plane and on wifi, and "what happens to your
 data?" gets a one-line answer: *it never leaves your phone*.
 
- 2. `core/` + `feature/` instead of a package per layer
+### `core/` + `feature/` instead of a package per layer
 
 Global layer packages (`ui/`, `domain/`, `data/` at the root)
 mean adding a screen touches three different folders and features
@@ -171,7 +171,7 @@ leak into each other. The hybrid package keeps each capability
 encapsulated — the `fuel/` module does not know `statistics/`
 exists — leaving only what is genuinely cross-cutting in `core/`.
 
- 3. WorkManager for reminders, not hand-rolled alarms
+### WorkManager for reminders, not hand-rolled alarms
 
 The first version scheduled alarms straight with `AlarmManager`,
 and they were lost whenever the phone rebooted. Reminders (km or
@@ -180,14 +180,14 @@ days ahead) are reschedulable periodic work: WorkManager with
 surfaces the notification-permission state in Settings instead of
 failing silently.
 
- 4. Versioned, exported Room schemas
+### Versioned, exported Room schemas
 
 `app/schemas` holds the JSON of every schema version (five so
 far), which turns each migration into a reviewable, testable
 artifact under `room-testing` rather than a "trust me" that blows
 up on users updating from the Play Store.
 
- 5. Portable JSON backup as the only way to move data
+### Portable JSON backup as the only way to move data
 
 With no cloud and no account, an exportable/importable backup is
 the only migration path between phones. A plain JSON file
@@ -195,7 +195,7 @@ the only migration path between phones. A plain JSON file
 the file readable, versionable and recoverable even if the app
 disappears tomorrow.
 
-## Current Outcome
+## Where it stands today
 
  Version **0.3.0** released (2026-03-07) with a SemVer
 changelog: notification permissions surfaced in Settings, explicit
@@ -215,7 +215,7 @@ policy, serving the APK download.
  Repository open under the MIT license, ready for issues and
 PRs from the friends who tried the idea.
 
-## Conclusion
+## What I'd keep, what I'd change
 
 Vehicle Manager shows that a "personal use" app does not have to
 become a backend-backed product to be useful to other people: a
