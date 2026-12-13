@@ -31,8 +31,8 @@ pnpm screenshots -- --theme=dark
 ## Features
 
 - **Astro Content Layer** — typed collections for `blog` and `work` (`src/content.config.ts`).
-- **Pathname-based i18n** — `/es/` and `/en/` routes with a fully-typed translation dictionary (`src/data/i18n.ts`).
-- **MDX + Mermaid** rendered inline in posts.
+- **Pathname-based i18n** — `/es/` and `/en/` routes with a fully-typed copy dictionary (`src/lib/locales/`).
+- **Mermaid** diagrams rendered inline in project write-ups.
 - **Animated world** — arcane background, magic circle, custom cursor and route transition (see `DESIGN.md`).
 - **Human Tongue** — every heading can flip between Latin and a constructed rune script.
 - **Accessibility-first** — semantic landmarks, `:focus-visible`, and `prefers-reduced-motion` baked in.
@@ -41,7 +41,7 @@ pnpm screenshots -- --theme=dark
 
 ## Use as a template
 
-1. In `astro.config.mjs` set your `site` URL and adjust `i18n.locales`; mirror the locale entries in `src/data/i18n.ts`.
+1. In `astro.config.mjs` set your `site` URL and adjust `i18n.locales`; mirror the locale entries in `src/lib/i18n.ts`.
 2. Drop your projects under `src/content/work/<lang>/` and articles under `src/content/blog/<lang>/`.
 3. Update the site details in `src/lib/content.ts` and the copy in `src/lib/locales/`.
 4. Run `pnpm dev` to iterate, then `pnpm build` for a static output in `./dist`.
@@ -49,7 +49,7 @@ pnpm screenshots -- --theme=dark
 ## Stack
 
 Astro · TypeScript · Tailwind CSS 4 (`@tailwindcss/vite`).
-MDX, Mermaid, Zod, `@astrojs/mdx`, `@astrojs/sitemap`.
+Mermaid, Zod, `@astrojs/sitemap`.
 
 ## Scripts
 

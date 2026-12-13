@@ -10,13 +10,13 @@ import PostList from "../../components/PostList.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
 import { getDictionary } from "../../lib/content";
 import { entriesForLang } from "../../lib/content-helpers";
-import { localePath, type Locale } from "../../lib/i18n";
+import { LOCALES, localePath, toLocale } from "../../lib/i18n";
 
-export async function getStaticPaths() {
-  return (["en", "es"] as const).map((lang) => ({ params: { lang } }));
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
 }
 
-const lang = (Astro.params.lang === "es" ? "es" : "en") as Locale;
+const lang = toLocale(Astro.params.lang);
 const dict = getDictionary(lang);
 
 const posts = entriesForLang(await getCollection("blog"), lang);

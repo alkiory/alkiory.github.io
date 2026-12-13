@@ -8,7 +8,6 @@ export const SITE = {
   email: 'info@alkiory.com',
   github: 'https://github.com/alkiory',
   linkedin: 'https://www.linkedin.com/in/iamsergiocampbell',
-  origin: 'https://alkiory.com',
 }
 
 export const ROUTES = ['/', '/portfolio', '/blog', '/about', '/contact'] as const

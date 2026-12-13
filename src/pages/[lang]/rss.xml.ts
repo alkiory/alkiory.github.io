@@ -2,10 +2,11 @@ import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { entriesForLang } from "../../lib/content-helpers";
 import { slugFromId } from "../../lib/routes-names";
-import { translations, type Lang } from "../../data/i18n";
+import { getDictionary } from "../../lib/content";
+import { LOCALES, toLocale } from "../../lib/i18n";
 
 export function getStaticPaths() {
-  return [{ params: { lang: "es" } }, { params: { lang: "en" } }];
+  return LOCALES.map((lang) => ({ params: { lang } }));
 }
 
 const escapeXml = (value: string) =>
@@ -17,8 +18,8 @@ const escapeXml = (value: string) =>
     .replace(/'/g, "&apos;");
 
 export const GET: APIRoute = async ({ params, site }) => {
-  const lang = (params.lang === "es" ? "es" : "en") as Lang;
-  const t = translations[lang];
+  const lang = toLocale(params.lang);
+  const dict = getDictionary(lang);
   const base = site ?? new URL("https://alkiory.com");
 
   const posts = entriesForLang(await getCollection("blog"), lang);
@@ -45,9 +46,9 @@ export const GET: APIRoute = async ({ params, site }) => {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${escapeXml(t.blog.indexTitle)} — Alkiory</title>
+    <title>${escapeXml(dict.blog.title)} — Alkiory</title>
     <link>${home}</link>
-    <description>${escapeXml(t.blog.indexLede)}</description>
+    <description>${escapeXml(dict.blog.description)}</description>
     <language>${lang}</language>
     <atom:link href="${new URL(`/${lang}/rss.xml`, base).toString()}" rel="self" type="application/rss+xml" />
 ${items}

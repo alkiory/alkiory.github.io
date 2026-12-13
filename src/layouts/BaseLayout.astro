@@ -9,7 +9,7 @@ import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import WorldTeleport from "../components/WorldTeleport.astro";
 import { getDictionary, getNav } from "../lib/content";
-import { swapLocale, type Locale } from "../lib/i18n";
+import { swapLocale, toLocale, type Locale } from "../lib/i18n";
 
 interface Props {
   title?: string | undefined;
@@ -47,7 +47,7 @@ const {
   noindex = false,
 } = Astro.props;
 
-const lang = (rawLang === "es" ? "es" : "en") as Locale;
+const lang = toLocale(rawLang);
 const dict = getDictionary(lang);
 const nav = getNav(lang);
 const path = Astro.url.pathname;

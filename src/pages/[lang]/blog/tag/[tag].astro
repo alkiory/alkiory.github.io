@@ -6,7 +6,7 @@ import SectionHeading from "../../../../components/SectionHeading.astro";
 import { getDictionary } from "../../../../lib/content";
 import { entriesForLang } from "../../../../lib/content-helpers";
 import { tagCounts, tagSlug } from "../../../../lib/tags";
-import type { Locale } from "../../../../lib/i18n";
+import { LOCALES, toLocale } from "../../../../lib/i18n";
 
 export async function getStaticPaths() {
   const allPosts = await getCollection("blog");
@@ -15,7 +15,7 @@ export async function getStaticPaths() {
     props: { label: string };
   }[] = [];
 
-  for (const lang of ["es", "en"] as const) {
+  for (const lang of LOCALES) {
     const posts = entriesForLang(allPosts, lang);
     for (const topic of tagCounts(posts.map((post) => post.data.tags))) {
       paths.push({
@@ -28,7 +28,7 @@ export async function getStaticPaths() {
   return paths;
 }
 
-const lang = (Astro.params.lang === "es" ? "es" : "en") as Locale;
+const lang = toLocale(Astro.params.lang);
 const dict = getDictionary(lang);
 const { label } = Astro.props;
 

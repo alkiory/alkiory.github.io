@@ -30,15 +30,9 @@ export const es: typeof en = {
     closeMenu: 'Cerrar menú',
     tongueOn: 'Lengua Humana',
     tongueOff: 'Común',
-    language: 'Idioma',
     switchTo: 'Cambiar idioma a',
   },
-  intro: {
-    skip: 'Saltar',
-    line: 'Esta es la historia de un desarrollador que decidió vivir esta vida al máximo.',
-    loading: 'Abriendo el grimorio',
-  },
-  teleport: { to: 'Teletransportando a', from: 'desde' },
+  teleport: { to: 'Teletransportando a' },
   hero: {
     role: 'Desarrollador Fullstack Senior',
     first: 'Sergio',
@@ -47,9 +41,7 @@ export const es: typeof en = {
       'Convierto requisitos enredados en productos claros y escalables. Código limpio, empatía y ganas constantes de aprender: los ingredientes de cada conjuro que entrego.',
     primary: 'Abrir el grimorio',
     secondary: 'Enviar un mensaje',
-    portraitAlt: 'Retrato ilustrado de un joven mago sosteniendo un bastón',
     emblemAlt: 'Emblema de Alkiory: un bastón y una pluma que forman la letra A dentro de un círculo mágico dorado',
-    sigilHint: 'Toca el sello',
     stats: [
       { value: '9+', label: 'años desde el primer conjuro' },
       { value: '10', label: 'hechizos en el grimorio' },
@@ -86,7 +78,7 @@ export const es: typeof en = {
     cta: 'Leer la crónica completa',
   },
   latest: { eyebrow: 'La biblioteca', title: 'Últimos pergaminos', cta: 'Todos los artículos' },
-  card: { spell: 'Hechizo', tech: 'Tecnologías', external: '(se abre en alkiory.com)', read: 'Leer' },
+  card: { spell: 'Hechizo', tech: 'Tecnologías' },
   portfolio: {
     metaTitle: 'Portafolio',
     metaDescription: 'Diez proyectos de Sergio Campbell: escritorio, móvil, web, visualización de datos y herramientas self-hosted.',
@@ -94,6 +86,13 @@ export const es: typeof en = {
     title: 'Portafolio',
     description:
       'Cada proyecto es un hechizo: un problema, una restricción y el conjuro que finalmente funcionó. Elige uno para leer el caso completo.',
+    back: 'Volver a proyectos',
+    stack: 'Stack',
+    moreProjects: 'Más proyectos',
+    previous: 'Proyecto anterior',
+    next: 'Proyecto siguiente',
+    author:
+      'Los proyectos de esta lista son míos de punta a punta: diseño, código, despliegue y las veces que tuve que volver a empezar. Si quieres ver el detalle técnico, abre la ficha.',
   },
   blog: {
     metaTitle: 'Blog',
@@ -105,6 +104,15 @@ export const es: typeof en = {
     title: 'Pergaminos y ensayos',
     description:
       'Notas sobre arquitectura, rendimiento, equipos y las personas detrás del código, escritas para que el próximo viajero encuentre el camino un poco más fácil.',
+    back: 'Volver a la bitácora',
+    readingTime: 'min de lectura',
+    onThisPage: 'En esta página',
+    related: 'Sigue leyendo',
+    moreNotes: 'Más notas',
+    previous: 'Nota anterior',
+    next: 'Nota siguiente',
+    author:
+      'Escribo esta bitácora para ordenar lo que aprendo construyendo software. Si una nota te sirvió, escríbeme y seguimos la conversación.',
   },
   about: {
     metaTitle: 'Sobre mí',
@@ -155,7 +163,6 @@ export const es: typeof en = {
     hidden: 'Viviré esta vida en serio, sin arrepentimientos.',
     wayfinding: 'Rutas',
     correspondence: 'Correspondencia',
-    rights: 'Todos los derechos reservados.',
     inscribed: 'Inscrito en algún lugar del Mundo de las Seis Caras',
   },
   eggs: {

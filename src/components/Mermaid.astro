@@ -18,12 +18,8 @@
 
   mermaid.initialize({
     startOnLoad: false,
-    // Astro 6 SSG bundles `<script>` as a deferred ESM module, so by the
-    // time this runs MainHead's inline script has already set the
-    // `theme-dark` class on <html>. No `typeof document` guard needed.
-    theme: document.documentElement.classList.contains("theme-dark")
-      ? "dark"
-      : "default",
+    // The site has one theme: dark.
+    theme: "dark",
     securityLevel: "loose",
     fontFamily: "inherit",
   });

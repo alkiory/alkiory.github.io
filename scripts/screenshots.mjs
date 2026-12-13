@@ -39,7 +39,6 @@ const getFlag = (name, defaultValue) => {
   return match ? match.split("=").slice(1).join("=") : defaultValue;
 };
 const locale = getFlag("locale", "en");
-const theme = getFlag("theme", "dark");
 const viewport = { width: 1200, height: 630 };
 
 const pages = [
@@ -98,20 +97,7 @@ async function capture() {
   try {
     for (const page of pages) {
       const url = `http://localhost:4322${page.path}`;
-      const ctx = await browser.newContext({
-        viewport,
-        colorScheme: theme,
-        // Astro uses `prefers-color-scheme` + `localStorage` to resolve
-        // the theme. Setting both keeps the first paint consistent
-        // with what real users see.
-        deviceScaleFactor: 1,
-      });
-      // Force the chosen theme on the very first paint.
-      await ctx.addInitScript((t) => {
-        try {
-          localStorage.setItem("theme", t);
-        } catch {}
-      }, theme);
+      const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1 });
       const tab = await ctx.newPage();
       await tab.goto(url, { waitUntil: "networkidle" });
       // Let the reveal, hero decode and fonts settle before the shot.

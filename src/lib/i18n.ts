@@ -1,6 +1,10 @@
 export const LOCALES = ['en', 'es'] as const
 export type Locale = (typeof LOCALES)[number]
 
+export function toLocale(value: string | undefined): Locale {
+  return value === 'es' ? 'es' : 'en'
+}
+
 function isLocale(value: string | undefined): value is Locale {
   return !!value && (LOCALES as readonly string[]).includes(value)
 }

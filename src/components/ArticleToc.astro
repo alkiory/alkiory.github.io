@@ -1,0 +1,30 @@
+---
+import RuneCard from './RuneCard.astro'
+import type { TocItem } from '../lib/toc'
+
+interface Props {
+  toc: TocItem[]
+  label: string
+}
+
+const { toc, label } = Astro.props as Props
+---
+
+{
+  toc.length > 2 && (
+    <RuneCard class="mt-10 p-6">
+      <p class="font-serif text-sm uppercase tracking-[0.28em] text-primary">{label}</p>
+      <nav class="mt-4" aria-label={label}>
+        <ul class="flex list-none flex-col gap-2 border-l border-border pl-4">
+          {toc.map((item) => (
+            <li class={item.depth === 3 ? 'pl-4' : ''}>
+              <a href={`#${item.id}`} class="text-muted-foreground transition-colors hover:text-primary">
+                {item.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </RuneCard>
+  )
+}

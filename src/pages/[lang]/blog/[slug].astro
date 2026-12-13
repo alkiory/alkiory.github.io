@@ -3,9 +3,12 @@ import { getCollection, render, type CollectionEntry } from "astro:content";
 
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Icon from "../../../components/Icon.astro";
-import RuneCard from "../../../components/RuneCard.astro";
+import ArticleNav from "../../../components/ArticleNav.astro";
+import ArticleToc from "../../../components/ArticleToc.astro";
 import { ROUTE_NAMES, splitContentId, slugFromId } from "../../../lib/routes-names";
-import { getTranslations, type Lang } from "../../../data/i18n";
+import { getDictionary } from "../../../lib/content";
+import { articleLinks } from "../../../lib/article";
+import { toLocale } from "../../../lib/i18n";
 import { readingTime } from "../../../lib/reading-time";
 import { tocFromMarkdown } from "../../../lib/toc";
 import { entriesForLang } from "../../../lib/content-helpers";
@@ -25,16 +28,14 @@ export async function getStaticPaths() {
   });
 }
 
-const lang = (Astro.url.pathname.split("/")[1] as Lang) || "en";
+const lang = toLocale(Astro.url.pathname.split("/")[1]);
 
 const { blog } = Astro.props as { blog: CollectionEntry<"blog"> };
 const { Content } = await render(blog);
 
-const t = getTranslations(lang);
+const dict = getDictionary(lang);
 const readingMinutes = readingTime(blog.body ?? "");
 const toc = tocFromMarkdown(blog.body ?? "");
-const slug = slugFromId(blog.id);
-const key = blog.data.translationKey ?? slug;
 
 const allPosts = await getCollection("blog");
 const langPosts = entriesForLang(allPosts, lang);
@@ -60,23 +61,7 @@ const related = langPosts
   .slice(0, 3)
   .map((item) => item.post);
 
-const twin = allPosts.find((post) => {
-  const parts = splitContentId(post.id);
-  return parts.lang !== lang && (post.data.translationKey ?? parts.slug) === key;
-});
-const twinLang = twin ? splitContentId(twin.id).lang : lang === "es" ? "en" : "es";
-
-const alternates = [
-  { lang, href: `/${lang}${ROUTE_NAMES.BLOG}/${slug}/` },
-  ...(twin
-    ? [
-        {
-          lang: twinLang,
-          href: `/${twinLang}${ROUTE_NAMES.BLOG}/${slugFromId(twin.id)}/`,
-        },
-      ]
-    : []),
-];
+const { slug, alternates } = articleLinks(allPosts, blog, lang, ROUTE_NAMES.BLOG);
 
 const canonical = new URL(
   `/${lang}${ROUTE_NAMES.BLOG}/${slug}/`,
@@ -111,7 +96,7 @@ const jsonLd = [
       {
         "@type": "ListItem",
         position: 1,
-        name: t.blog.indexTitle,
+        name: dict.blog.title,
         item: new URL(`/${lang}/blog/`, Astro.site ?? "https://alkiory.com").toString(),
       },
       {
@@ -144,7 +129,7 @@ const jsonLd = [
       class="group inline-flex items-center gap-2 font-serif text-sm uppercase tracking-[0.28em] text-muted-foreground transition-colors hover:text-primary"
     >
       <Icon name="arrow-right" class="size-4 rotate-180 transition-transform group-hover:-translate-x-1" />
-      {t.blog.back}
+      {dict.blog.back}
     </a>
 
     <p class="mt-10 flex flex-wrap items-center gap-x-3 gap-y-1 font-serif text-sm uppercase tracking-[0.28em]">
@@ -154,7 +139,7 @@ const jsonLd = [
         {formatDate(blog.data.publishDate, lang)}
       </time>
       <span class="text-muted-foreground" aria-hidden="true">·</span>
-      <span class="text-muted-foreground">{readingMinutes} {t.blog.readingTime}</span>
+      <span class="text-muted-foreground">{readingMinutes} {dict.blog.readingTime}</span>
     </p>
 
     <h1 class="mt-5 text-balance font-serif text-4xl font-semibold leading-tight text-foreground md:text-5xl">
@@ -178,24 +163,7 @@ const jsonLd = [
       )
     }
 
-    {
-      toc.length > 2 && (
-        <RuneCard class="mt-10 p-6">
-          <p class="font-serif text-sm uppercase tracking-[0.28em] text-primary">{t.blog.onThisPage}</p>
-          <nav class="mt-4" aria-label={t.blog.onThisPage}>
-            <ul class="flex list-none flex-col gap-2 border-l border-border pl-4">
-              {toc.map((item) => (
-                <li class={item.depth === 3 ? "pl-4" : ""}>
-                  <a href={`#${item.id}`} class="text-muted-foreground transition-colors hover:text-primary">
-                    {item.text}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </RuneCard>
-      )
-    }
+    <ArticleToc toc={toc} label={dict.blog.onThisPage} />
 
     <div class="md mt-12">
       <Content />
@@ -218,12 +186,12 @@ const jsonLd = [
       )
     }
 
-    <p class="mt-10 border-l-2 border-primary pl-5 text-muted-foreground italic">{t.blog.author}</p>
+    <p class="mt-10 border-l-2 border-primary pl-5 text-muted-foreground italic">{dict.blog.author}</p>
 
     {
       related.length > 0 && (
-        <section class="mt-16" aria-label={t.blog.related}>
-          <h2 class="font-serif text-2xl font-semibold text-foreground">{t.blog.related}</h2>
+        <section class="mt-16" aria-label={dict.blog.related}>
+          <h2 class="font-serif text-2xl font-semibold text-foreground">{dict.blog.related}</h2>
           <ul class="mt-6 flex flex-col border-t border-border">
             {related.map((post) => (
               <li class="border-b border-border">
@@ -243,31 +211,12 @@ const jsonLd = [
       )
     }
 
-    {
-      (newer || older) && (
-        <nav class="mt-12 grid gap-4 border-t border-border pt-8 md:grid-cols-2" aria-label={t.blog.moreNotes}>
-          <div>
-            {older && (
-              <a href={`/${lang}${ROUTE_NAMES.BLOG}/${slugFromId(older.id)}/`} class="group flex flex-col gap-1">
-                <span class="font-serif text-sm uppercase tracking-[0.28em] text-muted-foreground">
-                  {t.blog.previous}
-                </span>
-                <span class="text-foreground transition-colors group-hover:text-primary">{older.data.title}</span>
-              </a>
-            )}
-          </div>
-          <div class="md:text-right">
-            {newer && (
-              <a href={`/${lang}${ROUTE_NAMES.BLOG}/${slugFromId(newer.id)}/`} class="group flex flex-col gap-1">
-                <span class="font-serif text-sm uppercase tracking-[0.28em] text-muted-foreground">
-                  {t.blog.next}
-                </span>
-                <span class="text-foreground transition-colors group-hover:text-primary">{newer.data.title}</span>
-              </a>
-            )}
-          </div>
-        </nav>
-      )
-    }
+    <ArticleNav
+      previous={older && { href: `/${lang}${ROUTE_NAMES.BLOG}/${slugFromId(older.id)}/`, title: older.data.title }}
+      next={newer && { href: `/${lang}${ROUTE_NAMES.BLOG}/${slugFromId(newer.id)}/`, title: newer.data.title }}
+      previousLabel={dict.blog.previous}
+      nextLabel={dict.blog.next}
+      label={dict.blog.moreNotes}
+    />
   </article>
 </BaseLayout>

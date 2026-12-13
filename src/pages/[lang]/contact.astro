@@ -6,13 +6,13 @@ import Reveal from "../../components/Reveal.astro";
 import RuneCard from "../../components/RuneCard.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
 import { SITE, getDictionary } from "../../lib/content";
-import type { Locale } from "../../lib/i18n";
+import { LOCALES, toLocale } from "../../lib/i18n";
 
 export function getStaticPaths() {
-  return (["en", "es"] as const).map((lang) => ({ params: { lang } }));
+  return LOCALES.map((lang) => ({ params: { lang } }));
 }
 
-const lang = (Astro.params.lang === "es" ? "es" : "en") as Locale;
+const lang = toLocale(Astro.params.lang);
 const contact = getDictionary(lang).contact;
 
 const channels = [

@@ -30,15 +30,9 @@ export const en = {
     closeMenu: 'Close menu',
     tongueOn: 'Human Tongue',
     tongueOff: 'Common',
-    language: 'Language',
     switchTo: 'Switch language to',
   },
-  intro: {
-    skip: 'Skip',
-    line: 'This is the story of a developer who decided to live this life to the fullest.',
-    loading: 'Opening the grimoire',
-  },
-  teleport: { to: 'Teleporting to', from: 'from' },
+  teleport: { to: 'Teleporting to' },
   hero: {
     role: 'Senior Fullstack Developer',
     first: 'Sergio',
@@ -47,9 +41,7 @@ export const en = {
       'I turn tangled requirements into clear, scalable products. Clean code, empathy and a constant drive to learn — the ingredients behind every incantation I ship.',
     primary: 'Open the grimoire',
     secondary: 'Send a missive',
-    portraitAlt: 'Illustrated portrait of a young mage holding a staff',
     emblemAlt: 'Alkiory emblem: a staff and quill forming the letter A inside a golden magic circle',
-    sigilHint: 'Touch the sigil',
     stats: [
       { value: '9+', label: 'years since the first incantation' },
       { value: '10', label: 'spells in the grimoire' },
@@ -86,7 +78,7 @@ export const en = {
     cta: 'Read the full chronicle',
   },
   latest: { eyebrow: 'The library', title: 'Latest scrolls', cta: 'All articles' },
-  card: { spell: 'Spell', tech: 'Technologies', external: '(opens on alkiory.com)', read: 'Read' },
+  card: { spell: 'Spell', tech: 'Technologies' },
   portfolio: {
     metaTitle: 'Portfolio',
     metaDescription: 'Ten projects by Sergio Campbell — desktop, mobile, web, data visualization and self-hosted tooling.',
@@ -94,6 +86,13 @@ export const en = {
     title: 'Portfolio',
     description:
       'Every project is a spell: a problem, a constraint and the incantation that finally worked. Pick one to read the full write-up.',
+    back: 'Back to projects',
+    stack: 'Stack',
+    moreProjects: 'More projects',
+    previous: 'Previous project',
+    next: 'Next project',
+    author:
+      'I built these projects end to end: design, code, deploy and the times I had to start over. If you want the technical detail, open the case.',
   },
   blog: {
     metaTitle: 'Blog',
@@ -105,6 +104,15 @@ export const en = {
     title: 'Scrolls & essays',
     description:
       'Notes on architecture, performance, teams and the humans behind the code — written down so the next traveler finds the road a little easier.',
+    back: 'Back to the logbook',
+    readingTime: 'min read',
+    onThisPage: 'On this page',
+    related: 'Keep reading',
+    moreNotes: 'More notes',
+    previous: 'Previous note',
+    next: 'Next note',
+    author:
+      'I keep this logbook to sort out what I learn while building software. If a note helped you, write to me and we can keep the conversation going.',
   },
   about: {
     metaTitle: 'About',
@@ -155,7 +163,6 @@ export const en = {
     hidden: 'I will live this life seriously, without regrets.',
     wayfinding: 'Wayfinding',
     correspondence: 'Correspondence',
-    rights: 'All rights reserved.',
     inscribed: 'Inscribed somewhere in the Six-Faced World',
   },
   eggs: {
