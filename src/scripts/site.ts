@@ -1,4 +1,5 @@
 import { initArcaneBackground } from './arcane'
+import { initAudio } from './audio'
 import { initChrome } from './chrome'
 import { initMagicCursor } from './cursor'
 import { initHumanTongue } from './human-tongue'
@@ -11,3 +12,4 @@ initArcaneBackground()
 initMagicCursor()
 initChrome()
 initWorldTeleport()
+initAudio()

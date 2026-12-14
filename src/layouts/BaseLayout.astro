@@ -7,6 +7,7 @@ import EasterEggs from "../components/EasterEggs.astro";
 import MagicCursor from "../components/MagicCursor.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import SoundToggle from "../components/SoundToggle.astro";
 import WorldTeleport from "../components/WorldTeleport.astro";
 import { getDictionary, getNav } from "../lib/content";
 import { swapLocale, toLocale, type Locale } from "../lib/i18n";
@@ -120,6 +121,7 @@ const otherHref =
     <SiteFooter lang={lang} labels={dict.footer} nav={nav} />
     <EasterEggs />
     <MagicCursor />
+    <SoundToggle mute={dict.a11y.soundMute} unmute={dict.a11y.soundUnmute} />
     <WorldTeleport places={dict.places} label={dict.teleport.to} />
     <script>
       import "../scripts/site";

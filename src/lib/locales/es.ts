@@ -6,7 +6,7 @@ export const es: typeof en = {
     description:
       'Portafolio de Sergio Campbell (Alkiory): desarrollador fullstack senior que crea productos escalables con React, TypeScript y Node.js, lidera equipos y escribe sobre el oficio.',
   },
-  a11y: { skip: 'Saltar al contenido' },
+  a11y: { skip: 'Saltar al contenido', soundMute: 'Silenciar sonido', soundUnmute: 'Activar sonido' },
   notFound: {
     metaTitle: 'Página no encontrada',
     eyebrow: 'Fuera del mapa',
@@ -162,6 +162,7 @@ export const es: typeof en = {
       '¿Tienes una misión que necesita un miembro fullstack, un líder frontend o una segunda opinión sobre arquitectura? Envía un mensaje: las respuestas viajan más rápido que cualquier mensajero del gremio.',
     email: 'Correo',
     emblemAlt: 'Emblema de Alkiory',
+    emblemBreak: 'Romper el emblema',
   },
   footer: {
     blurb: 'Portafolio de Sergio Campbell: desarrollador fullstack, líder de equipo y eterno aprendiz del oficio.',

@@ -217,6 +217,50 @@ html {
   cursor: pointer !important;
 }
 
+/* Sound: a fixed control for the music and the page effects */
+.sound-toggle {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 40;
+  display: inline-flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--card) 85%, transparent);
+  color: var(--primary);
+  backdrop-filter: blur(8px);
+  transition:
+    border-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+.sound-toggle:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+.sound-toggle [data-sound-icon='off'] {
+  display: none;
+}
+.sound-toggle[data-sound='off'] {
+  color: var(--muted-foreground);
+}
+.sound-toggle[data-sound='off'] [data-sound-icon='on'] {
+  display: none;
+}
+.sound-toggle[data-sound='off'] [data-sound-icon='off'] {
+  display: inline-flex;
+}
+@media (max-width: 640px) {
+  .sound-toggle {
+    right: 0.75rem;
+    bottom: 0.75rem;
+  }
+}
+
 /* Nav underline */
 .nav-link::after {
   content: '';
@@ -464,6 +508,188 @@ a.cta-link[data-acta] .arrow {
   text-transform: uppercase;
   color: var(--muted-foreground);
 }
+
+/* Contact cards: on hover the page answers from inside the card */
+.contact-card .school-mark {
+  position: relative;
+  transition: transform 0.4s ease;
+}
+.contact-card .school-mark::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border: 1px dashed color-mix(in oklab, var(--school) 65%, transparent);
+  border-radius: 9999px;
+  opacity: 0;
+  transform: scale(0.7);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+.contact-card .animated-card__title {
+  transition: transform 0.4s ease;
+}
+.contact-card .animated-card__description {
+  transition: color 0.3s ease;
+}
+.contact-card:is(:hover, :focus-visible) .school-mark {
+  transform: translateY(-2px) scale(1.08);
+}
+.contact-card:is(:hover, :focus-visible) .school-mark::after {
+  opacity: 1;
+  transform: scale(1);
+  animation: spin 9s linear infinite;
+}
+.contact-card:is(:hover, :focus-visible) .animated-card__title {
+  transform: translateX(3px);
+}
+.contact-card:is(:hover, :focus-visible) .animated-card__description {
+  color: var(--school);
+}
+
+/* Contact emblem: five cracks, a burst, then the sigil is whole again */
+.contact-emblem {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: none;
+  cursor: pointer;
+}
+.emblem-core {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: transparent;
+  transition:
+    opacity 0.18s ease,
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.2s ease;
+}
+.emblem-core img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.contact-emblem:hover .emblem-core img {
+  transform: scale(1.04);
+}
+.emblem-cracks {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 0 3px color-mix(in oklab, var(--primary) 75%, transparent));
+}
+.emblem-crack {
+  fill: none;
+  stroke: #f4e4bd;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 0.4s ease,
+    opacity 0.2s ease;
+}
+.emblem-crack.is-visible {
+  stroke-dashoffset: 0;
+  opacity: 0.95;
+}
+.contact-emblem.is-hit .emblem-core {
+  animation: emblem-hit 0.32s ease;
+}
+.emblem-shards {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.emblem-shard {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: calc(var(--size) * 0.8);
+  width: var(--size);
+  background: linear-gradient(135deg, #f0d9a0, #8d6a2a);
+  clip-path: polygon(10% 0, 100% 35%, 78% 100%, 0 70%);
+  opacity: 0;
+}
+.emblem-shard[data-tone='1'] {
+  background: linear-gradient(135deg, #e3b96b, #7a541c);
+}
+.emblem-shard[data-tone='2'] {
+  background: linear-gradient(135deg, #2a3550, #0a0e1a);
+}
+.emblem-flash {
+  position: absolute;
+  inset: -20%;
+  border-radius: 9999px;
+  background: radial-gradient(circle, color-mix(in oklab, var(--primary) 65%, transparent), transparent 65%);
+  opacity: 0;
+  pointer-events: none;
+}
+.contact-emblem.is-shattering .emblem-core {
+  opacity: 0;
+  transform: scale(0.72) rotate(4deg);
+  filter: blur(2px);
+  transition:
+    opacity 0.18s ease,
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.2s ease;
+}
+.contact-emblem.is-shattering .emblem-shard {
+  animation: emblem-shard 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay) forwards;
+}
+.contact-emblem.is-shattering .emblem-flash {
+  animation: emblem-flash 0.8s ease-out;
+}
+.contact-emblem.is-reforming .emblem-core {
+  animation: emblem-reform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes emblem-hit {
+  25% { transform: translate(-2px, 1px) rotate(-0.4deg); }
+  50% { transform: translate(2px, -1px) rotate(0.4deg); }
+  75% { transform: translate(-1px, -1px); }
+}
+@keyframes emblem-shard {
+  0% { opacity: 1; transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) rotate(0) scale(1); }
+  70% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)) scale(0.3); }
+}
+@keyframes emblem-flash {
+  0% { opacity: 0; transform: scale(0.4); }
+  20% { opacity: 0.9; }
+  100% { opacity: 0; transform: scale(1.4); }
+}
+@keyframes emblem-reform {
+  0% { opacity: 0; transform: scale(0.2) rotate(-8deg); filter: blur(6px); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-emblem.is-shattering .emblem-core {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .contact-emblem.is-shattering .emblem-shard,
+  .contact-emblem.is-shattering .emblem-flash,
+  .contact-emblem.is-reforming .emblem-core {
+    animation: none;
+  }
+  .contact-emblem.is-shattering .emblem-shard {
+    display: none;
+  }
+}
+
 .school-water::before,
 .school-water::after,
 .school-healing::before,

@@ -1,8 +1,8 @@
 ---
 import AnimatedCard from "@astroanimate/core/AnimatedCard";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ContactEmblem from "../../components/ContactEmblem.astro";
 import Icon from "../../components/Icon.astro";
-import MagicCircle from "../../components/MagicCircle.astro";
 import Reveal from "../../components/Reveal.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
 import { SITE, getDictionary } from "../../lib/content";
@@ -58,16 +58,6 @@ const channels = [
         }
       </div>
     </div>
-    <Reveal delay={200} class="relative mx-auto aspect-square w-full max-w-sm">
-      <MagicCircle class="absolute inset-0 h-full w-full text-accent/40" />
-      <div class="animate-float absolute inset-[16%] overflow-hidden rounded-full border border-primary/30">
-        <img
-          src="/images/alkiory-emblem.png"
-          alt={contact.emblemAlt}
-          class="h-full w-full object-cover"
-          loading="lazy"
-        />
-      </div>
-    </Reveal>
+    <ContactEmblem alt={contact.emblemAlt} label={contact.emblemBreak} />
   </section>
 </BaseLayout>

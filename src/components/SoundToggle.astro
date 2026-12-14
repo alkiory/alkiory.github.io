@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro'
+
+interface Props {
+  mute: string
+  unmute: string
+}
+
+const { mute, unmute } = Astro.props as Props
+---
+
+<audio data-bg-music src="/audio/inspiring-piano.mp3" loop preload="none" class="hidden"></audio>
+<button
+  type="button"
+  data-sound-toggle
+  data-sound="on"
+  data-mute={mute}
+  data-unmute={unmute}
+  aria-pressed="true"
+  aria-label={mute}
+  class="sound-toggle"
+>
+  <span data-sound-icon="on"><Icon name="music" class="size-5" /></span>
+  <span data-sound-icon="off"><Icon name="music-off" class="size-5" /></span>
+</button>

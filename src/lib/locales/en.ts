@@ -6,7 +6,7 @@ export const en = {
     description:
       'Portfolio of Sergio Campbell (Alkiory): senior fullstack developer crafting scalable React, TypeScript and Node.js products, leading teams and writing about the craft.',
   },
-  a11y: { skip: 'Skip to content' },
+  a11y: { skip: 'Skip to content', soundMute: 'Mute sound', soundUnmute: 'Turn sound on' },
   notFound: {
     metaTitle: 'Page not found',
     eyebrow: 'Off the map',
@@ -162,6 +162,7 @@ export const en = {
       'Have a quest that needs a fullstack party member, a frontend lead or a second opinion on architecture? Send word — replies travel faster than any guild courier.',
     email: 'Email',
     emblemAlt: 'Alkiory emblem',
+    emblemBreak: 'Crack the emblem',
   },
   footer: {
     blurb: 'Portfolio of Sergio Campbell — fullstack developer, team lead and lifelong apprentice of the craft.',

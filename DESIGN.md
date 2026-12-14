@@ -69,8 +69,11 @@ Rules:
 ## Motion
 
 One reveal per block on scroll, a rotating magic circle, drifting motes,
-the cursor trail and the map wipe. Everything stops under
-`prefers-reduced-motion`, and the custom cursor is skipped there too.
+the cursor trail and the map wipe. A low piano loop, a page flip on
+route changes, a shuffle on the Alkiory wordmark and a whoosh on the
+Contact emblem carry the sound; the note button mutes it. The emblem
+takes five cracks, bursts into shards and rebuilds. Everything stops
+under `prefers-reduced-motion`, and the custom cursor is skipped there too.
 
 ## Cards
 

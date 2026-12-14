@@ -1,0 +1,109 @@
+---
+import MagicCircle from './MagicCircle.astro'
+import Reveal from './Reveal.astro'
+
+interface Props {
+  alt: string
+  label: string
+}
+
+const { alt, label } = Astro.props as Props
+
+const cracks = [
+  'M100 98 L74 62 L78 24 M74 62 L46 54',
+  'M104 100 L138 74 L158 34 M138 74 L172 70',
+  'M100 104 L134 138 L130 182 M134 138 L164 152',
+  'M96 104 L66 140 L28 134 M66 140 L60 174',
+  'M100 100 L102 48 L132 16',
+]
+
+const shards = Array.from({ length: 22 }, (_, i) => {
+  const angle = (i / 22) * Math.PI * 2 + (i % 3) * 0.09
+  const start = 26 + (i % 3) * 16
+  const distance = start + 54 + (i % 4) * 14
+  return {
+    sx: Math.round(Math.cos(angle) * start),
+    sy: Math.round(Math.sin(angle) * start),
+    dx: Math.round(Math.cos(angle) * distance),
+    dy: Math.round(Math.sin(angle) * distance),
+    rot: (i * 47) % 360,
+    size: 8 + (i % 4) * 4,
+    delay: (i % 5) * 16,
+    tone: i % 3,
+  }
+})
+---
+
+<Reveal delay={200} class="relative mx-auto aspect-square w-full max-w-sm">
+  <MagicCircle class="absolute inset-0 h-full w-full text-accent/40" />
+  <div class="animate-float absolute inset-[16%] rounded-full border border-primary/30">
+    <button type="button" class="contact-emblem" data-emblem aria-label={label}>
+      <span class="emblem-core">
+        <img src="/images/alkiory-emblem.png" alt={alt} class="h-full w-full object-cover" loading="lazy" />
+        <svg class="emblem-cracks" viewBox="0 0 200 200" aria-hidden="true">
+          {cracks.map((path) => <path class="emblem-crack" d={path} />)}
+        </svg>
+      </span>
+      <span class="emblem-shards" aria-hidden="true">
+        {
+          shards.map((shard) => (
+            <span
+              class="emblem-shard"
+              data-tone={shard.tone}
+              style={`--sx:${shard.sx}px;--sy:${shard.sy}px;--dx:${shard.dx}px;--dy:${shard.dy}px;--rot:${shard.rot}deg;--delay:${shard.delay}ms;--size:${shard.size}px`}
+            />
+          ))
+        }
+      </span>
+      <span class="emblem-flash" aria-hidden="true"></span>
+    </button>
+  </div>
+</Reveal>
+
+<script>
+  const emblem = document.querySelector<HTMLElement>('[data-emblem]')
+
+  if (emblem) {
+    const cracks = Array.from(emblem.querySelectorAll<SVGPathElement>('.emblem-crack'))
+    let stage = 0
+    let busy = false
+    let hitTimer = 0
+
+    const sound = () => {
+      document.dispatchEvent(new CustomEvent('alkiory:sound', { detail: 'whoosh' }))
+    }
+
+    emblem.addEventListener('click', () => {
+      if (busy || stage >= cracks.length) return
+
+      stage += 1
+      emblem.dataset.stage = String(stage)
+      cracks[stage - 1]?.classList.add('is-visible')
+      emblem.classList.remove('is-hit')
+      void emblem.offsetWidth
+      emblem.classList.add('is-hit')
+      window.clearTimeout(hitTimer)
+      hitTimer = window.setTimeout(() => emblem.classList.remove('is-hit'), 340)
+      sound()
+
+      if (stage < cracks.length) return
+
+      busy = true
+      window.setTimeout(() => {
+        emblem.classList.add('is-shattering')
+        sound()
+      }, 280)
+      window.setTimeout(() => {
+        emblem.classList.remove('is-shattering')
+        emblem.classList.add('is-reforming')
+        for (const crack of cracks) crack.classList.remove('is-visible')
+        emblem.dataset.stage = '0'
+      }, 1160)
+      window.setTimeout(() => {
+        emblem.classList.remove('is-reforming')
+        stage = 0
+        busy = false
+      }, 1860)
+    })
+  }
+</script>
