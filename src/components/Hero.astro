@@ -77,10 +77,18 @@ const { hero, lang } = Astro.props as Props
       </Reveal>
     </div>
 
-    <Reveal delay={300} class="relative mx-auto hidden aspect-square w-full max-w-md lg:block">
+    <Reveal delay={300} class="relative mx-auto mt-10 block aspect-square w-full max-w-[16rem] md:max-w-[18rem] lg:mt-0 lg:max-w-md">
       <MagicCircle class="absolute inset-0 h-full w-full text-primary/40" />
-      <div class="animate-float absolute inset-[14%] overflow-hidden rounded-full border border-primary/30 shadow-[0_0_80px_-20px_var(--primary)]">
-        <img src="/images/alkiory-emblem.png" alt={hero.emblemAlt} class="h-full w-full object-cover" loading="eager" />
+      <div class="alkiory-gust animate-float absolute inset-[14%]" data-alkiory-gust data-face="sigil">
+        <div class="alkiory-stage">
+          <button type="button" data-alkiory-open aria-label={hero.emblemAction} class="alkiory-sigil">
+            <img src="/images/alkiory-emblem.png" alt={hero.emblemAlt} loading="eager" />
+          </button>
+          <div class="alkiory-picture">
+            <img src="/images/sergio-moto.webp" alt={hero.photoAlt} loading="lazy" decoding="async" />
+          </div>
+          <span class="alkiory-wind" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
       </div>
     </Reveal>
   </div>

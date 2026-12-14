@@ -42,6 +42,8 @@ export const es: typeof en = {
     primary: 'Abrir el grimorio',
     secondary: 'Enviar un mensaje',
     emblemAlt: 'Emblema de Alkiory: un bastón y una pluma que forman la letra A dentro de un círculo mágico dorado',
+    emblemAction: 'Mostrar a Alkiory con la brisa',
+    photoAlt: 'Sergio Campbell descansando en la hierba junto a su moto',
     stats: [
       { value: '9+', label: 'años desde el primer conjuro' },
       { value: '10', label: 'hechizos en el grimorio' },

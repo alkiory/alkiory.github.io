@@ -10,7 +10,7 @@ const { toc, label } = Astro.props as Props
 ---
 
 <nav aria-label={label}>
-  <ul class="flex flex-col gap-2 text-sm leading-snug">
+  <ul class="flex flex-col gap-2.5 text-[0.95rem] leading-snug">
     {toc.map((item) => (
       <li class={item.depth === 3 ? 'pl-4' : ''}>
         <a href={`#${item.id}`} class="text-muted-foreground transition-colors hover:text-primary">

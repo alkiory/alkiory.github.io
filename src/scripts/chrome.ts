@@ -27,6 +27,7 @@ function showToast(text: string, ms = 5000) {
 export function initChrome() {
   initHeader()
   initLogoEgg()
+  initAlkioryGust()
   initEasterEggs()
   initLanguageCookie()
 
@@ -73,6 +74,27 @@ function initLanguageCookie() {
     const link = (event.target as Element | null)?.closest<HTMLElement>('[data-lang-switch]')
     if (!link) return
     document.cookie = `lang=${link.dataset.langSwitch};path=/;max-age=31536000;samesite=lax`
+  })
+}
+
+function initAlkioryGust() {
+  const gust = document.querySelector<HTMLElement>('[data-alkiory-gust]')
+  const trigger = gust?.querySelector<HTMLElement>('[data-alkiory-open]')
+  if (!gust || !trigger) return
+  const WIND_MS = 900
+  const PHOTO_MS = 3000
+  let timer = 0
+
+  trigger.addEventListener('click', (event) => {
+    event.preventDefault()
+    if (gust.dataset.face === 'photo') return
+    gust.dataset.cycle = 'true'
+    gust.dataset.face = 'photo'
+    window.clearTimeout(timer)
+    // Keep the photo in view for three seconds, then let the breeze bring the sigil back.
+    timer = window.setTimeout(() => {
+      gust.dataset.face = 'sigil'
+    }, PHOTO_MS + WIND_MS)
   })
 }
 

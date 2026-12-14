@@ -42,6 +42,8 @@ export const en = {
     primary: 'Open the grimoire',
     secondary: 'Send a missive',
     emblemAlt: 'Alkiory emblem: a staff and quill forming the letter A inside a golden magic circle',
+    emblemAction: 'Show Alkiory on the breeze',
+    photoAlt: 'Sergio Campbell resting on the grass beside his motorcycle',
     stats: [
       { value: '9+', label: 'years since the first incantation' },
       { value: '10', label: 'spells in the grimoire' },

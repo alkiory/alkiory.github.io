@@ -61,18 +61,18 @@ const hasToc = outline.length > 1
     </p>
   </header>
 
-  <div class="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-16">
+  <div class="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-16">
     <aside class="hidden lg:block">
       <div class="sticky top-28 flex flex-col gap-8">
-        <div class="flex flex-col gap-1 text-sm leading-relaxed text-muted-foreground">
-          <p class="text-base italic text-foreground">Sergio Campbell</p>
+        <div class="flex flex-col gap-1 text-[0.95rem] leading-relaxed text-muted-foreground">
+          <p class="text-lg italic text-foreground">Sergio Campbell</p>
           <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, lang)}</time>
           {readingMinutes ? <p>{readingMinutes} {dict.blog.readingTime}</p> : null}
         </div>
 
         {hasToc ? (
           <div>
-            <p class="text-base italic text-muted-foreground">{tocLabel}</p>
+            <p class="text-lg italic text-muted-foreground">{tocLabel}</p>
             <div class="mt-3">
               <ArticleContents toc={outline} label={tocLabel} />
             </div>
@@ -81,8 +81,8 @@ const hasToc = outline.length > 1
 
         {tags.length > 0 ? (
           <div class="flex flex-col gap-2">
-            <p class="text-base italic text-muted-foreground">{tagsLabel}</p>
-            <ul class="flex flex-col gap-1 text-sm">
+            <p class="text-lg italic text-muted-foreground">{tagsLabel}</p>
+            <ul class="flex flex-col gap-1 text-[0.95rem]">
               {tags.map((tag) => (
                 <li>
                   {tagHref ? (
@@ -98,14 +98,14 @@ const hasToc = outline.length > 1
           </div>
         ) : null}
 
-        <a href={backHref} class="text-sm italic text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary">
+        <a href={backHref} class="text-[0.95rem] italic text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary">
           {backLabel}
         </a>
       </div>
     </aside>
 
     <div class="min-w-0 max-w-[46rem]">
-      <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-muted-foreground lg:hidden">
+      <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[0.95rem] text-muted-foreground lg:hidden">
         <span class="italic text-foreground">Sergio Campbell</span>
         <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, lang)}</time>
         {readingMinutes ? <span>{readingMinutes} {dict.blog.readingTime}</span> : null}
@@ -113,7 +113,7 @@ const hasToc = outline.length > 1
 
       {hasToc ? (
         <details class="mt-5 lg:hidden">
-          <summary class="cursor-pointer text-sm italic text-muted-foreground">{tocLabel}</summary>
+          <summary class="cursor-pointer text-base italic text-muted-foreground">{tocLabel}</summary>
           <div class="mt-3">
             <ArticleContents toc={outline} label={tocLabel} />
           </div>
@@ -134,8 +134,10 @@ const hasToc = outline.length > 1
         </figure>
       ) : null}
 
-      <div class="md mt-10">
-        <slot />
+      <div class="article-surface mt-10 px-5 py-8 md:px-9 md:py-10">
+        <div class="md">
+          <slot />
+        </div>
       </div>
 
       <slot name="end" />

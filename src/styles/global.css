@@ -78,6 +78,46 @@
   }
 }
 
+/* Scrollbar: thin gold rail on ink (Chrome and Firefox) */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--primary) 72%, transparent)
+    color-mix(in oklab, var(--background) 85%, #000);
+}
+/* Safari and browsers without the standard properties */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: color-mix(in oklab, var(--background) 90%, #000);
+  }
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: linear-gradient(
+        180deg,
+        color-mix(in oklab, var(--primary) 78%, transparent),
+        color-mix(in oklab, var(--accent) 48%, transparent)
+      )
+      border-box;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(
+        180deg,
+        var(--primary),
+        color-mix(in oklab, var(--accent) 70%, transparent)
+      )
+      border-box;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
 .arcane-veil {
   background:
     radial-gradient(ellipse 60% 50% at 15% 0%, color-mix(in oklab, var(--accent) 14%, transparent), transparent 70%),
@@ -126,6 +166,11 @@
   border-bottom-color: var(--border);
   background: color-mix(in oklab, var(--background) 80%, transparent);
   backdrop-filter: blur(12px);
+}
+/* The hero emblem is a trigger, so it keeps the hand cursor. */
+.magic-cursor [data-alkiory-open],
+[data-alkiory-open] {
+  cursor: pointer !important;
 }
 
 /* Nav underline */
@@ -248,10 +293,143 @@
   --cursor-spark: #b9d6c8;
 }
 .secret-toast {
-  animation: toast-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation: toast-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 @keyframes toast-in {
-  from { opacity: 0; transform: translateY(16px); }
+  from { opacity: 0; transform: scale(0.94) translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Hero emblem: a breeze blows the sigil away and reveals the photo */
+.alkiory-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--primary) 32%, transparent);
+  border-radius: 9999px;
+  background: var(--card);
+  box-shadow: 0 0 80px -20px var(--primary);
+}
+.alkiory-sigil {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  opacity: 1;
+  transform: none;
+  filter: none;
+  visibility: visible;
+  transition:
+    opacity 0.8s ease,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.8s ease,
+    visibility 0s;
+}
+.alkiory-sigil img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+.alkiory-sigil:hover img {
+  transform: scale(1.04);
+}
+[data-alkiory-gust][data-face='photo'] .alkiory-sigil {
+  opacity: 0;
+  transform: translateX(34%) rotate(8deg) scale(1.08);
+  filter: blur(10px);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.8s ease,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.8s ease,
+    visibility 0s linear 0.9s;
+}
+.alkiory-picture {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateX(-16%) scale(0.96);
+  filter: blur(10px);
+  visibility: hidden;
+  transition:
+    opacity 0.8s ease,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.8s ease,
+    visibility 0s linear 0.9s;
+}
+.alkiory-picture img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+[data-alkiory-gust][data-face='photo'] .alkiory-picture {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  visibility: visible;
+  transition:
+    opacity 0.8s ease 0.1s,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s,
+    filter 0.8s ease 0.1s,
+    visibility 0s;
+}
+.alkiory-wind {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.alkiory-wind i {
+  position: absolute;
+  display: block;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, #fff8e1 85%, transparent), transparent);
+  opacity: 0;
+  filter: blur(0.5px);
+}
+.alkiory-wind i:nth-child(1) {
+  top: 26%;
+  left: -40%;
+  width: 80%;
+  rotate: -14deg;
+}
+.alkiory-wind i:nth-child(2) {
+  top: 48%;
+  left: -60%;
+  width: 120%;
+  rotate: -8deg;
+}
+.alkiory-wind i:nth-child(3) {
+  top: 68%;
+  left: -35%;
+  width: 70%;
+  rotate: -18deg;
+}
+[data-alkiory-gust][data-face='photo'] .alkiory-wind i {
+  animation: wind-sweep 0.95s cubic-bezier(0.3, 0.1, 0.3, 1);
+}
+[data-alkiory-gust][data-face='photo'] .alkiory-wind i:nth-child(2) {
+  animation-delay: 0.08s;
+}
+[data-alkiory-gust][data-face='photo'] .alkiory-wind i:nth-child(3) {
+  animation-delay: 0.16s;
+}
+[data-alkiory-gust][data-cycle='true'][data-face='sigil'] .alkiory-wind i {
+  animation: wind-back 0.95s cubic-bezier(0.3, 0.1, 0.3, 1);
+}
+@keyframes wind-sweep {
+  0% { opacity: 0; transform: translateX(0); }
+  30% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateX(240%); }
+}
+@keyframes wind-back {
+  0% { opacity: 0; transform: translateX(220%); }
+  30% { opacity: 0.7; }
+  100% { opacity: 0; transform: translateX(0); }
 }
 
 @keyframes float-y {
@@ -267,6 +445,20 @@
 }
 
 /* Long-form reading: blog posts and project write-ups */
+.article-surface {
+  border: 1px solid color-mix(in oklab, var(--primary) 15%, transparent);
+  border-radius: calc(var(--radius) * 2);
+  background:
+    radial-gradient(
+      120% 80% at 50% 0%,
+      color-mix(in oklab, var(--card) 92%, transparent) 0%,
+      color-mix(in oklab, var(--card) 74%, transparent) 100%
+    ),
+    color-mix(in oklab, var(--card) 70%, transparent);
+  box-shadow:
+    0 40px 90px -60px #000,
+    inset 0 1px 0 color-mix(in oklab, var(--foreground) 6%, transparent);
+}
 .md {
   color: var(--foreground);
   font-size: 1.1875rem;
