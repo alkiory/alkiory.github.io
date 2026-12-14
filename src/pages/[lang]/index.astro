@@ -2,8 +2,8 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import FeaturedProjects from "../../components/FeaturedProjects.astro";
+import CtaLink from "../../components/CtaLink.astro";
 import Hero from "../../components/Hero.astro";
-import Icon from "../../components/Icon.astro";
 import JourneyTeaser from "../../components/JourneyTeaser.astro";
 import Pillars from "../../components/Pillars.astro";
 import PostList from "../../components/PostList.astro";
@@ -31,13 +31,7 @@ const projects = entriesForLang(await getCollection("work"), lang);
   <section class="mx-auto max-w-6xl px-5 py-28 md:px-8">
     <div class="mb-12 flex flex-col justify-between gap-8 md:flex-row md:items-end">
       <SectionHeading eyebrow={dict.latest.eyebrow} title={dict.latest.title} />
-      <a
-        href={localePath(lang, "/blog")}
-        class="group inline-flex items-center gap-2 font-serif text-sm uppercase tracking-[0.28em] text-primary"
-      >
-        {dict.latest.cta}
-        <Icon name="arrow-right" class="size-4 transition-transform group-hover:translate-x-1" />
-      </a>
+      <CtaLink href={localePath(lang, "/blog")} label={dict.latest.cta} />
     </div>
     <PostList posts={posts.slice(0, 4)} lang={lang} />
   </section>

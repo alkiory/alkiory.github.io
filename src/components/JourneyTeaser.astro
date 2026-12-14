@@ -1,6 +1,6 @@
 ---
+import CtaLink from "./CtaLink.astro";
 import HumanText from "./HumanText.astro";
-import Icon from "./Icon.astro";
 import Reveal from "./Reveal.astro";
 import type { Dictionary, Role } from "../lib/content";
 import { localePath, type Locale } from "../lib/i18n";
@@ -48,16 +48,7 @@ const { journey, experience, lang } = Astro.props as Props;
       <p class="max-w-md text-lg leading-relaxed text-muted-foreground">
         {journey.body}
       </p>
-      <a
-        href={localePath(lang, "/about")}
-        class="group inline-flex w-fit items-center gap-2 font-serif text-sm uppercase tracking-[0.28em] text-primary"
-      >
-        {journey.cta}
-        <Icon
-          name="arrow-right"
-          class="size-4 transition-transform group-hover:translate-x-1"
-        />
-      </a>
+      <CtaLink href={localePath(lang, "/about")} label={journey.cta} class="w-fit" />
     </div>
     <ol class="flex flex-col">
       {experience.slice(0, 5).map((role, i) => (

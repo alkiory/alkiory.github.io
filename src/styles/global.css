@@ -298,6 +298,24 @@ html {
   background-size: 100% 100%;
 }
 
+/* Text CTAs: AstroAnimate ArrowCTAButton in the site voice */
+a.cta-link[data-acta] {
+  width: fit-content;
+  gap: 0.35rem;
+  color: var(--primary);
+  font-family: var(--font-serif);
+}
+a.cta-link[data-acta] .label {
+  padding-bottom: 0.3rem;
+  padding-right: 0.35rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.28em;
+}
+a.cta-link[data-acta] .arrow {
+  width: 1.5rem;
+  height: 0.55rem;
+}
+
 /* Spell cards: AnimatedCard scale dressed in the grimoire skin */
 .spell-card[data-animated-card] {
   --animated-card-radius: 0.375rem;
