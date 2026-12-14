@@ -71,8 +71,10 @@ Rules:
 One reveal per block on scroll, a rotating magic circle, drifting motes,
 the cursor trail and the map wipe. A low piano loop, a page flip on
 route changes, a shuffle on the Alkiory wordmark and a whoosh on the
-Contact emblem carry the sound; the note button mutes it. The emblem
-takes five cracks, bursts into shards and rebuilds. Everything stops
+Contact emblem carry the sound. The footer's note button starts and
+stops the music, and its state follows the audio. The emblem takes five
+cracks, bursts into shards and rebuilds. Contact sits on its library
+backdrop; About swaps between its day and night recollections. Everything stops
 under `prefers-reduced-motion`, and the custom cursor is skipped there too.
 
 ## Cards

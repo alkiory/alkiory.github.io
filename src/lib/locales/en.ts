@@ -6,7 +6,7 @@ export const en = {
     description:
       'Portfolio of Sergio Campbell (Alkiory): senior fullstack developer crafting scalable React, TypeScript and Node.js products, leading teams and writing about the craft.',
   },
-  a11y: { skip: 'Skip to content', soundMute: 'Mute sound', soundUnmute: 'Turn sound on' },
+  a11y: { skip: 'Skip to content' },
   notFound: {
     metaTitle: 'Page not found',
     eyebrow: 'Off the map',
@@ -170,6 +170,9 @@ export const en = {
     wayfinding: 'Wayfinding',
     correspondence: 'Correspondence',
     inscribed: 'Inscribed somewhere in the Six-Faced World',
+    music: 'Music',
+    musicPlay: 'Play background music',
+    musicMute: 'Mute background music',
   },
   eggs: {
     logo: [

@@ -217,22 +217,19 @@ html {
   cursor: pointer !important;
 }
 
-/* Sound: a fixed control for the music and the page effects */
+/* Music: the footer control; its state follows the audio element */
 .sound-toggle {
-  position: fixed;
-  right: 1rem;
-  bottom: 1rem;
-  z-index: 40;
   display: inline-flex;
-  height: 2.75rem;
-  width: 2.75rem;
   align-items: center;
-  justify-content: center;
+  gap: 0.55rem;
   border: 1px solid var(--border);
   border-radius: 9999px;
-  background: color-mix(in oklab, var(--card) 85%, transparent);
-  color: var(--primary);
-  backdrop-filter: blur(8px);
+  padding: 0.45rem 0.85rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-serif);
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
   transition:
     border-color 0.3s ease,
     color 0.3s ease,
@@ -240,13 +237,14 @@ html {
 }
 .sound-toggle:hover {
   border-color: var(--primary);
-  transform: translateY(-2px);
+  color: var(--foreground);
+  transform: translateY(-1px);
+}
+.sound-toggle[data-sound='on'] {
+  color: var(--primary);
 }
 .sound-toggle [data-sound-icon='off'] {
   display: none;
-}
-.sound-toggle[data-sound='off'] {
-  color: var(--muted-foreground);
 }
 .sound-toggle[data-sound='off'] [data-sound-icon='on'] {
   display: none;
@@ -254,11 +252,55 @@ html {
 .sound-toggle[data-sound='off'] [data-sound-icon='off'] {
   display: inline-flex;
 }
-@media (max-width: 640px) {
-  .sound-toggle {
-    right: 0.75rem;
-    bottom: 0.75rem;
-  }
+
+/* Page backdrops: Contact and About art behind the content */
+.page-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -5;
+  overflow: hidden;
+  pointer-events: none;
+}
+.page-backdrop__image {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  opacity: 0.2;
+  filter: saturate(0.8) contrast(0.95);
+}
+.page-backdrop__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--background) 75%, transparent) 0%,
+      color-mix(in oklab, var(--background) 35%, transparent) 24%,
+      transparent 48%,
+      color-mix(in oklab, var(--background) 55%, transparent) 78%,
+      var(--background) 100%
+    ),
+    radial-gradient(80% 65% at 50% 35%, transparent, color-mix(in oklab, var(--background) 45%, transparent));
+}
+.contact-backdrop .page-backdrop__image {
+  object-position: center 35%;
+}
+.about-backdrop .page-backdrop__image {
+  object-position: center 24%;
+}
+[data-theme='light'] .contact-backdrop .page-backdrop__image {
+  opacity: 0.16;
+}
+[data-theme='dark'] .contact-backdrop .page-backdrop__image {
+  opacity: 0.22;
+}
+[data-theme='light'] .about-backdrop .page-backdrop__image {
+  opacity: 0.16;
+}
+[data-theme='dark'] .about-backdrop .page-backdrop__image {
+  opacity: 0.24;
 }
 
 /* Nav underline */
@@ -604,9 +646,6 @@ a.cta-link[data-acta] .arrow {
   stroke-dashoffset: 0;
   opacity: 0.95;
 }
-.contact-emblem.is-hit .emblem-core {
-  animation: emblem-hit 0.32s ease;
-}
 .emblem-shards {
   position: absolute;
   inset: 0;
@@ -628,14 +667,6 @@ a.cta-link[data-acta] .arrow {
 .emblem-shard[data-tone='2'] {
   background: linear-gradient(135deg, #2a3550, #0a0e1a);
 }
-.emblem-flash {
-  position: absolute;
-  inset: -20%;
-  border-radius: 9999px;
-  background: radial-gradient(circle, color-mix(in oklab, var(--primary) 65%, transparent), transparent 65%);
-  opacity: 0;
-  pointer-events: none;
-}
 .contact-emblem.is-shattering .emblem-core {
   opacity: 0;
   transform: scale(0.72) rotate(4deg);
@@ -648,26 +679,13 @@ a.cta-link[data-acta] .arrow {
 .contact-emblem.is-shattering .emblem-shard {
   animation: emblem-shard 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay) forwards;
 }
-.contact-emblem.is-shattering .emblem-flash {
-  animation: emblem-flash 0.8s ease-out;
-}
 .contact-emblem.is-reforming .emblem-core {
   animation: emblem-reform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-@keyframes emblem-hit {
-  25% { transform: translate(-2px, 1px) rotate(-0.4deg); }
-  50% { transform: translate(2px, -1px) rotate(0.4deg); }
-  75% { transform: translate(-1px, -1px); }
 }
 @keyframes emblem-shard {
   0% { opacity: 1; transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) rotate(0) scale(1); }
   70% { opacity: 0.9; }
   100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)) scale(0.3); }
-}
-@keyframes emblem-flash {
-  0% { opacity: 0; transform: scale(0.4); }
-  20% { opacity: 0.9; }
-  100% { opacity: 0; transform: scale(1.4); }
 }
 @keyframes emblem-reform {
   0% { opacity: 0; transform: scale(0.2) rotate(-8deg); filter: blur(6px); }
@@ -681,7 +699,6 @@ a.cta-link[data-acta] .arrow {
     filter: none;
   }
   .contact-emblem.is-shattering .emblem-shard,
-  .contact-emblem.is-shattering .emblem-flash,
   .contact-emblem.is-reforming .emblem-core {
     animation: none;
   }

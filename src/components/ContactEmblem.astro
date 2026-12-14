@@ -17,8 +17,8 @@ const cracks = [
   'M100 100 L102 48 L132 16',
 ]
 
-const shards = Array.from({ length: 22 }, (_, i) => {
-  const angle = (i / 22) * Math.PI * 2 + (i % 3) * 0.09
+const shards = Array.from({ length: 16 }, (_, i) => {
+  const angle = (i / 16) * Math.PI * 2 + (i % 3) * 0.12
   const start = 26 + (i % 3) * 16
   const distance = start + 54 + (i % 4) * 14
   return {
@@ -28,7 +28,7 @@ const shards = Array.from({ length: 22 }, (_, i) => {
     dy: Math.round(Math.sin(angle) * distance),
     rot: (i * 47) % 360,
     size: 8 + (i % 4) * 4,
-    delay: (i % 5) * 16,
+    delay: (i % 4) * 18,
     tone: i % 3,
   }
 })
@@ -55,7 +55,6 @@ const shards = Array.from({ length: 22 }, (_, i) => {
           ))
         }
       </span>
-      <span class="emblem-flash" aria-hidden="true"></span>
     </button>
   </div>
 </Reveal>
@@ -67,7 +66,6 @@ const shards = Array.from({ length: 22 }, (_, i) => {
     const cracks = Array.from(emblem.querySelectorAll<SVGPathElement>('.emblem-crack'))
     let stage = 0
     let busy = false
-    let hitTimer = 0
 
     const sound = () => {
       document.dispatchEvent(new CustomEvent('alkiory:sound', { detail: 'whoosh' }))
@@ -77,13 +75,7 @@ const shards = Array.from({ length: 22 }, (_, i) => {
       if (busy || stage >= cracks.length) return
 
       stage += 1
-      emblem.dataset.stage = String(stage)
       cracks[stage - 1]?.classList.add('is-visible')
-      emblem.classList.remove('is-hit')
-      void emblem.offsetWidth
-      emblem.classList.add('is-hit')
-      window.clearTimeout(hitTimer)
-      hitTimer = window.setTimeout(() => emblem.classList.remove('is-hit'), 340)
       sound()
 
       if (stage < cracks.length) return
@@ -91,13 +83,11 @@ const shards = Array.from({ length: 22 }, (_, i) => {
       busy = true
       window.setTimeout(() => {
         emblem.classList.add('is-shattering')
-        sound()
       }, 280)
       window.setTimeout(() => {
         emblem.classList.remove('is-shattering')
         emblem.classList.add('is-reforming')
         for (const crack of cracks) crack.classList.remove('is-visible')
-        emblem.dataset.stage = '0'
       }, 1160)
       window.setTimeout(() => {
         emblem.classList.remove('is-reforming')

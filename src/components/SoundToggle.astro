@@ -2,24 +2,26 @@
 import Icon from './Icon.astro'
 
 interface Props {
+  label: string
+  play: string
   mute: string
-  unmute: string
 }
 
-const { mute, unmute } = Astro.props as Props
+const { label, play, mute } = Astro.props as Props
 ---
 
 <audio data-bg-music src="/audio/inspiring-piano.mp3" loop preload="none" class="hidden"></audio>
 <button
   type="button"
   data-sound-toggle
-  data-sound="on"
+  data-sound="off"
+  data-play={play}
   data-mute={mute}
-  data-unmute={unmute}
-  aria-pressed="true"
-  aria-label={mute}
+  aria-pressed="false"
+  aria-label={play}
   class="sound-toggle"
 >
-  <span data-sound-icon="on"><Icon name="music" class="size-5" /></span>
-  <span data-sound-icon="off"><Icon name="music-off" class="size-5" /></span>
+  <span data-sound-icon="on" aria-hidden="true"><Icon name="music" class="size-4" /></span>
+  <span data-sound-icon="off" aria-hidden="true"><Icon name="music-off" class="size-4" /></span>
+  <span class="sound-toggle__label">{label}</span>
 </button>

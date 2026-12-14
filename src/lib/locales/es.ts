@@ -6,7 +6,7 @@ export const es: typeof en = {
     description:
       'Portafolio de Sergio Campbell (Alkiory): desarrollador fullstack senior que crea productos escalables con React, TypeScript y Node.js, lidera equipos y escribe sobre el oficio.',
   },
-  a11y: { skip: 'Saltar al contenido', soundMute: 'Silenciar sonido', soundUnmute: 'Activar sonido' },
+  a11y: { skip: 'Saltar al contenido' },
   notFound: {
     metaTitle: 'Página no encontrada',
     eyebrow: 'Fuera del mapa',
@@ -170,6 +170,9 @@ export const es: typeof en = {
     wayfinding: 'Rutas',
     correspondence: 'Correspondencia',
     inscribed: 'Inscrito en algún lugar del Mundo de las Seis Caras',
+    music: 'Música',
+    musicPlay: 'Reproducir música',
+    musicMute: 'Silenciar música',
   },
   eggs: {
     logo: [

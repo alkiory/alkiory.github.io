@@ -4,7 +4,6 @@
 // whoosh: https://pixabay.com/sound-effects/whoosh-veloce-transizione-187280/
 // page shuffle: https://pixabay.com/sound-effects/page-shuffle-transition-429869/
 
-const SOUND_KEY = 'alkiory-sound'
 const MUSIC_TIME_KEY = 'alkiory-music-time'
 const MUSIC_VOLUME = 0.16
 
@@ -16,7 +15,6 @@ const EFFECTS = {
 
 type Effect = keyof typeof EFFECTS
 
-let enabled = true
 let music: HTMLAudioElement | null = null
 let soundButton: HTMLButtonElement | null = null
 const effects = new Map<Effect, HTMLAudioElement>()
@@ -66,25 +64,17 @@ function getMusic(): HTMLAudioElement | null {
   return audio
 }
 
-function startMusic() {
-  const audio = getMusic()
-  if (!audio || !enabled || !audio.paused) return
-  audio.muted = false
-  audio.play().catch(() => {
-    // A browser can still refuse; the next gesture tries again.
-  })
-}
-
-function syncSoundButton() {
+// The button mirrors the audio element: it is on only while the track plays.
+function syncMusicButton() {
   if (!soundButton) return
-  soundButton.dataset.sound = enabled ? 'on' : 'off'
-  soundButton.setAttribute('aria-pressed', String(enabled))
-  const label = enabled ? soundButton.dataset.mute : soundButton.dataset.unmute
+  const playing = Boolean(music && !music.paused)
+  soundButton.dataset.sound = playing ? 'on' : 'off'
+  soundButton.setAttribute('aria-pressed', String(playing))
+  const label = playing ? soundButton.dataset.mute : soundButton.dataset.play
   if (label) soundButton.setAttribute('aria-label', label)
 }
 
 export function playSound(effect: Effect) {
-  if (!enabled) return
   let audio = effects.get(effect)
   if (!audio) {
     const config = EFFECTS[effect]
@@ -104,10 +94,14 @@ export function playSound(effect: Effect) {
 }
 
 export function initAudio() {
-  enabled = read(localStorage, SOUND_KEY) !== 'off'
   soundButton = document.querySelector<HTMLButtonElement>('[data-sound-toggle]')
   getMusic()
-  syncSoundButton()
+  syncMusicButton()
+
+  if (music) {
+    music.addEventListener('play', syncMusicButton)
+    music.addEventListener('pause', syncMusicButton)
+  }
 
   for (const effect of Object.keys(EFFECTS) as Effect[]) {
     const config = EFFECTS[effect]
@@ -118,21 +112,11 @@ export function initAudio() {
   }
 
   soundButton?.addEventListener('click', () => {
-    enabled = !enabled
-    write(localStorage, SOUND_KEY, enabled ? 'on' : 'off')
-    syncSoundButton()
-    if (enabled) startMusic()
-    else getMusic()?.pause()
+    const audio = getMusic()
+    if (!audio) return
+    if (audio.paused) audio.play().catch(() => {})
+    else audio.pause()
   })
-
-  // Browsers need a gesture before sound. The first click starts the music.
-  const onGesture = (event: Event) => {
-    if ((event.target as Element | null)?.closest('[data-sound-toggle]')) return
-    startMusic()
-  }
-  document.addEventListener('pointerdown', onGesture, true)
-  document.addEventListener('keydown', onGesture, true)
-  document.addEventListener('touchstart', onGesture, true)
 
   // The Contact emblem asks for its own sound.
   document.addEventListener('alkiory:sound', (event) => {
