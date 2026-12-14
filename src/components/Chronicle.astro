@@ -1,7 +1,6 @@
 ---
 import Reveal from './Reveal.astro'
 import SectionHeading from './SectionHeading.astro'
-import TitleHighlight from './TitleHighlight.astro'
 import type { Dictionary, Role } from '../lib/content'
 
 interface Props {
@@ -21,7 +20,7 @@ const { about, experience } = Astro.props as Props
           class="absolute -left-[2.35rem] top-7 size-3 rotate-45 border border-primary bg-background md:-left-[3.35rem] md:top-8"
           aria-hidden="true"
         />
-        <div class="group flex flex-col gap-3 rounded-lg border border-border/60 bg-card/55 p-6 backdrop-blur-sm md:p-7">
+        <div class="flex flex-col gap-3 rounded-lg border border-border/60 bg-card/55 p-6 backdrop-blur-sm md:p-7">
           <div class="flex flex-wrap items-center gap-3">
             <p class="font-serif text-sm uppercase tracking-[0.28em] text-muted-foreground">{role.period}</p>
             {role.turningPoint ? (
@@ -31,7 +30,7 @@ const { about, experience } = Astro.props as Props
             ) : null}
           </div>
           <h3 class="font-serif text-2xl text-foreground">
-            <TitleHighlight>{role.title}</TitleHighlight>
+            {role.title}
             {role.company ? <span class="text-primary"> · {role.company}</span> : null}
           </h3>
           <p class="max-w-3xl leading-relaxed text-muted-foreground">{role.summary}</p>

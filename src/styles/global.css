@@ -379,6 +379,9 @@ a.cta-link[data-acta] .arrow {
 .school-summoning {
   --school: var(--primary);
 }
+.school-quiet {
+  --school: var(--primary);
+}
 .spell-card .school-mark {
   display: inline-flex;
   color: var(--school);
@@ -389,6 +392,29 @@ a.cta-link[data-acta] .arrow {
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--school);
+}
+.edu-card[data-animated-card] .animated-card__icon-shell {
+  align-items: flex-start;
+  max-width: 100%;
+}
+.edu-card .school-name {
+  min-width: 0;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.5;
+}
+.contact-card[data-animated-card] .animated-card__title {
+  font-size: 1.3rem;
+  word-break: break-all;
+}
+.contact-card[data-animated-card] .animated-card__description {
+  font-family: var(--font-serif);
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
 }
 .school-water::before,
 .school-water::after,
