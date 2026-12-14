@@ -61,9 +61,10 @@
     }
   };
 
-  // Astro 6 ships `<script>` (with import) as a deferred ESM module, so
-  // by the time this line runs the DOM is fully parsed and the theme
-  // class on <html> is set by MainHead's inline script.
-  void renderMermaid();
+  // Bundled module scripts run once. The router swaps the body on every
+  // navigation, so render the diagrams of the page that is now in the DOM.
+  document.addEventListener('astro:page-load', () => {
+    void renderMermaid()
+  })
 </script>
 

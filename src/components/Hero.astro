@@ -138,9 +138,17 @@ const { hero, lang } = Astro.props as Props;
             class="alkiory-sigil"
           >
             <img
-              src="/images/alkiory-emblem.png"
+              src="/images/alkiory-emblem.webp"
               alt={hero.emblemAlt}
               loading="eager"
+              class="theme-night absolute inset-0 h-full w-full"
+            />
+            <img
+              src="/images/alkiory-emblem-day.webp"
+              alt={hero.emblemAlt}
+              loading="lazy"
+              decoding="async"
+              class="theme-day absolute inset-0 h-full w-full"
             />
           </button>
           <div class="alkiory-picture">

@@ -2,7 +2,7 @@
 import MagicCircle from './MagicCircle.astro'
 ---
 
-<div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+<div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true" transition:persist>
   <div class="arcane-veil absolute inset-0"></div>
   <MagicCircle class="arcane-circle absolute -right-[20vmax] top-1/2 h-[90vmax] w-[90vmax] -translate-y-1/2 text-primary opacity-[0.06]" />
   <canvas data-arcane-canvas class="absolute inset-0 h-full w-full"></canvas>

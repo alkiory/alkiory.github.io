@@ -151,13 +151,3 @@ const hasToc = outline.length > 1
   </div>
 </article>
 
-<script>
-  const scrollableLabel =
-    document.documentElement.lang === 'es' ? 'Contenido desplazable' : 'Scrollable content'
-  for (const region of document.querySelectorAll<HTMLElement>('.md pre, .md table')) {
-    if (region.scrollWidth > region.clientWidth) {
-      region.tabIndex = 0
-      region.setAttribute('aria-label', scrollableLabel)
-    }
-  }
-</script>

@@ -28,6 +28,8 @@ type Ring = {
 const BURSTS = ['nova', 'bloom', 'rune', 'shards', 'spiral'] as const
 type Burst = (typeof BURSTS)[number]
 
+let active = false
+
 export function initMagicCursor() {
   const root = document.querySelector<HTMLElement>('[data-cursor-root]')
   const dot = document.querySelector<HTMLElement>('[data-cursor-dot]')
@@ -43,6 +45,7 @@ export function initMagicCursor() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   const html = document.documentElement
   html.classList.add('magic-cursor')
+  active = true
 
   const MAX_SPARKS = 160
   const MAX_RINGS = 6
@@ -298,4 +301,9 @@ export function initMagicCursor() {
   window.addEventListener('pointerdown', onDown)
   window.addEventListener('pointerup', onUp)
   requestAnimationFrame(loop)
+}
+
+// The router swaps the <html> attributes, so put the class back before paint.
+export function syncMagicCursor() {
+  if (active) document.documentElement.classList.add('magic-cursor')
 }

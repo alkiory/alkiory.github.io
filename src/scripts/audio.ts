@@ -20,6 +20,8 @@ let music: HTMLAudioElement | null = null
 let soundButtons: HTMLButtonElement[] = []
 let muted = false
 let started = false
+let globalAudioBound = false
+let musicListenersBound = false
 const effects = new Map<Effect, HTMLAudioElement>()
 
 function read(store: Storage, key: string): string | null {
@@ -102,21 +104,28 @@ export function initAudio() {
   muted = read(localStorage, MUSIC_KEY) === 'off'
   getMusic()
   syncMusicButtons()
+  if (music && !music.paused) started = true
 
-  if (music) {
+  // The audio element is persisted; its listeners must not stack up.
+  if (music && !musicListenersBound) {
+    musicListenersBound = true
     music.addEventListener('play', syncMusicButtons)
     music.addEventListener('pause', syncMusicButtons)
   }
 
-  for (const effect of Object.keys(EFFECTS) as Effect[]) {
-    const config = EFFECTS[effect]
-    const audio = new Audio(config.src)
-    audio.preload = 'auto'
-    audio.volume = config.volume
-    effects.set(effect, audio)
+  if (effects.size === 0) {
+    for (const effect of Object.keys(EFFECTS) as Effect[]) {
+      const config = EFFECTS[effect]
+      const audio = new Audio(config.src)
+      audio.preload = 'auto'
+      audio.volume = config.volume
+      effects.set(effect, audio)
+    }
   }
 
   for (const button of soundButtons) {
+    if (button.dataset.soundBound === 'true') continue
+    button.dataset.soundBound = 'true'
     button.addEventListener('click', () => {
       const audio = getMusic()
       if (!audio) return
@@ -132,6 +141,10 @@ export function initAudio() {
       }
     })
   }
+
+  // These listen on the document, so they are bound once for the whole visit.
+  if (globalAudioBound) return
+  globalAudioBound = true
 
   // A browser needs a gesture. The first one starts the music, unless the
   // user muted it before, and the buttons follow the real play/pause state.

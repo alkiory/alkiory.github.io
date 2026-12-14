@@ -1,3 +1,4 @@
+import { navigate } from 'astro:transitions/client'
 import { MAP_POINTS, type Route } from '../lib/content'
 import { stripLocale } from '../lib/i18n'
 
@@ -9,22 +10,59 @@ function routeOf(pathname: string): Route | null {
   return path in MAP_POINTS ? (path as Route) : null
 }
 
-export function initWorldTeleport() {
+function hideOverlay() {
   const root = document.querySelector<HTMLElement>('[data-teleport]')
-  const marker = root?.querySelector<HTMLElement>('[data-teleport-marker]')
-  const line = root?.querySelector<SVGLineElement>('[data-teleport-line]')
-  const label = root?.querySelector<HTMLElement>('[data-teleport-label]')
-  if (!root || !marker || !line || !label) return
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  if (!root) return
+  root.dataset.active = 'false'
+  root.classList.add('hidden')
+}
 
-  const places: Record<string, string> = JSON.parse(root.dataset.places ?? '{}')
-  const template = root.dataset.label ?? ''
-  let busy = false
+let bound = false
+let busy = false
+let fallbackTimer = 0
 
-  const play = (from: Route, to: Route) => {
+export function initWorldTeleport() {
+  if (bound) return
+  bound = true
+
+  // The router swaps the overlay on each page, so read the current one when
+  // the click happens instead of keeping a reference to the old page.
+  document.addEventListener('click', (event) => {
+    if (busy || event.defaultPrevented || event.button !== 0) return
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    // Keyboard and screen reader activation goes straight to the page.
+    if (event.detail === 0) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const link = (event.target as Element | null)?.closest('a')
+    if (!link || link.target === '_blank' || link.hasAttribute('download')) return
+    if (link.dataset.logoLink !== undefined || link.dataset.langSwitch !== undefined) return
+
+    const url = new URL(link.href, location.href)
+    if (url.origin !== location.origin || url.pathname === location.pathname) return
+
+    // A language switch keeps the same page, so it needs no map animation.
+    if (stripLocale(url.pathname) === stripLocale(location.pathname)) return
+
+    const from = routeOf(location.pathname)
+    const to = routeOf(url.pathname)
+    if (!from || !to) return
+
+    const root = document.querySelector<HTMLElement>('[data-teleport]')
+    const marker = root?.querySelector<HTMLElement>('[data-teleport-marker]')
+    const line = root?.querySelector<SVGLineElement>('[data-teleport-line]')
+    const label = root?.querySelector<HTMLElement>('[data-teleport-label]')
+    if (!root || !marker || !line || !label) return
+
+    const places: Record<string, string> = JSON.parse(root.dataset.places ?? '{}')
+    const template = root.dataset.label ?? ''
+
+    event.preventDefault()
+    window.clearTimeout(fallbackTimer)
+    busy = true
+
     const start = MAP_POINTS[from]
     const end = MAP_POINTS[to]
-
     label.textContent = `${template} ${places[to] ?? ''}`.trim()
     marker.style.transition = 'none'
     marker.style.left = `${start.x}%`
@@ -47,31 +85,23 @@ export function initWorldTeleport() {
       line.style.transition = `stroke-dashoffset ${MOVE_MS}ms ease-out`
       line.style.strokeDashoffset = '0'
     })
-  }
 
-  document.addEventListener('click', (event) => {
-    if (busy || event.defaultPrevented || event.button !== 0) return
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-    // Keyboard and screen reader activation goes straight to the page.
-    if (event.detail === 0) return
+    window.setTimeout(() => {
+      navigate(url.href).catch(() => {
+        hideOverlay()
+        busy = false
+      })
+      // If the router cannot finish, do not leave the overlay blocking taps.
+      fallbackTimer = window.setTimeout(() => {
+        hideOverlay()
+        busy = false
+      }, 4000)
+    }, TOTAL_MS)
+  })
 
-    const link = (event.target as Element | null)?.closest('a')
-    if (!link || link.target === '_blank' || link.hasAttribute('download')) return
-    if (link.dataset.logoLink !== undefined || link.dataset.langSwitch !== undefined) return
-
-    const url = new URL(link.href, location.href)
-    if (url.origin !== location.origin || url.pathname === location.pathname) return
-
-    // A language switch keeps the same page, so it needs no map animation.
-    if (stripLocale(url.pathname) === stripLocale(location.pathname)) return
-
-    const from = routeOf(location.pathname)
-    const to = routeOf(url.pathname)
-    if (!from || !to) return
-
-    event.preventDefault()
-    busy = true
-    play(from, to)
-    window.setTimeout(() => location.assign(url.href), TOTAL_MS)
+  document.addEventListener('astro:page-load', () => {
+    window.clearTimeout(fallbackTimer)
+    hideOverlay()
+    busy = false
   })
 }

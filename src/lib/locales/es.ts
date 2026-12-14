@@ -250,6 +250,7 @@ export const es: typeof en = {
     {
       period: 'Jun 2022 — Mar 2023',
       title: 'Desarrollador Frontend',
+      company: 'Zemoga | Media.Monks',
       summary: 'Frontend ágil con Angular y React en AWS, llevando Figma a interfaces multiplataforma.',
       points: [
         'Trabajo multidisciplinario con ventas, CX y diseño.',
@@ -271,6 +272,7 @@ export const es: typeof en = {
     {
       period: 'Nov 2021 — Feb 2022',
       title: 'Desarrollador Fullstack',
+      company: 'Devitech',
       summary: 'React, Node.js y TypeScript; refactor de código legado que redujo los costos operativos un 20%.',
       points: ['Modernización de código legado: −20% de costos operativos.', 'Pruebas de rendimiento en sitio.'],
     },

@@ -51,6 +51,15 @@
   --ring: #d4ae5c;
   --radius: 0.375rem;
   --cursor-spark: #d4ae5c;
+  --expo-out: linear(
+    0 0%, 0.1684 2.66%, 0.3165 5.49%,
+    0.446 8.52%, 0.5581 11.78%,
+    0.6535 15.29%, 0.7341 19.11%,
+    0.8011 23.3%, 0.8557 27.93%,
+    0.8962 32.68%, 0.9283 38.01%,
+    0.9529 44.08%, 0.9711 51.14%,
+    0.9833 59.06%, 0.9915 68.74%, 1 100%
+  );
 }
 
 /* Day theme: aged parchment, warm ink, deep gold */
@@ -1333,6 +1342,57 @@ html[data-theme='light'].secret-sylphy {
   border-radius: var(--radius);
   background: color-mix(in oklab, var(--card) 70%, transparent);
   padding: 1rem;
+}
+
+/* ClientRouter: a short crossfade with a small rise between pages. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: page-out 160ms ease-in both;
+  }
+  ::view-transition-new(root) {
+    animation: page-in 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  ::view-transition-group(root) {
+    animation-duration: 300ms;
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Theme button: a blurred circle grows over the new palette. */
+@media (prefers-reduced-motion: no-preference) {
+  .theme-transitioning::view-transition-group(root) {
+    animation-duration: 1s;
+    animation-timing-function: var(--expo-out);
+  }
+  .theme-transitioning::view-transition-old(root) {
+    animation: none;
+    animation-fill-mode: both;
+    z-index: -1;
+  }
+  .theme-transitioning::view-transition-new(root) {
+    mask: url('/images/theme-reveal.svg') center / 0 no-repeat;
+    animation: theme-reveal 1s;
+    animation-fill-mode: both;
+  }
+}
+
+@keyframes theme-reveal {
+  to {
+    mask-size: 200vmax;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

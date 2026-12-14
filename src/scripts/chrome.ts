@@ -1,3 +1,4 @@
+import { navigate } from 'astro:transitions/client'
 import { onPointerMove } from './pointer'
 
 const SECRETS: Record<string, { message: string; className: string }> = {
@@ -8,6 +9,8 @@ const SECRETS: Record<string, { message: string; className: string }> = {
 
 let toastTimer = 0
 let logoMessageTimer = 0
+let switchingTheme = false
+let globalChromeBound = false
 
 function showToast(text: string, ms = 5000) {
   const message = document.querySelector<HTMLElement>('[data-egg-message]')
@@ -29,6 +32,11 @@ export function initChrome() {
   initHeader()
   initLogoEgg()
   initAlkioryGust()
+
+  // Document and window listeners survive navigation; bind them only once.
+  if (globalChromeBound) return
+  globalChromeBound = true
+
   initEasterEggs()
   initLanguageCookie()
 
@@ -39,6 +47,13 @@ export function initChrome() {
     card.style.setProperty('--mx', `${event.clientX - rect.left}px`)
     card.style.setProperty('--my', `${event.clientY - rect.top}px`)
   })
+
+  const syncHeaderScroll = () => {
+    const header = document.querySelector<HTMLElement>('[data-site-header]')
+    if (header) header.dataset.scrolled = String(window.scrollY > 24)
+  }
+  syncHeaderScroll()
+  window.addEventListener('scroll', syncHeaderScroll, { passive: true })
 
   console.log(
     '%c✦ Alkiory %c\nThis time, I will write code without regrets.',
@@ -68,15 +83,42 @@ function initTheme() {
     }
   }
 
+  const switchTheme = () => {
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'
+    try {
+      localStorage.setItem('theme', root.dataset.theme)
+    } catch {
+      // Storage can be blocked; the choice still applies to this page.
+    }
+    apply()
+  }
+
+  type TransitionDocument = Document & {
+    startViewTransition?: (callback: () => void) => { finished: Promise<void> }
+  }
+  const doc = document as TransitionDocument
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+
   for (const button of buttons) {
     button.addEventListener('click', () => {
-      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'
-      try {
-        localStorage.setItem('theme', root.dataset.theme)
-      } catch {
-        // Storage can be blocked; the choice still applies to this page.
+      if (switchingTheme) return
+      if (!doc.startViewTransition || reduced.matches) {
+        switchTheme()
+        return
       }
-      apply()
+      switchingTheme = true
+      root.classList.add('theme-transitioning')
+      try {
+        const transition = doc.startViewTransition(switchTheme)
+        transition.finished.finally(() => {
+          switchingTheme = false
+          root.classList.remove('theme-transitioning')
+        })
+      } catch {
+        switchingTheme = false
+        root.classList.remove('theme-transitioning')
+        switchTheme()
+      }
     })
   }
   apply()
@@ -88,11 +130,7 @@ function initHeader() {
   const mobileNav = document.querySelector<HTMLElement>('[data-mobile-nav]')
   if (!header) return
 
-  const onScroll = () => {
-    header.dataset.scrolled = String(window.scrollY > 24)
-  }
-  onScroll()
-  window.addEventListener('scroll', onScroll, { passive: true })
+  header.dataset.scrolled = String(window.scrollY > 24)
 
   if (!menuButton || !mobileNav) return
   menuButton.addEventListener('click', () => {
@@ -139,10 +177,11 @@ function initLogoEgg() {
   if (!logo) return
   const quotes: string[] = JSON.parse(logo.dataset.logoQuotes ?? '[]')
   const message = document.querySelector<HTMLElement>('[data-logo-message]')
-  const onHome = document.body.dataset.home === 'true'
 
   logo.addEventListener('click', (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
+    // Read the current page: the router swaps the body on each navigation.
+    const onHome = document.body.dataset.home === 'true'
     const sigil = logo.querySelector<HTMLElement>('[data-logo-sigil]')
     sigil?.classList.add('is-summoning')
     window.setTimeout(() => sigil?.classList.remove('is-summoning'), 900)
@@ -168,7 +207,14 @@ function initLogoEgg() {
     // On the home page the logo stays put, so the message can be read.
     if (new URL(href, location.href).pathname === location.pathname) return
     // Keyboard activation does not wait for the sigil animation.
-    window.setTimeout(() => location.assign(href), event.detail === 0 ? 0 : 750)
+    window.setTimeout(
+      () => {
+        navigate(href).catch(() => {
+          location.assign(href)
+        })
+      },
+      event.detail === 0 ? 0 : 750,
+    )
   })
 }
 

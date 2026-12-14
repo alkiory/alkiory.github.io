@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { ClientRouter } from "astro:transitions";
 import MainHead from "../components/MainHead.astro";
 import Mermaid from "../components/Mermaid.astro";
 import ArcaneBackground from "../components/ArcaneBackground.astro";
@@ -60,11 +61,20 @@ const otherHref =
 <html lang={lang} data-theme="dark">
   <head>
     <script is:inline>
-      try {
-        var saved = localStorage.getItem('theme')
-        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved
-      } catch (error) {}
+      function applySavedTheme() {
+        try {
+          var saved = localStorage.getItem('theme')
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.dataset.theme = saved
+            document.documentElement.style.colorScheme = saved
+          }
+        } catch (error) {}
+      }
+      applySavedTheme()
+      // The router swaps the <html> attributes, so restore the choice before paint.
+      document.addEventListener('astro:after-swap', applySavedTheme)
     </script>
+    <ClientRouter />
     <MainHead
       title={title}
       description={description}
@@ -112,7 +122,14 @@ const otherHref =
     >
       {dict.a11y.skip}
     </a>
-    <audio data-bg-music src="/audio/inspiring-piano.mp3" loop preload="none" class="hidden"></audio>
+    <audio
+      data-bg-music
+      src="/audio/inspiring-piano.mp3"
+      loop
+      preload="none"
+      class="hidden"
+      transition:persist
+    ></audio>
     <ArcaneBackground />
     <SiteHeader lang={lang} labels={dict.header} nav={nav} quotes={dict.eggs.logo} otherHref={otherHref} />
     <main id="main" tabindex="-1" class="relative outline-none">

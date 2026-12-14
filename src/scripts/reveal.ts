@@ -1,6 +1,9 @@
 export function initReveal() {
-  const elements = Array.from(document.querySelectorAll<HTMLElement>('.reveal'))
+  const elements = Array.from(
+    document.querySelectorAll<HTMLElement>('.reveal:not([data-reveal-bound])'),
+  )
   if (!elements.length) return
+  for (const el of elements) el.dataset.revealBound = 'true'
 
   if (!('IntersectionObserver' in window)) {
     elements.forEach((el) => el.setAttribute('data-shown', 'true'))

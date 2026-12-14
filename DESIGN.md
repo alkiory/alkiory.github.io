@@ -123,6 +123,10 @@ word and the Human Tongue glyphs are decorative layers with accessible
 text. The music control sits in the header and the mobile menu; the
 first interaction starts it, and a mute persists.
 
+Page changes crossfade with a small rise through Astro's client router,
+and the theme button reveals the new palette through a soft circle mask. Both are
+motion, not decoration, and both stop under `prefers-reduced-motion`.
+
 ## Editorial contract
 
 - One `<h1>` per page; headings are real text, not decoration.
