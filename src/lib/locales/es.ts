@@ -30,6 +30,8 @@ export const es: typeof en = {
     closeMenu: 'Cerrar menú',
     tongueOn: 'Lengua Humana',
     tongueOff: 'Común',
+    themeDay: 'Modo día',
+    themeNight: 'Modo noche',
     switchTo: 'Cambiar idioma a',
   },
   teleport: { to: 'Teletransportando a' },
@@ -49,6 +51,7 @@ export const es: typeof en = {
       { value: '67+', label: 'proyectos entregados y mantenidos, del concepto al despliegue' },
     ],
     available: 'Disponible para proyectos',
+    availableAction: 'Disponible para proyectos. Ir a contacto.',
   },
   pillars: {
     eyebrow: 'Tres escuelas del oficio',

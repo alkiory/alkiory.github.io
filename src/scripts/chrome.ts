@@ -25,6 +25,7 @@ function showToast(text: string, ms = 5000) {
 }
 
 export function initChrome() {
+  initTheme()
   initHeader()
   initLogoEgg()
   initAlkioryGust()
@@ -44,6 +45,41 @@ export function initChrome() {
     'color:#d4ae5c;font:600 16px serif;letter-spacing:.2em',
     'color:#9fb6da;font:14px serif',
   )
+}
+
+function initTheme() {
+  const root = document.documentElement
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]'))
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+  if (buttons.length === 0) return
+
+  const apply = () => {
+    const light = root.dataset.theme === 'light'
+    root.style.colorScheme = light ? 'light' : 'dark'
+    if (meta) meta.content = light ? '#f3ecdd' : '#0a0e1a'
+    window.dispatchEvent(new Event('themechange'))
+    for (const button of buttons) {
+      const label = light ? button.dataset.night : button.dataset.day
+      button.setAttribute('aria-pressed', String(light))
+      if (!label) continue
+      button.setAttribute('aria-label', label)
+      const text = button.querySelector('[data-theme-label]')
+      if (text) text.textContent = label
+    }
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'
+      try {
+        localStorage.setItem('theme', root.dataset.theme)
+      } catch {
+        // Storage can be blocked; the choice still applies to this page.
+      }
+      apply()
+    })
+  }
+  apply()
 }
 
 function initHeader() {

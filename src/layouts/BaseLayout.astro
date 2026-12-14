@@ -57,8 +57,14 @@ const otherHref =
   alternates?.find((alt) => alt.lang === other)?.href ?? swapLocale(path, other);
 ---
 
-<html lang={lang}>
+<html lang={lang} data-theme="dark">
   <head>
+    <script is:inline>
+      try {
+        var saved = localStorage.getItem('theme')
+        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved
+      } catch (error) {}
+    </script>
     <MainHead
       title={title}
       description={description}
@@ -74,7 +80,7 @@ const otherHref =
     />
     {noindex ? <meta name="robots" content="noindex" /> : null}
     <meta name="theme-color" content="#0a0e1a" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="dark light" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

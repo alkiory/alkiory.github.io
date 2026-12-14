@@ -47,7 +47,7 @@ const other: Locale = lang === 'en' ? 'es' : 'en'
       ></span>
     </div>
 
-    <nav aria-label={labels.mainNav} class="hidden md:block">
+    <nav aria-label={labels.mainNav} class="hidden lg:block">
       <ul class="flex items-center gap-6 lg:gap-8">
         {nav.map((item) => {
           const active = item.href === '/' ? current === '/' : current.startsWith(item.href)
@@ -70,6 +70,18 @@ const other: Locale = lang === 'en' ? 'es' : 'en'
     </nav>
 
     <div class="flex items-center gap-2">
+      <button
+        type="button"
+        data-theme-toggle
+        data-day={labels.themeDay}
+        data-night={labels.themeNight}
+        aria-pressed="false"
+        aria-label={labels.themeDay}
+        class="hidden min-h-11 min-w-11 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-primary hover:text-primary lg:inline-flex"
+      >
+        <span data-theme-icon="sun"><Icon name="sun" class="size-4" /></span>
+        <span data-theme-icon="moon"><Icon name="moon" class="size-4" /></span>
+      </button>
       <a
         href={otherHref}
         hreflang={other}
@@ -97,7 +109,7 @@ const other: Locale = lang === 'en' ? 'es' : 'en'
       </button>
       <button
         type="button"
-        class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full p-2 text-foreground md:hidden"
+        class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full p-2 text-foreground lg:hidden"
         data-menu-toggle
         aria-expanded="false"
         aria-controls="mobile-nav"
@@ -111,7 +123,7 @@ const other: Locale = lang === 'en' ? 'es' : 'en'
     </div>
   </div>
 
-  <nav id="mobile-nav" aria-label={labels.mobileNav} class="hidden border-t border-border md:hidden" data-mobile-nav>
+  <nav id="mobile-nav" aria-label={labels.mobileNav} class="hidden border-t border-border lg:hidden" data-mobile-nav>
     <ul class="flex flex-col px-5 py-4">
       {nav.map((item) => (
         <li>
@@ -123,6 +135,21 @@ const other: Locale = lang === 'en' ? 'es' : 'en'
           </a>
         </li>
       ))}
+      <li class="mt-2 border-t border-border pt-2">
+        <button
+          type="button"
+          data-theme-toggle
+          data-day={labels.themeDay}
+          data-night={labels.themeNight}
+          aria-pressed="false"
+          aria-label={labels.themeDay}
+          class="flex w-full items-center gap-3 py-3 font-serif text-sm uppercase tracking-[0.28em] text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <span data-theme-icon="sun"><Icon name="sun" class="size-4" /></span>
+          <span data-theme-icon="moon"><Icon name="moon" class="size-4" /></span>
+          <span data-theme-label>{labels.themeDay}</span>
+        </button>
+      </li>
     </ul>
   </nav>
 </header>

@@ -8,9 +8,16 @@ export function initArcaneBackground() {
   if (!canvas || !ctx) return
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const styles = getComputedStyle(document.documentElement)
-  const gold = styles.getPropertyValue('--primary').trim() || '#d4ae5c'
-  const blue = styles.getPropertyValue('--accent').trim() || '#6f9ad6'
+  let gold = '#d4ae5c'
+  let blue = '#6f9ad6'
+
+  const readColors = () => {
+    const styles = getComputedStyle(document.documentElement)
+    gold = styles.getPropertyValue('--primary').trim() || gold
+    blue = styles.getPropertyValue('--accent').trim() || blue
+  }
+  readColors()
+  window.addEventListener('themechange', readColors)
 
   let width = 0
   let height = 0

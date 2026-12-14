@@ -53,6 +53,50 @@
   --cursor-spark: #d4ae5c;
 }
 
+/* Day theme: aged parchment, warm ink, deep gold */
+html[data-theme='light'] {
+  color-scheme: light;
+  --background: #f3ecdd;
+  --foreground: #221d15;
+  --card: #e9dfca;
+  --card-foreground: #221d15;
+  --popover: #faf5ea;
+  --popover-foreground: #221d15;
+  --primary: #7a5a1a;
+  --primary-foreground: #fdf8ec;
+  --secondary: #e9dfca;
+  --secondary-foreground: #221d15;
+  --muted: #e9dfca;
+  --muted-foreground: #5f5646;
+  --accent: #3b6a9c;
+  --accent-foreground: #fdf8ec;
+  --destructive: #a63f32;
+  --border: color-mix(in oklab, #7a5a1a 22%, transparent);
+  --input: color-mix(in oklab, #7a5a1a 30%, transparent);
+  --ring: #7a5a1a;
+  --cursor-spark: #7a5a1a;
+}
+
+/* Theme-only artwork and icons */
+.theme-day {
+  display: none;
+}
+[data-theme='light'] .theme-night {
+  display: none;
+}
+[data-theme='light'] .theme-day {
+  display: block;
+}
+[data-theme-icon='moon'] {
+  display: none;
+}
+[data-theme='light'] [data-theme-icon='sun'] {
+  display: none;
+}
+[data-theme='light'] [data-theme-icon='moon'] {
+  display: inline-flex;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -280,15 +324,15 @@ html {
 }
 
 /* Easter-egg themes */
-.secret-roxy {
+html.secret-roxy {
   --primary: #7aa7e8;
   --cursor-spark: #7aa7e8;
 }
-.secret-eris {
+html.secret-eris {
   --primary: #e0795f;
   --cursor-spark: #e0795f;
 }
-.secret-sylphy {
+html.secret-sylphy {
   --primary: #b9d6c8;
   --cursor-spark: #b9d6c8;
 }
@@ -303,7 +347,6 @@ html {
 /* Availability signal */
 .status-dot {
   position: relative;
-  display: inline-block;
   width: 8px;
   height: 8px;
   flex: none;
@@ -466,6 +509,45 @@ html {
 
 @keyframes spin {
   to { transform: rotate(360deg); }
+}
+
+/* Day theme accents */
+html[data-theme='light'] .arcane-veil {
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 0%, color-mix(in oklab, #7aa7e8 18%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 90% 100%, color-mix(in oklab, #d4ae5c 24%, transparent), transparent 70%);
+}
+html[data-theme='light'] .arcane-circle {
+  opacity: 0.03;
+}
+html[data-theme='light'] [data-arcane-canvas] {
+  opacity: 0.4;
+}
+html[data-theme='light'] .article-surface {
+  box-shadow:
+    0 30px 70px -55px #6b5a3c,
+    inset 0 1px 0 #fffaf0;
+}
+/* Code and diagrams keep the ink plate in both themes. */
+html[data-theme='light'] .md pre {
+  color: #ece3cf;
+}
+html[data-theme='light'] .mermaid {
+  border-color: color-mix(in oklab, #d4ae5c 25%, transparent);
+  background: #111729;
+}
+/* The secret themes keep enough contrast on parchment. */
+html[data-theme='light'].secret-roxy {
+  --primary: #2f6390;
+  --cursor-spark: #2f6390;
+}
+html[data-theme='light'].secret-eris {
+  --primary: #8f3b28;
+  --cursor-spark: #8f3b28;
+}
+html[data-theme='light'].secret-sylphy {
+  --primary: #3f6b58;
+  --cursor-spark: #3f6b58;
 }
 
 /* Long-form reading: blog posts and project write-ups */

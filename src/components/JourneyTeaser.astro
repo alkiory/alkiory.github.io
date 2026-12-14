@@ -16,7 +16,19 @@ const { journey, experience, lang } = Astro.props as Props
 
 <section class="relative overflow-hidden py-28">
   <div class="absolute inset-0 -z-10">
-    <img src="/images/journey-road.png" alt="" class="absolute inset-0 h-full w-full object-cover opacity-30" loading="lazy" />
+    <img
+      src="/images/journey-road.png"
+      alt=""
+      class="theme-night absolute inset-0 h-full w-full object-cover opacity-30"
+      loading="lazy"
+    />
+    <img
+      src="/images/journey-road-day.webp"
+      alt=""
+      class="theme-day absolute inset-0 h-full w-full object-cover opacity-40"
+      loading="lazy"
+      decoding="async"
+    />
     <div class="absolute inset-0 bg-gradient-to-b from-background via-background/70 to-background"></div>
   </div>
   <div class="mx-auto grid max-w-6xl gap-14 px-5 md:px-8 lg:grid-cols-[1fr_1.2fr]">

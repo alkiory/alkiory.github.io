@@ -30,6 +30,8 @@ export const en = {
     closeMenu: 'Close menu',
     tongueOn: 'Human Tongue',
     tongueOff: 'Common',
+    themeDay: 'Day mode',
+    themeNight: 'Night mode',
     switchTo: 'Switch language to',
   },
   teleport: { to: 'Teleporting to' },
@@ -49,6 +51,7 @@ export const en = {
       { value: '67+', label: 'projects delivered and maintained, from concept to deployment' },
     ],
     available: 'Available for projects',
+    availableAction: 'Available for projects. Go to contact.',
   },
   pillars: {
     eyebrow: 'Three schools of craft',

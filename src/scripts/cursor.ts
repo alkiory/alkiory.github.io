@@ -39,9 +39,8 @@ export function initMagicCursor() {
   const finePointer = window.matchMedia('(pointer: fine)').matches
   if (!finePointer) return
 
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   // Keep the system pointer when the person asks for less motion.
-  if (reduced) return
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   const html = document.documentElement
   html.classList.add('magic-cursor')
 

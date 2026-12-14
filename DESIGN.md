@@ -20,8 +20,17 @@ Tailwind through `@theme inline`.
 | `--accent` | `#6f9ad6` | mana blue: topics, links, glow |
 | `--border` | gold at 18% | hairlines |
 
-The site is dark only. Depth comes from ink tone, hairlines, a soft
-radial glow and a blurred backdrop on the chrome.
+Two themes share the same tokens: **night** (default, midnight ink) and
+**day** (aged parchment). `html[data-theme]` switches them. The header
+toggle stores the choice in `localStorage`, and a pre-paint script in
+`BaseLayout` restores it before the first paint. Day values:
+`--background` `#f3ecdd`, `--foreground` `#221d15`, `--primary` `#7a5a1a`
+(deep gold), `--accent` `#3b6a9c`.
+
+Depth comes from ink tone, hairlines, a soft radial glow and a blurred
+backdrop on the chrome. Code blocks and Mermaid diagrams keep the night
+plate in both themes so syntax colours stay legible. `hero-tower` and
+`journey-road` ship a day variant that swaps with the theme.
 
 ## Type
 
