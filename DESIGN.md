@@ -30,7 +30,7 @@ toggle stores the choice in `localStorage`, and a pre-paint script in
 Depth comes from ink tone, hairlines, a soft radial glow and a blurred
 backdrop on the chrome. Code blocks and Mermaid diagrams keep the night
 plate in both themes so syntax colours stay legible. `hero-tower` and
-`journey-road` ship a day variant that swaps with the theme.
+`millis-day` ship a day variant that swaps with the theme.
 
 ## Type
 
