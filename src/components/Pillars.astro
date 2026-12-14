@@ -1,23 +1,41 @@
 ---
+import AnimatedCard from '@astroanimate/core/AnimatedCard'
+import Icon from './Icon.astro'
 import Reveal from './Reveal.astro'
-import RuneCard from './RuneCard.astro'
 import SectionHeading from './SectionHeading.astro'
 import type { Dictionary } from '../lib/content'
 
 const { pillars } = Astro.props as { pillars: Dictionary['pillars'] }
+
+const schools = [
+  { fx: 'water', icon: 'droplet' },
+  { fx: 'healing', icon: 'sparkles' },
+  { fx: 'summoning', icon: 'star' },
+] as const
 ---
 
 <section class="mx-auto max-w-6xl px-5 py-28 md:px-8">
   <SectionHeading eyebrow={pillars.eyebrow} title={pillars.title} description={pillars.description} />
   <div class="mt-14 grid gap-6 md:grid-cols-3">
-    {pillars.items.map((pillar, i) => (
-      <Reveal delay={i * 140}>
-        <RuneCard class="flex h-full flex-col gap-4 p-8">
-          <p class="font-serif text-sm uppercase tracking-[0.3em] text-accent">{pillar.school}</p>
-          <h3 class="font-serif text-2xl text-foreground">{pillar.title}</h3>
-          <p class="leading-relaxed text-muted-foreground">{pillar.body}</p>
-        </RuneCard>
-      </Reveal>
-    ))}
+    {pillars.items.map((pillar, i) => {
+      const school = schools[i] ?? schools[0]
+      return (
+        <Reveal delay={i * 140} class="h-full">
+          <AnimatedCard
+            variant="scale"
+            color="amber"
+            title={pillar.title}
+            description={pillar.body}
+            minHeight="17rem"
+            customClass={`spell-card school-${school.fx} h-full`}
+          >
+            <span slot="icon" class="school-mark" aria-hidden="true">
+              <Icon name={school.icon} class="size-5" />
+            </span>
+            <span slot="icon" class="school-name">{pillar.school}</span>
+          </AnimatedCard>
+        </Reveal>
+      )
+    })}
   </div>
 </section>

@@ -68,10 +68,19 @@ Rules:
 
 ## Motion
 
-One reveal per block on scroll, hover glow on cards, a rotating magic
-circle, drifting motes, the cursor trail and the map wipe. Everything
-stops under `prefers-reduced-motion`, and the custom cursor is skipped
-there too.
+One reveal per block on scroll, a rotating magic circle, drifting motes,
+the cursor trail and the map wipe. Everything stops under
+`prefers-reduced-motion`, and the custom cursor is skipped there too.
+
+## Cards
+
+`Pillars` uses AstroAnimate's `AnimatedCard` (`variant="scale"`) and
+re-skins it with the site tokens. Hover also wakes the school: water
+lifts a tide and rings, healing pulses and sends sparks up, summoning
+turns a rune ring with embers. The effects are CSS-only and live on
+`::before` / `::after` in `src/styles/global.css` under `.school-*`.
+Project cards use `RuneCard variant="shine"`, a gold sweep across the
+face. Skills, education and contact keep the quiet lift.
 
 ## Reading surfaces
 

@@ -265,6 +265,266 @@ html {
   opacity: 1;
 }
 
+/* Project cards: a gold shine crosses the face on hover */
+.rune-card--shine:hover {
+  border-color: color-mix(in oklab, var(--primary) 50%, transparent);
+  box-shadow: 0 18px 40px -32px color-mix(in oklab, var(--primary) 70%, transparent);
+}
+.rune-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 36%,
+    color-mix(in oklab, var(--primary) 15%, transparent) 46%,
+    transparent 56%
+  );
+  transform: translateX(-120%);
+}
+.rune-card--shine:hover .rune-shine {
+  opacity: 1;
+  transform: translateX(120%);
+  transition:
+    transform 0.9s ease,
+    opacity 0.2s ease;
+}
+
+/* Spell cards: AnimatedCard scale dressed in the grimoire skin */
+.spell-card[data-animated-card] {
+  --animated-card-radius: 0.375rem;
+  --animated-card-padding: 2rem;
+  --animated-card-shadow: none;
+  --animated-card-bg: color-mix(in oklab, var(--card) 62%, transparent);
+  --animated-card-accent: var(--school) !important;
+  --animated-card-accent-text: var(--school) !important;
+  --animated-card-inset: color-mix(in oklab, var(--school) 18%, transparent) !important;
+  background: var(--animated-card-bg) !important;
+  border-color: var(--border) !important;
+  color: var(--foreground) !important;
+  backdrop-filter: blur(4px);
+}
+.spell-card[data-animated-card].animated-card--scale:is(:hover, :focus-visible) {
+  border-color: color-mix(in oklab, var(--school) 45%, transparent) !important;
+  box-shadow: 0 22px 46px -34px color-mix(in oklab, var(--school) 60%, transparent);
+}
+.spell-card[data-animated-card] .animated-card__ambient {
+  background: radial-gradient(circle, color-mix(in oklab, var(--school) 30%, transparent), transparent 70%);
+}
+.spell-card[data-animated-card] .animated-card__surface {
+  gap: 1.1rem;
+}
+.spell-card[data-animated-card] .animated-card__topline {
+  align-items: center;
+}
+.spell-card[data-animated-card] .animated-card__icon-shell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: auto;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none !important;
+}
+.spell-card[data-animated-card] .animated-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--foreground);
+  text-wrap: balance;
+}
+.spell-card[data-animated-card] .animated-card__description {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+}
+.spell-card[data-animated-card] .animated-card__meta {
+  display: none;
+}
+
+/* School effects: a different element answers the hover */
+.spell-card {
+  --school: var(--primary);
+}
+.school-water {
+  --school: var(--accent);
+}
+.school-healing {
+  --school: #7fb89a;
+}
+.school-summoning {
+  --school: var(--primary);
+}
+.spell-card .school-mark {
+  display: inline-flex;
+  color: var(--school);
+}
+.spell-card .school-name {
+  font-family: var(--font-serif);
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--school);
+}
+.school-water::before,
+.school-water::after,
+.school-healing::before,
+.school-healing::after,
+.school-summoning::before,
+.school-summoning::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Water: a tide rises at the foot of the card */
+.school-water::before {
+  inset: auto -15% -35% -15%;
+  height: 65%;
+  background:
+    radial-gradient(120% 100% at 50% 100%, color-mix(in oklab, var(--school) 34%, transparent), transparent 70%),
+    repeating-radial-gradient(circle at 50% 118%, color-mix(in oklab, var(--school) 26%, transparent) 0 1px, transparent 1px 14px);
+  opacity: 0.22;
+  transform: translateY(10%);
+  transition:
+    opacity 0.6s ease,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.school-water:hover::before {
+  opacity: 1;
+  transform: translateY(0);
+}
+.school-water::after {
+  inset: auto -20% -18% -20%;
+  height: 55%;
+  background: repeating-linear-gradient(
+    115deg,
+    transparent 0 10px,
+    color-mix(in oklab, var(--school) 40%, transparent) 10px 11px,
+    transparent 11px 24px
+  );
+  mask-image: linear-gradient(transparent, #000 70%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.school-water:hover::after {
+  opacity: 0.65;
+}
+
+/* Healing: a warm pulse and rising sparks */
+.school-healing::before {
+  inset: auto 10% -25% 10%;
+  height: 70%;
+  background: radial-gradient(60% 80% at 50% 100%, color-mix(in oklab, var(--school) 40%, transparent), transparent 70%);
+  opacity: 0.15;
+  transition: opacity 0.6s ease;
+}
+.school-healing:hover::before {
+  opacity: 0.9;
+}
+.school-healing::after {
+  inset: 15% 0 -10% 0;
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--school) 80%, transparent) 1px, transparent 1.6px);
+  background-size: 46px 52px;
+  mask-image: linear-gradient(transparent 10%, #000 80%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.school-healing:hover::after {
+  opacity: 0.7;
+}
+
+/* Summoning: a slow rune ring and embers */
+.school-summoning::before {
+  left: 50%;
+  bottom: -42%;
+  width: 22rem;
+  height: 22rem;
+  translate: -50% 0;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      color-mix(in oklab, var(--school) 32%, transparent) 0deg 1.2deg,
+      transparent 1.2deg 15deg
+    ),
+    radial-gradient(circle, transparent 52%, color-mix(in oklab, var(--school) 28%, transparent) 53%, transparent 56%);
+  mask-image: radial-gradient(circle, transparent 40%, #000 41%);
+  opacity: 0.12;
+  transition: opacity 0.6s ease;
+}
+.school-summoning:hover::before {
+  opacity: 0.7;
+}
+.school-summoning::after {
+  inset: 0;
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--school) 80%, transparent) 1px, transparent 1.4px);
+  background-size: 60px 60px;
+  mask-image: linear-gradient(transparent, #000 85%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.school-summoning:hover::after {
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .school-water:hover::before {
+    animation: water-sway 6s ease-in-out infinite;
+  }
+  .school-water:hover::after {
+    animation: water-wave 4s linear infinite;
+  }
+  .school-healing:hover::before {
+    animation: heal-pulse 3.6s ease-in-out infinite;
+  }
+  .school-healing:hover::after {
+    animation: heal-rise 4.5s linear infinite;
+  }
+  .school-summoning:hover::before {
+    animation: summon-spin 18s linear infinite;
+  }
+  .school-summoning:hover::after {
+    animation: ember-rise 6s linear infinite;
+  }
+}
+@keyframes water-sway {
+  50% {
+    transform: translateY(-3%) scale(1.02);
+  }
+}
+@keyframes water-wave {
+  to {
+    background-position: 48px 0;
+  }
+}
+@keyframes heal-pulse {
+  50% {
+    transform: scale(1.05);
+    opacity: 0.6;
+  }
+}
+@keyframes heal-rise {
+  to {
+    background-position: 0 -52px;
+  }
+}
+@keyframes summon-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+@keyframes ember-rise {
+  to {
+    background-position: 0 -60px;
+  }
+}
+
 /* Custom cursor */
 .magic-cursor,
 .magic-cursor * {
@@ -531,6 +791,9 @@ html[data-theme='light'] .article-surface {
 /* Code and diagrams keep the ink plate in both themes. */
 html[data-theme='light'] .md pre {
   color: #ece3cf;
+}
+html[data-theme='light'] .school-healing {
+  --school: #3f6b58;
 }
 html[data-theme='light'] .mermaid {
   border-color: color-mix(in oklab, #d4ae5c 25%, transparent);

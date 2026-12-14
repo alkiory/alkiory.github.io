@@ -1,14 +1,21 @@
 ---
-import { cn } from '../lib/utils'
+interface Props {
+  class?: string
+  variant?: 'lift' | 'shine'
+}
 
-const { class: className } = Astro.props as { class?: string }
+const { class: className, variant = 'lift' } = Astro.props as Props
 ---
 
 <div
-  class={cn(
-    'rune-card rounded-lg border border-border bg-card/60 backdrop-blur-sm transition-[border-color,transform] duration-500 hover:-translate-y-1 hover:border-primary/50',
+  class:list={[
+    'rune-card relative overflow-hidden rounded-lg border border-border bg-card/60 backdrop-blur-sm transition-[border-color,transform,box-shadow] duration-500',
+    variant === 'lift' && 'hover:-translate-y-1 hover:border-primary/50',
+    variant === 'shine' && 'rune-card--shine',
     className,
-  )}
+  ]}
+  data-variant={variant}
 >
+  {variant === 'shine' && <span class="rune-shine" aria-hidden="true" />}
   <slot />
 </div>
