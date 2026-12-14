@@ -13,7 +13,7 @@ const { toc, label } = Astro.props as Props
   <ul class="flex flex-col gap-2.5 text-[0.95rem] leading-snug">
     {toc.map((item) => (
       <li class={item.depth === 3 ? 'pl-4' : ''}>
-        <a href={`#${item.id}`} class="text-muted-foreground transition-colors hover:text-primary">
+        <a href={`#${item.id}`} class="flex min-h-11 items-center text-muted-foreground transition-colors hover:text-primary">
           {item.text}
         </a>
       </li>

@@ -116,6 +116,16 @@ html[data-theme='light'] {
   body {
     @apply bg-background font-sans text-[1.0625rem] text-foreground;
   }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
   ::selection {
     background: color-mix(in oklab, var(--accent) 45%, transparent);
     color: var(--foreground);
@@ -217,18 +227,20 @@ html {
   cursor: pointer !important;
 }
 
-/* Music: the footer control; its state follows the audio element */
+/* Music: a header control; its state follows the audio element */
 .sound-toggle {
   display: inline-flex;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
   align-items: center;
+  justify-content: center;
   gap: 0.55rem;
   border: 1px solid var(--border);
   border-radius: 9999px;
-  padding: 0.45rem 0.85rem;
   color: var(--muted-foreground);
   font-family: var(--font-serif);
-  font-size: 0.72rem;
-  letter-spacing: 0.24em;
+  font-size: 0.875rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   transition:
     border-color 0.3s ease,
@@ -237,8 +249,7 @@ html {
 }
 .sound-toggle:hover {
   border-color: var(--primary);
-  color: var(--foreground);
-  transform: translateY(-1px);
+  color: var(--primary);
 }
 .sound-toggle[data-sound='on'] {
   color: var(--primary);
@@ -252,63 +263,31 @@ html {
 .sound-toggle[data-sound='off'] [data-sound-icon='off'] {
   display: inline-flex;
 }
-
-/* Page backdrops: Contact and About art behind the content */
-.page-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: -5;
-  overflow: hidden;
-  pointer-events: none;
-}
-.page-backdrop__image {
-  position: absolute;
-  inset: 0;
-  height: 100%;
+.sound-toggle[data-variant='row'] {
   width: 100%;
-  object-fit: cover;
-  opacity: 0.2;
-  filter: saturate(0.8) contrast(0.95);
+  justify-content: flex-start;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 0;
+  padding: 0.75rem 0;
+  font-size: 0.875rem;
+  letter-spacing: 0.28em;
 }
-.page-backdrop__veil {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(
-      to bottom,
-      color-mix(in oklab, var(--background) 75%, transparent) 0%,
-      color-mix(in oklab, var(--background) 35%, transparent) 24%,
-      transparent 48%,
-      color-mix(in oklab, var(--background) 55%, transparent) 78%,
-      var(--background) 100%
-    ),
-    radial-gradient(80% 65% at 50% 35%, transparent, color-mix(in oklab, var(--background) 45%, transparent));
+.sound-toggle[data-variant='row']:hover {
+  color: var(--foreground);
 }
-.contact-backdrop .page-backdrop__image {
-  object-position: center 35%;
+.sound-toggle[data-variant='row'][data-sound='on'] {
+  color: var(--primary);
 }
-.about-backdrop .page-backdrop__image {
-  object-position: center 24%;
-}
-[data-theme='light'] .contact-backdrop .page-backdrop__image {
-  opacity: 0.16;
-}
-[data-theme='dark'] .contact-backdrop .page-backdrop__image {
-  opacity: 0.22;
-}
-[data-theme='light'] .about-backdrop .page-backdrop__image {
-  opacity: 0.16;
-}
-[data-theme='dark'] .about-backdrop .page-backdrop__image {
-  opacity: 0.24;
-}
+
 
 /* Nav underline */
 .nav-link::after {
   content: '';
   position: absolute;
   left: 50%;
-  bottom: -8px;
+  bottom: 0.35rem;
   width: 0;
   height: 1px;
   background: var(--primary);
@@ -1169,6 +1148,7 @@ html[data-theme='light'].secret-sylphy {
   font-size: 1.1875rem;
   line-height: 1.8;
   text-wrap: pretty;
+  overflow-wrap: break-word;
 }
 .md > * + * {
   margin-top: 1.5em;
@@ -1217,6 +1197,7 @@ html[data-theme='light'].secret-sylphy {
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   text-decoration-color: color-mix(in oklab, var(--primary) 55%, transparent);
+  overflow-wrap: anywhere;
 }
 .md a:hover {
   text-decoration-color: var(--primary);
@@ -1288,6 +1269,7 @@ html[data-theme='light'].secret-sylphy {
   padding: 0.1em 0.35em;
   font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   font-size: 0.9em;
+  overflow-wrap: anywhere;
 }
 .md pre {
   overflow-x: auto;
@@ -1303,6 +1285,7 @@ html[data-theme='light'].secret-sylphy {
   background: none;
   padding: 0;
   font-size: inherit;
+  overflow-wrap: normal;
 }
 .md img,
 .md video {
@@ -1326,7 +1309,10 @@ html[data-theme='light'].secret-sylphy {
   border-top: 1px solid var(--border);
 }
 .md table {
+  display: block;
   width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
   border-collapse: collapse;
   font-size: 0.95rem;
 }

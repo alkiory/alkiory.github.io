@@ -71,11 +71,11 @@ Rules:
 One reveal per block on scroll, a rotating magic circle, drifting motes,
 the cursor trail and the map wipe. A low piano loop, a page flip on
 route changes, a shuffle on the Alkiory wordmark and a whoosh on the
-Contact emblem carry the sound. The footer's note button starts and
-stops the music, and its state follows the audio. The emblem takes five
-cracks, bursts into shards and rebuilds. Contact sits on its library
-backdrop; About swaps between its day and night recollections. Everything stops
-under `prefers-reduced-motion`, and the custom cursor is skipped there too.
+Contact emblem carry the sound. The header's note button starts and
+stops the music, its state follows the audio, and the first interaction
+starts it. The emblem takes three cracks, bursts into shards and
+rebuilds. Everything stops under `prefers-reduced-motion`, and the
+custom cursor is skipped there too.
 
 ## Cards
 
@@ -110,6 +110,18 @@ Blog posts and project write-ups share one template: back link, topic /
 date / reading time, title, lede, cover, a table of contents card, the
 `.md` prose styles, tags, related notes, previous/next and the author
 note. Long-form typography lives under `.md` in `src/styles/global.css`.
+
+## Intentional departures
+
+The section eyebrow with a short gold rule is the grimoire's chapter
+mark, not a generic kicker. The header's blurred backdrop, the wordmark
+status, the toast and the map wipe are functional chrome, not decorative
+glass. The reading plates (`.rune-card`, `.chronicle-card`) stay
+translucent so the arcane field shows through; that is the world, not a
+default glass card. The school icons name the card's subject. The flag
+word and the Human Tongue glyphs are decorative layers with accessible
+text. The music control sits in the header and the mobile menu; the
+first interaction starts it, and a mute persists.
 
 ## Editorial contract
 

@@ -5,15 +5,16 @@ interface Props {
   label: string
   play: string
   mute: string
+  variant?: 'icon' | 'row'
 }
 
-const { label, play, mute } = Astro.props as Props
+const { label, play, mute, variant = 'icon' } = Astro.props as Props
 ---
 
-<audio data-bg-music src="/audio/inspiring-piano.mp3" loop preload="none" class="hidden"></audio>
 <button
   type="button"
   data-sound-toggle
+  data-variant={variant}
   data-sound="off"
   data-play={play}
   data-mute={mute}
@@ -23,5 +24,5 @@ const { label, play, mute } = Astro.props as Props
 >
   <span data-sound-icon="on" aria-hidden="true"><Icon name="music" class="size-4" /></span>
   <span data-sound-icon="off" aria-hidden="true"><Icon name="music-off" class="size-4" /></span>
-  <span class="sound-toggle__label">{label}</span>
+  {variant === 'row' ? <span class="sound-toggle__label">{label}</span> : null}
 </button>

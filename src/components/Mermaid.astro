@@ -22,6 +22,10 @@
     theme: "dark",
     securityLevel: "loose",
     fontFamily: "inherit",
+    themeVariables: {
+      // The default #585858 label background leaves #cccccc text at 4.43:1.
+      edgeLabelBackground: "#4a4a4a",
+    },
   });
 
   const SOURCE_SELECTOR = 'pre[data-language="mermaid"]';

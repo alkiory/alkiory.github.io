@@ -14,8 +14,7 @@ const letters = Array.from(word)
     <>
       {part}
       {i < parts.length - 1 && (
-        <span class="flag-word">
-          <span class="sr-only">{word}</span>
+        <span class="flag-word" role="img" aria-label={word}>
           <span aria-hidden="true">
             {letters.map((letter, j) => (
               <span class="flag-letter" style={`--i:${j}`}>

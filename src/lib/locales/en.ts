@@ -32,6 +32,9 @@ export const en = {
     tongueOff: 'Common',
     themeDay: 'Day mode',
     themeNight: 'Night mode',
+    music: 'Music',
+    musicPlay: 'Play background music',
+    musicMute: 'Mute background music',
     switchTo: 'Switch language to',
   },
   teleport: { to: 'Teleporting to' },
@@ -125,7 +128,7 @@ export const en = {
     eyebrow: 'The traveler',
     title: 'About me',
     description:
-      'Senior fullstack developer from Colombia. I lead frontend teams, design architectures that age well and keep a notebook of everything I learn along the way.',
+      'I\'m Sergio Campbell (Alkiory), a software developer in Colombia. I build scalable, people-centered web solutions, mostly with React, Angular and TypeScript, and I adopt whatever tool the team needs while keeping performance, accessibility, usability and SEO at the table. I thrive in agile, collaborative teams, design architectures that help people ship their best work, and have led complex platforms with teams of every size, where continuous improvement is a shared effort. This portfolio collects my projects and articles — write to me if you want to collaborate or have an opportunity.',
     facts: [
       { label: 'Based in', value: 'Colombia · Remote' },
       { label: 'Main schools', value: 'React · TypeScript · Node.js' },
@@ -170,9 +173,6 @@ export const en = {
     wayfinding: 'Wayfinding',
     correspondence: 'Correspondence',
     inscribed: 'Inscribed somewhere in the Six-Faced World',
-    music: 'Music',
-    musicPlay: 'Play background music',
-    musicMute: 'Mute background music',
   },
   eggs: {
     logo: [

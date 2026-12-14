@@ -32,6 +32,9 @@ export const es: typeof en = {
     tongueOff: 'Común',
     themeDay: 'Modo día',
     themeNight: 'Modo noche',
+    music: 'Música',
+    musicPlay: 'Reproducir música',
+    musicMute: 'Silenciar música',
     switchTo: 'Cambiar idioma a',
   },
   teleport: { to: 'Teletransportando a' },
@@ -125,7 +128,7 @@ export const es: typeof en = {
     eyebrow: 'El viajero',
     title: 'Sobre mí',
     description:
-      'Desarrollador fullstack senior de Colombia. Lidero equipos frontend, diseño arquitecturas que envejecen bien y llevo un cuaderno con todo lo que aprendo en el camino.',
+      'Soy Sergio Campbell (Alkiory), desarrollador de software en Colombia. Construyo soluciones web escalables y centradas en las personas, sobre todo con React, Angular y TypeScript, y adopto la herramienta que el equipo necesite sin perder de vista el rendimiento, la accesibilidad, la usabilidad y el SEO. Disfruto los equipos ágiles y colaborativos, diseño arquitecturas que ayudan a entregar el mejor trabajo y he liderado plataformas complejas con equipos de todos los tamaños, donde la mejora continua es un esfuerzo compartido. Este portafolio reúne proyectos y artículos; escríbeme si quieres colaborar o tienes una oportunidad.',
     facts: [
       { label: 'Desde', value: 'Colombia · Remoto' },
       { label: 'Escuelas principales', value: 'React · TypeScript · Node.js' },
@@ -170,9 +173,6 @@ export const es: typeof en = {
     wayfinding: 'Rutas',
     correspondence: 'Correspondencia',
     inscribed: 'Inscrito en algún lugar del Mundo de las Seis Caras',
-    music: 'Música',
-    musicPlay: 'Reproducir música',
-    musicMute: 'Silenciar música',
   },
   eggs: {
     logo: [
