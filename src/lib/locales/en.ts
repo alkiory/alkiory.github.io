@@ -45,10 +45,10 @@ export const en = {
     emblemAction: 'Show Alkiory on the breeze',
     photoAlt: 'Sergio Campbell resting on the grass beside his motorcycle',
     stats: [
-      { value: '9+', label: 'years since the first incantation' },
-      { value: '10', label: 'spells in the grimoire' },
-      { value: '17', label: 'scrolls written' },
+      { value: '9+', label: 'years writing code in production' },
+      { value: '67+', label: 'projects delivered and maintained, from concept to deployment' },
     ],
+    available: 'Available for projects',
   },
   pillars: {
     eyebrow: 'Three schools of craft',
@@ -126,7 +126,7 @@ export const en = {
     facts: [
       { label: 'Based in', value: 'Colombia · Remote' },
       { label: 'Main schools', value: 'React · TypeScript · Node.js' },
-      { label: 'Currently', value: 'Freelance · open to quests' },
+      { label: 'Currently', value: 'Freelance · available for projects' },
     ],
     chronicleEyebrow: 'The chronicle',
     chronicleTitle: 'Experience',

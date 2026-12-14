@@ -76,7 +76,7 @@ const other: Locale = lang === 'en' ? 'es' : 'en'
         lang={other}
         data-lang-switch={other}
         aria-label={`${labels.switchTo} ${other === 'en' ? 'English' : 'Español'}`}
-        class="whitespace-nowrap rounded-full border border-border px-3 py-1.5 font-serif text-sm uppercase tracking-[0.2em] text-muted-foreground transition-[color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-primary hover:text-primary"
+        class="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full border border-border px-3 font-serif text-sm uppercase tracking-[0.2em] text-muted-foreground transition-[color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-primary hover:text-primary"
       >
         {other}
       </a>
@@ -85,7 +85,7 @@ const other: Locale = lang === 'en' ? 'es' : 'en'
         data-tongue-toggle
         aria-pressed="false"
         aria-label={labels.tongueOn}
-        class="flex items-center gap-2 whitespace-nowrap rounded-full border border-border px-3 py-1.5 font-serif text-sm uppercase tracking-[0.2em] text-muted-foreground transition-[color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-primary hover:text-primary"
+        class="flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full border border-border px-3 font-serif text-sm uppercase tracking-[0.2em] text-muted-foreground transition-[color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-primary hover:text-primary"
       >
         <Icon name="languages" class="size-4" />
         <span
@@ -97,7 +97,7 @@ const other: Locale = lang === 'en' ? 'es' : 'en'
       </button>
       <button
         type="button"
-        class="rounded-full p-2 text-foreground md:hidden"
+        class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full p-2 text-foreground md:hidden"
         data-menu-toggle
         aria-expanded="false"
         aria-controls="mobile-nav"

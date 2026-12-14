@@ -40,6 +40,8 @@ export function initMagicCursor() {
   if (!finePointer) return
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  // Keep the system pointer when the person asks for less motion.
+  if (reduced) return
   const html = document.documentElement
   html.classList.add('magic-cursor')
 
@@ -71,7 +73,7 @@ export function initMagicCursor() {
     const dy = event.clientY - pos.y
     pos.x = event.clientX
     pos.y = event.clientY
-    if (!reduced && Math.hypot(dx, dy) > 2 && sparks.length < MAX_SPARKS) {
+    if (Math.hypot(dx, dy) > 2 && sparks.length < MAX_SPARKS) {
       sparks.push({
         x: pos.x,
         y: pos.y,
@@ -216,7 +218,6 @@ export function initMagicCursor() {
   }
   const onDown = () => {
     ring.dataset.pressed = 'true'
-    if (reduced) return
     spawnBurst()
   }
   const onUp = () => (ring.dataset.pressed = 'false')

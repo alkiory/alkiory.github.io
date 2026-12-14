@@ -45,10 +45,10 @@ export const es: typeof en = {
     emblemAction: 'Mostrar a Alkiory con la brisa',
     photoAlt: 'Sergio Campbell descansando en la hierba junto a su moto',
     stats: [
-      { value: '9+', label: 'años desde el primer conjuro' },
-      { value: '10', label: 'hechizos en el grimorio' },
-      { value: '17', label: 'pergaminos escritos' },
+      { value: '9+', label: 'años escribiendo código en producción' },
+      { value: '67+', label: 'proyectos entregados y mantenidos, del concepto al despliegue' },
     ],
+    available: 'Disponible para proyectos',
   },
   pillars: {
     eyebrow: 'Tres escuelas del oficio',
@@ -126,7 +126,7 @@ export const es: typeof en = {
     facts: [
       { label: 'Desde', value: 'Colombia · Remoto' },
       { label: 'Escuelas principales', value: 'React · TypeScript · Node.js' },
-      { label: 'Actualmente', value: 'Freelance · abierto a misiones' },
+      { label: 'Actualmente', value: 'Freelance · disponible para proyectos' },
     ],
     chronicleEyebrow: 'La crónica',
     chronicleTitle: 'Experiencia',

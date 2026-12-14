@@ -113,7 +113,7 @@ const hasToc = outline.length > 1
 
       {hasToc ? (
         <details class="mt-5 lg:hidden">
-          <summary class="cursor-pointer text-base italic text-muted-foreground">{tocLabel}</summary>
+          <summary class="cursor-pointer py-2.5 text-base italic text-muted-foreground">{tocLabel}</summary>
           <div class="mt-3">
             <ArticleContents toc={outline} label={tocLabel} />
           </div>
