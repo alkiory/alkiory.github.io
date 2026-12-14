@@ -265,6 +265,30 @@ html {
   opacity: 1;
 }
 
+/* Cards: scale in place on hover */
+.rune-card--scale:hover {
+  transform: scale(1.02);
+  border-color: color-mix(in oklab, var(--primary) 50%, transparent);
+  box-shadow: 0 18px 40px -32px color-mix(in oklab, var(--primary) 70%, transparent);
+}
+/* Experience: each record lifts off the chronicle */
+.chronicle-card {
+  transition:
+    transform 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+.chronicle-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in oklab, var(--primary) 45%, transparent);
+  box-shadow: 0 18px 40px -34px color-mix(in oklab, var(--primary) 60%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rune-card--scale:hover,
+  .chronicle-card:hover {
+    transform: none;
+  }
+}
 /* Project cards: a gold shine crosses the face on hover */
 .rune-card--shine:hover {
   border-color: color-mix(in oklab, var(--primary) 50%, transparent);
@@ -379,9 +403,6 @@ a.cta-link[data-acta] .arrow {
 .school-summoning {
   --school: var(--primary);
 }
-.school-quiet {
-  --school: var(--primary);
-}
 .spell-card .school-mark {
   display: inline-flex;
   color: var(--school);
@@ -392,18 +413,6 @@ a.cta-link[data-acta] .arrow {
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--school);
-}
-.edu-card[data-animated-card] .animated-card__icon-shell {
-  align-items: flex-start;
-  max-width: 100%;
-}
-.edu-card .school-name {
-  min-width: 0;
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  letter-spacing: 0;
-  text-transform: none;
-  line-height: 1.5;
 }
 .contact-card[data-animated-card] .animated-card__title {
   font-size: 1.3rem;

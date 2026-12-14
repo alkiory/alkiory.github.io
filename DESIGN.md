@@ -80,10 +80,12 @@ lifts a tide and rings, healing pulses and sends sparks up, summoning
 turns a rune ring with embers. The effects are CSS-only and live on
 `::before` / `::after` in `src/styles/global.css` under `.school-*`.
 Project cards use `RuneCard variant="shine"`, a gold sweep across the
-face. The school card skin also dresses the education cards (quiet
-gold) and the contact channels (a water tide); their hover is a scale,
-a tinted edge and one ambient effect, nothing more. The timeline,
-certification and skill cards stay calm.
+face. Contact channels keep the school skin and a water tide on hover.
+On About, `RuneCard` does the rest: `scale` for tools and education
+(the degree card keeps years, title, university, body, with a book by
+the years), `lift` for languages, certification and soft skills; each
+experience record lifts off the timeline. The About hero scales in on
+load with `ScaleIn`.
 
 `TitleHighlight` marks blog, work and home-role titles. On the home
 "long road" section the company stays quiet beside the role.

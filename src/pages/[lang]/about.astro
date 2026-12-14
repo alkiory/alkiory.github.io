@@ -1,8 +1,8 @@
 ---
+import ScaleIn from "@astroanimate/core/ScaleIn";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Chronicle from "../../components/Chronicle.astro";
 import Credentials from "../../components/Credentials.astro";
-import Reveal from "../../components/Reveal.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
 import Skills from "../../components/Skills.astro";
 import { getDictionary } from "../../lib/content";
@@ -27,8 +27,16 @@ const about = dict.about;
   ]}
 >
   <section class="mx-auto max-w-6xl px-5 pt-40 md:px-8">
-    <SectionHeading as="h1" eyebrow={about.eyebrow} title={about.title} description={about.description} />
-    <Reveal class="mt-10 grid gap-4 text-muted-foreground md:grid-cols-3">
+    <ScaleIn enhance initialScale={0.96} duration={700}>
+      <SectionHeading as="h1" eyebrow={about.eyebrow} title={about.title} description={about.description} />
+    </ScaleIn>
+    <ScaleIn
+      enhance
+      initialScale={0.97}
+      duration={700}
+      delay={120}
+      class="mt-10 grid gap-4 text-muted-foreground md:grid-cols-3"
+    >
       {
         about.facts.map((fact) => (
           <div class="flex flex-col gap-1">
@@ -37,7 +45,7 @@ const about = dict.about;
           </div>
         ))
       }
-    </Reveal>
+    </ScaleIn>
   </section>
   <Chronicle about={about} experience={dict.experience} />
   <Skills about={about} softSkills={dict.softSkills} />

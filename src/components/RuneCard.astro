@@ -1,7 +1,7 @@
 ---
 interface Props {
   class?: string
-  variant?: 'lift' | 'shine'
+  variant?: 'lift' | 'shine' | 'scale'
 }
 
 const { class: className, variant = 'lift' } = Astro.props as Props
@@ -12,6 +12,7 @@ const { class: className, variant = 'lift' } = Astro.props as Props
     'rune-card relative overflow-hidden rounded-lg border border-border bg-card/60 backdrop-blur-sm transition-[border-color,transform,box-shadow] duration-500',
     variant === 'lift' && 'hover:-translate-y-1 hover:border-primary/50',
     variant === 'shine' && 'rune-card--shine',
+    variant === 'scale' && 'rune-card--scale',
     className,
   ]}
   data-variant={variant}

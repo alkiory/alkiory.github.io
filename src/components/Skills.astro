@@ -18,7 +18,7 @@ const { about, softSkills } = Astro.props as Props
   <div class="mt-12 grid gap-6 md:grid-cols-2">
     {SKILL_GROUPS.map((group, gi) => (
       <Reveal delay={(gi % 2) * 120}>
-        <RuneCard class="h-full p-7">
+        <RuneCard variant="scale" class="h-full p-7">
           <h3 class="mb-5 font-serif text-xl text-foreground">{about.groups[group.key]}</h3>
           <ul class="flex flex-wrap gap-2">
             {group.items.map((item) => (
@@ -32,11 +32,13 @@ const { about, softSkills } = Astro.props as Props
 
   <h3 class="mb-2 mt-20 font-serif text-2xl text-foreground">{about.softEyebrow}</h3>
   <p class="mb-8 max-w-xl text-muted-foreground">{about.softTitle}</p>
-  <div class="grid gap-x-10 gap-y-8 md:grid-cols-3">
+  <div class="grid gap-6 md:grid-cols-3">
     {softSkills.map((skill, i) => (
-      <Reveal delay={(i % 3) * 100} class="flex flex-col gap-2 border-t border-border pt-5">
-        <h4 class="font-serif text-lg text-primary">{skill.title}</h4>
-        <p class="leading-relaxed text-muted-foreground">{skill.body}</p>
+      <Reveal delay={(i % 3) * 100} class="h-full">
+        <RuneCard class="flex h-full flex-col gap-2 p-6">
+          <h4 class="font-serif text-lg text-primary">{skill.title}</h4>
+          <p class="leading-relaxed text-muted-foreground">{skill.body}</p>
+        </RuneCard>
       </Reveal>
     ))}
   </div>
