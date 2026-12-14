@@ -1,6 +1,5 @@
 ---
 import type { CollectionEntry } from 'astro:content'
-import HighlightText from '@astroanimate/core/HighlightText'
 import HumanText from './HumanText.astro'
 import RuneCard from './RuneCard.astro'
 import { slugFromId } from '../lib/routes-names'
@@ -14,21 +13,11 @@ interface Props {
 
 const { project, lang, heading = 'h3' } = Astro.props as Props
 const slug = slugFromId(project.id)
-const Heading = heading
 ---
 
 <RuneCard variant="shine" class="group h-full">
   <a href={`/${lang}/portfolio/${slug}/`} class="flex h-full flex-col gap-4 p-7">
-    <Heading class="font-serif text-2xl text-foreground">
-      <HighlightText
-        trigger="hover"
-        color="color-mix(in oklab, var(--primary) 20%, transparent)"
-        padding="0"
-        className="hl-title"
-      >
-        <HumanText text={project.data.title} />
-      </HighlightText>
-    </Heading>
+    <HumanText as={heading} text={project.data.title} class="font-serif text-2xl text-foreground" />
     <p class="flex-1 leading-relaxed text-muted-foreground">{project.data.description}</p>
     <p class="text-sm text-muted-foreground">{project.data.tags.join(', ')}</p>
   </a>

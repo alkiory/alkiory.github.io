@@ -80,8 +80,9 @@ lifts a tide and rings, healing pulses and sends sparks up, summoning
 turns a rune ring with embers. The effects are CSS-only and live on
 `::before` / `::after` in `src/styles/global.css` under `.school-*`.
 Project cards use `RuneCard variant="shine"`, a gold sweep across the
-face, and their titles carry the same marker. Skills, education and
-contact keep the quiet lift.
+face. Skills, education and contact keep the quiet lift. On the home
+"long road" section, the role titles carry the marker; the company
+stays quiet beside them.
 
 Text CTAs render AstroAnimate's `ArrowCTAButton` through
 `CtaLink.astro`: the arrow slides in and a gold underline draws on
