@@ -5,6 +5,7 @@ import MagicCircle from "../../components/MagicCircle.astro";
 import Reveal from "../../components/Reveal.astro";
 import RuneCard from "../../components/RuneCard.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
+import TitleHighlight from "../../components/TitleHighlight.astro";
 import { SITE, getDictionary } from "../../lib/content";
 import { LOCALES, toLocale } from "../../lib/i18n";
 
@@ -38,7 +39,7 @@ const channels = [
         {
           channels.map((channel, i) => (
             <Reveal delay={i * 120}>
-              <RuneCard>
+              <RuneCard variant="shine">
                 <a
                   href={channel.href}
                   target={channel.external ? "_blank" : undefined}
@@ -49,9 +50,9 @@ const channels = [
                     <span class="font-serif text-sm uppercase tracking-[0.3em] text-muted-foreground">
                       {channel.label}
                     </span>
-                    <span class="break-all font-serif text-lg text-foreground transition-colors group-hover:text-primary md:text-xl">
+                    <TitleHighlight class="break-all font-serif text-lg text-foreground md:text-xl">
                       {channel.value}
-                    </span>
+                    </TitleHighlight>
                   </span>
                   <Icon
                     name={channel.external ? "arrow-up-right" : "mail"}

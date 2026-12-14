@@ -1,7 +1,7 @@
 ---
-import HighlightText from "@astroanimate/core/HighlightText";
 import CtaLink from "./CtaLink.astro";
 import HumanText from "./HumanText.astro";
+import TitleHighlight from "./TitleHighlight.astro";
 import Reveal from "./Reveal.astro";
 import type { Dictionary, Role } from "../lib/content";
 import { localePath, type Locale } from "../lib/i18n";
@@ -49,7 +49,7 @@ const { journey, experience, lang } = Astro.props as Props;
       <p class="max-w-md text-lg leading-relaxed text-muted-foreground">
         {journey.body}
       </p>
-      <CtaLink href={localePath(lang, "/about")} label={journey.cta} class="w-fit" />
+      <CtaLink href={localePath(lang, "/about")} label={journey.cta} />
     </div>
     <ol class="flex flex-col">
       {experience.slice(0, 5).map((role, i) => (
@@ -60,14 +60,7 @@ const { journey, experience, lang } = Astro.props as Props;
         >
           <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
             <p class="font-serif text-lg text-foreground">
-              <HighlightText
-                trigger="hover"
-                color="color-mix(in oklab, var(--primary) 20%, transparent)"
-                padding="0"
-                className="hl-title"
-              >
-                {role.title}
-              </HighlightText>
+              <TitleHighlight>{role.title}</TitleHighlight>
               {role.company ? (
                 <span class="text-muted-foreground"> · {role.company}</span>
               ) : null}

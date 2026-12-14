@@ -1,8 +1,8 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import HighlightText from "@astroanimate/core/HighlightText";
 import Reveal from "../../../components/Reveal.astro";
+import TitleHighlight from "../../../components/TitleHighlight.astro";
 import { getDictionary } from "../../../lib/content";
 import { entriesForLang } from "../../../lib/content-helpers";
 import { slugFromId } from "../../../lib/routes-names";
@@ -47,14 +47,7 @@ const projects = entriesForLang(await getCollection("work"), lang);
               </p>
               <div>
                 <h2 class="text-pretty text-[1.7rem] font-semibold leading-snug text-foreground">
-                  <HighlightText
-                    trigger="hover"
-                    color="color-mix(in oklab, var(--primary) 20%, transparent)"
-                    padding="0"
-                    className="hl-title"
-                  >
-                    {project.data.title}
-                  </HighlightText>
+                  <TitleHighlight>{project.data.title}</TitleHighlight>
                 </h2>
                 <p class="mt-2 max-w-2xl text-pretty leading-relaxed text-muted-foreground">
                   {project.data.description}

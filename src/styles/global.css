@@ -323,9 +323,7 @@ a.cta-link[data-acta] .arrow {
   --animated-card-shadow: none;
   --animated-card-bg: color-mix(in oklab, var(--card) 62%, transparent);
   --animated-card-accent: var(--school) !important;
-  --animated-card-accent-text: var(--school) !important;
   --animated-card-inset: color-mix(in oklab, var(--school) 18%, transparent) !important;
-  background: var(--animated-card-bg) !important;
   border-color: var(--border) !important;
   color: var(--foreground) !important;
   backdrop-filter: blur(4px);
@@ -372,9 +370,6 @@ a.cta-link[data-acta] .arrow {
 }
 
 /* School effects: a different element answers the hover */
-.spell-card {
-  --school: var(--primary);
-}
 .school-water {
   --school: var(--accent);
 }

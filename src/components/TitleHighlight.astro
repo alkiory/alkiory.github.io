@@ -1,0 +1,18 @@
+---
+import HighlightText from '@astroanimate/core/HighlightText'
+
+interface Props {
+  class?: string
+}
+
+const { class: className } = Astro.props as Props
+---
+
+<HighlightText
+  trigger="hover"
+  color="color-mix(in oklab, var(--primary) 20%, transparent)"
+  padding="0"
+  className={`hl-title${className ? ` ${className}` : ''}`}
+>
+  <slot />
+</HighlightText>
