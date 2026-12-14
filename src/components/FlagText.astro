@@ -1,0 +1,30 @@
+---
+interface Props {
+  text: string
+  word?: string
+}
+
+const { text, word = 'Colombia' } = Astro.props as Props
+const parts = text.split(word)
+const letters = Array.from(word)
+---
+
+{
+  parts.map((part, i) => (
+    <>
+      {part}
+      {i < parts.length - 1 && (
+        <span class="flag-word">
+          <span class="sr-only">{word}</span>
+          <span aria-hidden="true">
+            {letters.map((letter, j) => (
+              <span class="flag-letter" style={`--i:${j}`}>
+                {letter}
+              </span>
+            ))}
+          </span>
+        </span>
+      )}
+    </>
+  ))
+}

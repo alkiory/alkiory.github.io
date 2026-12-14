@@ -3,6 +3,7 @@ import ScaleIn from "@astroanimate/core/ScaleIn";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Chronicle from "../../components/Chronicle.astro";
 import Credentials from "../../components/Credentials.astro";
+import FlagText from "../../components/FlagText.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
 import Skills from "../../components/Skills.astro";
 import { getDictionary } from "../../lib/content";
@@ -28,7 +29,10 @@ const about = dict.about;
 >
   <section class="mx-auto max-w-6xl px-5 pt-40 md:px-8">
     <ScaleIn enhance initialScale={0.96} duration={700}>
-      <SectionHeading as="h1" eyebrow={about.eyebrow} title={about.title} description={about.description} />
+      <SectionHeading as="h1" eyebrow={about.eyebrow} title={about.title} />
+      <p class="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
+        <FlagText text={about.description} />
+      </p>
     </ScaleIn>
     <ScaleIn
       enhance
@@ -41,7 +45,7 @@ const about = dict.about;
         about.facts.map((fact) => (
           <div class="flex flex-col gap-1">
             <span class="font-serif text-sm uppercase tracking-[0.28em] text-primary">{fact.label}</span>
-            <span class="leading-relaxed">{fact.value}</span>
+            <span class="leading-relaxed"><FlagText text={fact.value} /></span>
           </div>
         ))
       }

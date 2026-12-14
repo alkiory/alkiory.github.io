@@ -85,7 +85,8 @@ On About, `RuneCard` does the rest: `scale` for tools and education
 (the degree card keeps years, title, university, body, with a book by
 the years), `lift` for languages, certification and soft skills; each
 experience record lifts off the timeline. The About hero scales in on
-load with `ScaleIn`.
+load with `ScaleIn`, and the word Colombia in the intro and the facts
+wears the flag's yellow, blue and red while its letters ripple on hover.
 
 `TitleHighlight` marks blog, work and home-role titles. On the home
 "long road" section the company stays quiet beside the role.

@@ -271,22 +271,61 @@ html {
   border-color: color-mix(in oklab, var(--primary) 50%, transparent);
   box-shadow: 0 18px 40px -32px color-mix(in oklab, var(--primary) 70%, transparent);
 }
-/* Experience: each record lifts off the chronicle */
+/* Cards: lift off the page on hover */
+.rune-card--lift:hover,
+.chronicle-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in oklab, var(--primary) 45%, transparent);
+  box-shadow: 0 18px 40px -34px color-mix(in oklab, var(--primary) 60%, transparent);
+}
 .chronicle-card {
   transition:
     transform 0.4s ease,
     border-color 0.4s ease,
     box-shadow 0.4s ease;
 }
-.chronicle-card:hover {
-  transform: translateY(-4px);
-  border-color: color-mix(in oklab, var(--primary) 45%, transparent);
-  box-shadow: 0 18px 40px -34px color-mix(in oklab, var(--primary) 60%, transparent);
+/* About: the Colombian flag waves over the word on hover */
+.flag-word {
+  white-space: nowrap;
+}
+.flag-letter {
+  display: inline-block;
+  transition: color 0.25s ease;
+}
+@media (hover: hover) {
+  .flag-word:hover .flag-letter {
+    animation: flag-wave 0.9s ease-in-out calc(var(--i) * 55ms) infinite;
+  }
+  .flag-word:hover .flag-letter:nth-child(-n + 4) {
+    color: #fcd116;
+  }
+  .flag-word:hover .flag-letter:nth-child(n + 5):nth-child(-n + 7) {
+    color: var(--accent);
+  }
+  .flag-word:hover .flag-letter:nth-child(8) {
+    color: #ce1126;
+  }
+}
+html[data-theme='light'] .flag-word:hover .flag-letter:nth-child(-n + 4) {
+  color: #c99700;
+}
+@keyframes flag-wave {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-0.14em) rotate(-1.5deg);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .rune-card--scale:hover,
+  .rune-card--lift:hover,
   .chronicle-card:hover {
     transform: none;
+  }
+  .flag-word:hover .flag-letter {
+    animation: none;
   }
 }
 /* Project cards: a gold shine crosses the face on hover */
