@@ -19,6 +19,12 @@ const blog = defineCollection({
     tags: z.array(z.string()),
     img: z.string(),
     img_alt: z.string().optional(),
+    // Optional editorial fields. `updatedDate` feeds `dateModified` and
+    // the post rail; `translationKey` pairs the ES/EN twins when their
+    // slugs differ (defaults to the slug itself).
+    updatedDate: z.coerce.date().optional(),
+    translationKey: z.string().optional(),
+    author: z.string().optional(),
   }),
 });
 
@@ -31,6 +37,9 @@ const work = defineCollection({
     tags: z.array(z.string()),
     img: z.string(),
     img_alt: z.string().optional(),
+    updatedDate: z.coerce.date().optional(),
+    translationKey: z.string().optional(),
+    author: z.string().optional(),
   }),
 });
 

@@ -1,0 +1,45 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import Reveal from './Reveal.astro'
+import TitleHighlight from './TitleHighlight.astro'
+import { formatDate } from '../lib/dates'
+import { slugFromId } from '../lib/routes-names'
+import type { Locale } from '../lib/i18n'
+
+interface Props {
+  posts: CollectionEntry<'blog'>[]
+  lang: Locale
+  heading?: 'h2' | 'h3'
+}
+
+const { posts, lang, heading = 'h3' } = Astro.props as Props
+const Heading = heading
+---
+
+<ul class="flex flex-col border-t border-border">
+  {
+    posts.map((post, i) => (
+      <Reveal as="li" delay={Math.min(i, 6) * 60}>
+        <a
+          href={`/${lang}/blog/${slugFromId(post.id)}/`}
+          class="group grid gap-2 border-b border-border py-7 md:grid-cols-[7.5rem_minmax(0,1fr)] md:gap-8"
+        >
+          <time
+            datetime={post.data.publishDate.toISOString().slice(0, 10)}
+            class="text-sm italic text-muted-foreground md:pt-2"
+          >
+            {formatDate(post.data.publishDate, lang)}
+          </time>
+          <div>
+            <Heading class="text-pretty text-[1.4rem] font-semibold leading-snug text-foreground">
+              <TitleHighlight>{post.data.title}</TitleHighlight>
+            </Heading>
+            <p class="mt-2 max-w-2xl text-pretty leading-relaxed text-muted-foreground">
+              {post.data.description}
+            </p>
+          </div>
+        </a>
+      </Reveal>
+    ))
+  }
+</ul>

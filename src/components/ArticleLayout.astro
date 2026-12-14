@@ -1,0 +1,153 @@
+---
+import { getDictionary } from '../lib/content'
+import { formatDate } from '../lib/dates'
+import ArticleContents from './ArticleContents.astro'
+import type { Locale } from '../lib/i18n'
+import type { TocItem } from '../lib/toc'
+
+interface Props {
+  title: string
+  description: string
+  lang: Locale
+  date: Date
+  tags: string[]
+  toc: TocItem[]
+  backHref: string
+  backLabel: string
+  tocLabel: string
+  tagsLabel: string
+  readingMinutes?: number | undefined
+  cover?: string | undefined
+  coverAlt?: string | undefined
+  tagHref?: ((tag: string) => string) | undefined
+}
+
+const {
+  title,
+  description,
+  lang,
+  date,
+  tags,
+  toc,
+  backHref,
+  backLabel,
+  tocLabel,
+  tagsLabel,
+  readingMinutes,
+  cover,
+  coverAlt,
+  tagHref,
+} = Astro.props as Props
+
+const dict = getDictionary(lang)
+const outline = toc.filter((item) => item.depth === 2)
+const hasToc = outline.length > 1
+---
+
+<article class="mx-auto max-w-6xl px-5 pb-24 pt-28 md:px-8 md:pt-36">
+  <a
+    href={backHref}
+    class="mb-8 inline-flex min-h-11 items-center text-sm italic text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary lg:hidden"
+  >
+    {backLabel}
+  </a>
+
+  <header class="max-w-3xl">
+    <h1 class="text-balance font-sans text-[clamp(2.2rem,4.6vw,3.4rem)] font-semibold leading-[1.1] tracking-[-0.01em] text-foreground">
+      {title}
+    </h1>
+    <p class="mt-5 max-w-2xl text-pretty text-[1.25rem] italic leading-relaxed text-muted-foreground">
+      {description}
+    </p>
+  </header>
+
+  <div class="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-16">
+    <aside class="hidden lg:block">
+      <div class="sticky top-28 flex flex-col gap-8">
+        <div class="flex flex-col gap-1 text-[0.95rem] leading-relaxed text-muted-foreground">
+          <p class="text-lg italic text-foreground">Sergio Campbell</p>
+          <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, lang)}</time>
+          {readingMinutes ? <p>{readingMinutes} {dict.blog.readingTime}</p> : null}
+        </div>
+
+        {hasToc ? (
+          <div>
+            <p class="text-lg italic text-muted-foreground">{tocLabel}</p>
+            <div class="mt-3">
+              <ArticleContents toc={outline} label={tocLabel} />
+            </div>
+          </div>
+        ) : null}
+
+        {tags.length > 0 ? (
+          <div class="flex flex-col gap-2">
+            <p class="text-lg italic text-muted-foreground">{tagsLabel}</p>
+            <ul class="flex flex-col gap-1 text-[0.95rem]">
+              {tags.map((tag) => (
+                <li>
+                  {tagHref ? (
+                    <a
+                      href={tagHref(tag)}
+                      class="flex min-h-11 items-center text-muted-foreground transition-colors hover:text-primary"
+                    >
+                      {tag}
+                    </a>
+                  ) : (
+                    <span class="text-muted-foreground">{tag}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+
+        <a
+          href={backHref}
+          class="inline-flex min-h-11 items-center text-[0.95rem] italic text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
+        >
+          {backLabel}
+        </a>
+      </div>
+    </aside>
+
+    <div class="min-w-0 max-w-[46rem]">
+      <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[0.95rem] text-muted-foreground lg:hidden">
+        <span class="italic text-foreground">Sergio Campbell</span>
+        <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, lang)}</time>
+        {readingMinutes ? <span>{readingMinutes} {dict.blog.readingTime}</span> : null}
+      </div>
+
+      {hasToc ? (
+        <details class="mt-5 lg:hidden">
+          <summary class="flex min-h-11 cursor-pointer items-center py-2.5 text-base italic text-muted-foreground">{tocLabel}</summary>
+          <div class="mt-3">
+            <ArticleContents toc={outline} label={tocLabel} />
+          </div>
+        </details>
+      ) : null}
+
+      {cover ? (
+        <figure class="mt-8 lg:mt-0">
+          <img
+            src={cover}
+            alt={coverAlt ?? ''}
+            width="1280"
+            height="720"
+            loading="eager"
+            decoding="async"
+            class="w-full border border-border object-cover"
+          />
+        </figure>
+      ) : null}
+
+      <div class="article-surface mt-10 px-5 py-8 md:px-9 md:py-10">
+        <div class="md">
+          <slot />
+        </div>
+      </div>
+
+      <slot name="end" />
+    </div>
+  </div>
+</article>
+

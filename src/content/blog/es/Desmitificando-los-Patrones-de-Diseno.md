@@ -1,7 +1,8 @@
 ---
 title: Desmitificando los Patrones de Diseño en JavaScript y TypeScript
+translationKey: design-patterns
 publishDate: 2024-01-05 00:00:00
-img: https://cdn.pixabay.com/photo/2021/01/03/13/51/lego-5884582_1280.jpg
+img: ""
 img_alt: "Piezas de lego de colores sobre una mesa, metáfora de los patrones de diseño como bloques reutilizables"
 description: |
   Los patrones de diseño son soluciones reutilizables a problemas recurrentes.
@@ -17,23 +18,13 @@ tags:
 - Arquitectura
 - Código Limpio
 ---
+Tengo tres patrones en la cabeza cuando escribo JavaScript: Singleton, Observer y Factory. En este lenguaje se ven más chicos que en el manual, y los uso por razones que el manual no menciona.
 
-### Introducción
+Esta nota los muestra en su modismo JS/TS y los cruza con tres hábitos a los que
+vuelvo siempre — nombres, tamaño y responsabilidad única — sin usar un patrón
+solo porque está ahí.
 
-En el vasto ámbito del desarrollo de software, los **patrones de diseño** son
-soluciones reutilizables a problemas recurrentes — no snippets para copiar y pegar,
-sino una *forma* de código que se ajusta a una clase de situaciones. Su
-implementación en **JavaScript** y **TypeScript**, sin embargo, a menudo genera
-preocupaciones y confusión: la naturaleza dinámica de JS, la proliferación de
-clases vs. closures, y las diferencias ergonómicas respecto a lenguajes OOP
-"clásicos" pueden hacer que el mismo patrón se vea casi irreconocible entre
-fuentes.
-
-En este artículo, desmitificaremos estos patrones, explorando su aplicación
-práctica y cómo pueden mejorar la calidad del código — sin caer en la trampa de
-usar un patrón "porque está ahí".
-
-### Patrones de Diseño en JavaScript y TypeScript
+## Los tres patrones que más uso
 
 Veremos tres de los patrones más esenciales — **Singleton**, **Observer** y
 **Factory** — en su modismo JS/TS: pequeños, enfocados, y adaptados a la forma
@@ -140,7 +131,7 @@ Estos tres patrones no son los únicos que vale la pena aprender — **Strategy*
 **Decorator** y **Adapter** también aparecen constantemente en código JS/TS moderno
 — pero forman el vocabulario mínimo viable para hablar de estructura con tu equipo.
 
-### Código Limpio en Acción
+## Código Limpio en Acción
 
 Escribir **código limpio** es una habilidad fundamental para cualquier desarrollador.
 A lo largo del artículo compartiremos consejos prácticos sobre cómo aplicar los
@@ -181,7 +172,7 @@ función que recibe `any` no le está diciendo nada — y es la fuente más com�
 bugs del estilo "el test pasaba local pero crasheaba en prod" en codebases TS que
 auditamos.
 
-### Arquitectura de Datos Eficiente
+## Arquitectura de Datos Eficiente
 
 La eficiencia de una aplicación depende en gran medida de su **arquitectura de
 datos**. Exploraremos cómo diseñar estructuras de datos eficientes en el contexto
@@ -219,7 +210,7 @@ preserva el orden de inserción, maneja keys no-string y evita la trampa de las
 propiedades heredadas donde `obj["toString"]` misteriosamente devuelve el código
 fuente de la función.
 
-### Creando Contenido para Todos
+## Creando Contenido para Todos
 
 Además de abordar aspectos técnicos, dedicaremos un segmento a la creación de
 **contenido inclusivo**. ¿Cómo explicar conceptos complejos a colegas no
@@ -236,25 +227,12 @@ Acompañá la analogía con un **próximo paso concreto** — un cambio de una l
 que el lector pueda hacer antes de terminar el artículo. El contenido técnico sin
 un "¿qué pruebo ahora?" como cierre se lee una vez y se olvida.
 
-### En resumen
-
-En resumen, este artículo tiene como objetivo desentrañar los misterios de los
-patrones de diseño, promover la escritura de código limpio y eficiente, y
-fomentar la creación de contenido accesible. Al implementar estos conceptos, no
-solo mejoramos nuestras habilidades como desarrolladores, sino que también
-contribuimos a un entorno de desarrollo más colaborativo y eficiente.
-
 El tema recurrente a lo largo de los tres patrones y los tres hábitos de Clean
 Code es el mismo: **hacer que la estructura del código matchee la estructura del
 problema que resuelve**. Singleton, Observer y Factory no son "avanzados" porque
 usen trucos ingeniosos — son avanzados porque alinean la *forma* del código con
 tres de las formas más comunes del problema mismo.
 
-### Comparte tu Experiencia
+## Dónde aparecen estos patrones
 
-¿Has enfrentado desafíos al aplicar patrones de diseño en tus proyectos? ¿Tienes
-algún consejo sobre cómo escribir código limpio? Comparte tu experiencia en los
-comentarios y únete a la conversación. ¡Comparte este artículo en tus redes para
-ayudar a otros desarrolladores a alcanzar su máximo potencial!
-
-*¡Juntos, construimos mejor código!*
+Trato estos tres patrones como vocabulario, no como reglas. El lado de equipos está en [Microfrontends con Webpack, Vite y PNPM Workspaces](/es/blog/microfrontends/), y la razón por la que la herramienta llega después está en [Las personas antes que el stack](/es/blog/people-over-stack/).

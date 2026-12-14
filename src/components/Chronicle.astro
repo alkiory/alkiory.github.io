@@ -1,0 +1,49 @@
+---
+import Reveal from './Reveal.astro'
+import SectionHeading from './SectionHeading.astro'
+import type { Dictionary, Role } from '../lib/content'
+
+interface Props {
+  about: Dictionary['about']
+  experience: Role[]
+}
+
+const { about, experience } = Astro.props as Props
+---
+
+<section class="mx-auto max-w-6xl px-5 py-28 md:px-8">
+  <SectionHeading eyebrow={about.chronicleEyebrow} title={about.chronicleTitle} />
+  <ol class="relative mt-14 flex flex-col gap-12 border-l border-border pl-8 md:pl-12">
+    {experience.map((role, i) => (
+      <Reveal as="li" delay={Math.min(i, 3) * 80} class="relative">
+        <span
+          class="absolute -left-[2.35rem] top-7 size-3 rotate-45 border border-primary bg-background md:-left-[3.35rem] md:top-8"
+          aria-hidden="true"
+        />
+        <div class="chronicle-card flex flex-col gap-3 rounded-lg border border-border/60 bg-card/55 p-6 backdrop-blur-sm md:p-7">
+          <div class="flex flex-wrap items-center gap-3">
+            <p class="font-serif text-sm uppercase tracking-[0.28em] text-muted-foreground">{role.period}</p>
+            {role.turningPoint ? (
+              <span class="rounded-full border border-accent/50 px-2.5 py-0.5 font-serif text-sm uppercase tracking-[0.24em] text-accent">
+                {about.turningPoint}
+              </span>
+            ) : null}
+          </div>
+          <h3 class="font-serif text-2xl text-foreground">
+            {role.title}
+            {role.company ? <span class="text-primary"> · {role.company}</span> : null}
+          </h3>
+          <p class="max-w-3xl leading-relaxed text-muted-foreground">{role.summary}</p>
+          <ul class="grid max-w-4xl gap-x-8 gap-y-2 md:grid-cols-2">
+            {role.points.map((point) => (
+              <li class="flex gap-3 leading-relaxed text-foreground/85">
+                <span class="mt-2.5 size-1 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                {point}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Reveal>
+    ))}
+  </ol>
+</section>

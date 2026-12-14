@@ -1,0 +1,62 @@
+---
+import { glyphFor } from '../lib/glyphs'
+import { cn } from '../lib/utils'
+
+interface Props {
+  text: string
+  as?: string
+  class?: string
+  delay?: number
+  scrambleOnHover?: boolean
+  hidden?: boolean
+}
+
+const { text, as: tag = 'span', class: className, delay = 0, scrambleOnHover = false, hidden = false } = Astro.props as Props
+const Tag = tag as any
+
+const words = text.split(' ')
+---
+
+<Tag
+  class={cn('human-text', className)}
+  data-human-text
+  data-delay={delay}
+  data-hidden-line={hidden ? 'true' : undefined}
+  data-scramble-hover={scrambleOnHover ? 'true' : undefined}
+>
+  <span class="sr-only">{text}</span>
+  <span aria-hidden="true">
+    {words.map((word, w) => (
+      <span data-word>
+        <span class="inline-block whitespace-nowrap">
+          {Array.from(word).map((char) => {
+            const path = glyphFor(char)
+            return (
+              <span class="ht-char relative inline-block" data-char data-decoded="false">
+                {path ? (
+                  <>
+                    <span class="ht-latin opacity-0">{char}</span>
+                    <svg
+                      viewBox="0 0 20 24"
+                      class="ht-glyph pointer-events-none absolute left-1/2 top-1/2 h-[0.9em] w-[0.78em] -translate-x-1/2 -translate-y-1/2 overflow-visible text-primary"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d={path} />
+                    </svg>
+                  </>
+                ) : (
+                  <span class="ht-latin">{char}</span>
+                )}
+              </span>
+            )
+          })}
+        </span>
+        {w < words.length - 1 ? ' ' : null}
+      </span>
+    ))}
+  </span>
+</Tag>

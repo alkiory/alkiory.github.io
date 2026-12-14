@@ -13,9 +13,9 @@ repo: "https://github.com/alkiory/elChambeador"
 demo: "https://elchambeador-landing.vercel.app/"
 ---
 
-**elChambeador** nació de una necesidad cotidiana: trabajo muchas horas solo en casa y quería tener un gato compañero en el escritorio mientras programo. Es una aplicación de escritorio multiplataforma que renderiza una escena SVG interactiva (`CatDeskScene`) capaz de reaccionar en tiempo real a la actividad global de teclado y ratón mientras alterna conductas autónomas en reposo. Como ese acompañante permanece abierto toda la jornada junto a mis herramientas de desarrollo, necesitaba reducir al mínimo el peso del binario y el consumo del sistema, motivo por el cual elegí **Tauri v2 + Rust** frente a Electron y **Preact + SVG + animejs** frente a un bucle 3D continuo en Three.js.
+Trabajo muchas horas solo en casa y quería un gato en el escritorio mientras programo. elChambeador es ese gato: una escena SVG que reacciona al teclado y al mouse y se entretiene sola cuando paro. Como queda abierto todo el día, Tauri v2 con Rust y Preact con SVG ganaron a Electron y a un bucle continuo de Three.js.
 
-### El problema y las restricciones reales
+## El problema y las restricciones reales
 
 Una mascota de escritorio convive en segundo plano durante ocho horas o más junto a herramientas exigentes como el IDE, contenedores Docker y el navegador. Al ser un elemento ambiental y no la herramienta principal de trabajo, cualquier penalización notable de recursos o un instalador desproporcionado lleva al usuario a desinstalarlo.
 
@@ -26,7 +26,7 @@ Construir esta experiencia en Windows, macOS y Linux impuso cuatro restricciones
 - **Renderizado bajo demanda:** Las animaciones deben ejecutarse con fluidez sin mantener un motor 3D activo en GPU.
 - **Distribución multiplataforma:** El pipeline debe generar instaladores nativos para Windows, macOS (Apple Silicon e Intel) y Linux.
 
-### La decisión técnica clave y alternativas descartadas
+## La decisión técnica clave y alternativas descartadas
 
 Para cuidar los recursos del equipo sin renunciar a un flujo moderno en TypeScript, dividí la arquitectura entre un listener nativo en Rust y una capa visual vectorial interpolada bajo demanda.
 
@@ -38,7 +38,7 @@ Para cuidar los recursos del equipo sin renunciar a un flujo moderno en TypeScri
 
 La contrapartida de usar Tauri v2 es depender del WebView nativo de cada plataforma (WebView2 en Windows, WKWebView en macOS y WebKitGTK en Linux). Aunque elimina la necesidad de distribuir un navegador dentro del instalador, en tiempo de ejecución WebView2 sigue levantando una arquitectura multiproceso en memoria.
 
-### Arquitectura y flujo de datos
+## Arquitectura y flujo de datos
 
 La aplicación separa la escucha de eventos de bajo nivel de la normalización de estado y la cinemática vectorial:
 
@@ -57,7 +57,7 @@ graph LR
 * **`src/components/CatDeskScene.tsx`:** Controla el seguimiento de cabeza y mirada hacia el puntero, la respiración del torso, la cinemática de patas sobre teclado y ratón sin solapamientos, teclas flotantes, velocidad de cola adaptativa al ritmo de escritura, reacción a caricias (cierre de ojos y corazones animados) y respuesta a teclas especiales (`Escape`, `Enter`, `Backspace`, `Space`). Tras 60 segundos sin actividad (`SLEEP_TIMEOUT_MS = 60000`), las patas reposan y entra en modo dormido hasta detectar nuevo movimiento o teclado. Incluye 6 pelajes (`siamese`, `white`, `black`, `orange`, `gray`, `calico`), temas de teclado y ajuste de escala.
 * **`src/utils/deskAudio.ts`:** Sintetiza y reproduce efectos opcionales de teclado mecánico y clics de ratón sincronizados con la entrada global.
 
-### Qué salió mal y qué aprendí
+## Qué salió mal y qué aprendí
 
 Implementar ventanas transparentes con escucha global de eventos y perfilar su consumo aislado reveló tres problemas prácticos:
 
@@ -65,7 +65,7 @@ Implementar ventanas transparentes con escucha global de eventos y perfilar su c
 2. **Repetición mecánica en reposo:** Seleccionar animaciones de espera mediante `Math.random()` provocaba gestos repetidos de forma consecutiva. Sustituir el azar puro por una bolsa de selección sin repetición (*shuffle bag*) sobre las siete conductas autónomas (`lookAround`, `groom`, `blink`, `earTwitch`, `stretch`, `curiousTilt` y `tailFlick`) resolvió la naturalidad del comportamiento.
 3. **Coste de renderizado en WebView2 y optimización del bucle:** La primera medición aislada en Windows mostró un uso promedio del 3,55 % de CPU global (56,85 % de un núcleo lógico) y 503,6 MB de RAM. Tras optimizar la gestión de animaciones y renderizado, una segunda captura redujo el consumo de procesador en un **19,4 %** (bajando al **2,86 %** promedio) y recortó la memoria hasta **429,3 MB** en reposo.
 
-### Resultados verificables
+## Resultados verificables
 
 Los pipelines automatizados en GitHub Actions compilan y publican los instaladores para los tres sistemas operativos. En la release `v0.1.10` (commit `110881e`), los pesos verificados de los artefactos confirman la ligereza del empaquetado nativo:
 
@@ -87,11 +87,11 @@ Para medir el impacto real tras las optimizaciones de rendimiento en Windows, ej
 | **Memoria RAM exclusiva** | **483,34 MB** promedio (mediana 484,94 MB; mín. 429,28 MB / máx. 515,24 MB) | Consumo contenido en **7 procesos activos** (`ElChambeador.exe` + subprocesos de *WebView2*), bajando a ~429 MB cuando entra en reposo. |
 | **Estabilidad bajo actividad** | Desviación estándar de **±9,86 MB** en RAM | Sin fugas de memoria en ejecución continua; los picos puntuales responden únicamente a ráfagas rápidas de teclado y ratón. |
 
-### Conclusión
+## Qué conservaría y qué cambiaría
 
-**elChambeador** demuestra que elegir las herramientas adecuadas desde el inicio marca la diferencia en aplicaciones de escritorio que conviven todo el día con el usuario: delegar la captura global de eventos a **Rust** y el renderizado a **SVG con `animejs**` dentro de **Tauri v2** basta para distribuir instaladores nativos de **2 a 5 MB** sin arrastrar un motor Chromium completo.
+Quería un gato en el escritorio, no otra ventana pidiendo atención. elChambeador queda abierto todo el día porque casi no cuesta: Rust escucha la entrada, SVG dibuja la escena y el instalador se queda entre 2 y 5 MB.
 
-Las decisiones técnicas —cero cuentas, cero dependencias en la nube y cinemática vectorial bajo demanda— nacieron de una regla simple: una mascota de compañía debe sumar calidez al escritorio sin competir por los recursos de tu entorno de trabajo.
+Volvería a elegir lo mismo. La restricción que lo definió es simple: un compañero debe sumar calidez sin competir por la máquina con la que trabajo.
 
 ¿Quieres leer el código fuente o probarlo en tu propio escritorio?
 
@@ -99,7 +99,7 @@ Las decisiones técnicas —cero cuentas, cero dependencias en la nube y cinemá
 * [Repositorio de la aplicación de escritorio](https://github.com/alkiory/elChambeador)
 * [Releases y binarios compilados](https://www.google.com/search?q=https://github.com/alkiory/elChambeador/releases)
 
-#### Fuentes y lecturas recomendadas
+### Fuentes y lecturas recomendadas
 
 * [Alkiory — Repositorio oficial de elChambeador](https://github.com/alkiory/elChambeador)
 * [elChambeador — Landing page oficial](https://elchambeador-landing.vercel.app/)
@@ -107,3 +107,4 @@ Las decisiones técnicas —cero cuentas, cero dependencias en la nube y cinemá
 * [Anime.js — Motor de animación en JavaScript](https://animejs.com/)
 * [Preact — Alternativa ligera de 3 kB a React](https://preactjs.com/)
 * [rdev — Crate de Rust para escucha global de eventos](https://docs.rs/rdev/latest/rdev/)
+

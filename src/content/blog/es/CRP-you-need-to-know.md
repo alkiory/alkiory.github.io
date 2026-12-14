@@ -1,9 +1,9 @@
 ---
 title: CRP (Critical Rendering Path) que necesitas saber
 publishDate: 2024-12-20 00:00:00
-img: https://cdn.pixabay.com/photo/2023/11/29/14/15/forest-8419725_1280.jpg
+img: ""
 img_alt: "Bosque con luz filtrada entre los árboles, metáfora del camino crítico de renderizado"
-description: CRP que solemos usar y no sabemos que lo usamos 🧐.
+description: CRP que usamos a diario sin darnos cuenta.
 tags:
 - TypeScript
 - JavaScript
@@ -11,14 +11,11 @@ tags:
 - CSS
 - DOM
 ---
+## Entendiendo la Ruta Crítica de Renderizado (CRP) en el Desarrollo Web
 
-### Entendiendo la Ruta Crítica de Renderizado (CRP) en el Desarrollo Web
+La primera vez que una página tardó dos segundos en mostrar texto, culpé al framework. El navegador estaba haciendo un trabajo que yo no contaba: HTML, CSS y JavaScript, en un orden que no me deja saltar. Ahora reviso esa ruta antes de tocar un bundle.
 
----
-
-La **Ruta Crítica de Renderizado (CRP)** es un concepto clave en la optimización del rendimiento web, que se centra en cómo los navegadores convierten HTML, CSS y JavaScript en píxeles en una pantalla. Comprender la CRP ayuda a los desarrolladores a optimizar sus sitios web para tiempos de carga más rápidos y mejores experiencias de usuario. En este artículo, exploraremos la CRP en detalle, explicaremos sus componentes y proporcionaremos consejos prácticos y recursos para la optimización.
-
-### ¿Qué es la Ruta Crítica de Renderizado?
+## ¿Qué es la Ruta Crítica de Renderizado?
 
 La Ruta Crítica de Renderizado se refiere a la secuencia de pasos que el navegador sigue para renderizar una página web. Este proceso implica:
 
@@ -28,9 +25,9 @@ La Ruta Crítica de Renderizado se refiere a la secuencia de pasos que el navega
 4. **Calcular el diseño de los elementos en la página.**
 5. **Pintar los píxeles en la pantalla.**
 
-### Pasos de la Ruta Crítica de Renderizado
+## Pasos de la Ruta Crítica de Renderizado
 
-#### 1. Parseo de HTML y Construcción del DOM
+### Parseo de HTML y Construcción del DOM
 
 El navegador comienza parseando el documento HTML para construir el **DOM**. El DOM es una estructura similar a un árbol que representa el contenido y la estructura de la página web.
 
@@ -63,7 +60,7 @@ El navegador comienza parseando el documento HTML para construir el **DOM**. El 
               └── Welcome to my website.
   ```
 
-#### 2. Parseo de CSS y Construcción del CSSOM
+### Parseo de CSS y Construcción del CSSOM
 
 Simultáneamente, el navegador parsea los archivos CSS para construir el **CSSOM**, que representa los estilos aplicados a los elementos del DOM.
 
@@ -88,7 +85,7 @@ Simultáneamente, el navegador parsea los archivos CSS para construir el **CSSOM
       └── color: blue
   ```
 
-#### 3. Creación del Árbol de Renderizado
+### Creación del Árbol de Renderizado
 
 El navegador combina el DOM y el CSSOM para crear el **Árbol de Renderizado**, que representa los elementos visuales en la pantalla.
 
@@ -101,22 +98,22 @@ El navegador combina el DOM y el CSSOM para crear el **Árbol de Renderizado**, 
       └── RenderP
   ```
 
-#### 4. Diseño (Layout)
+### Diseño (Layout)
 
 El navegador calcula el diseño de cada elemento en el Árbol de Renderizado, determinando su tamaño y posición en la pantalla.
 
 - **Ejemplo:**
   - El navegador determina la posición y el tamaño de los elementos `<h1>` y `<p>` basándose en los estilos aplicados.
 
-#### 5. Pintado (Painting)
+### Pintado (Painting)
 
 Finalmente, el navegador pinta los píxeles en la pantalla, renderizando la representación visual de la página web.
 
-### Optimizando la Ruta Crítica de Renderizado
+## Optimizando la Ruta Crítica de Renderizado
 
 Optimizar la CRP implica minimizar el tiempo que le toma a un navegador renderizar la página. Aquí tienes algunos consejos prácticos:
 
-#### 1. Minimizar Recursos Críticos
+### Minimizar Recursos Críticos
 
 - **CSS Crítico en Línea:** Coloca el CSS crítico directamente en la etiqueta `<head>` del HTML para reducir los recursos que bloquean el renderizado.
 
@@ -131,7 +128,7 @@ Optimizar la CRP implica minimizar el tiempo que le toma a un navegador renderiz
   </style>
   ```
 
-#### 2. Aplazar JavaScript No Esencial
+### Aplazar JavaScript No Esencial
 
 - **Atributos Async y Defer:** Usa los atributos `async` y `defer` para cargar archivos JavaScript sin bloquear el renderizado.
 
@@ -139,12 +136,12 @@ Optimizar la CRP implica minimizar el tiempo que le toma a un navegador renderiz
   <script src="script.js" defer></script>
   ```
 
-#### 3. Optimizar la Entrega de CSS
+### Optimizar la Entrega de CSS
 
 - **CSS Crítico:** Extrae e inyecta solo el CSS crítico necesario para el contenido "above-the-fold" (lo que se ve sin hacer scroll).
   - Herramientas como [Critical](https://github.com/addyosmani/critical) pueden automatizar este proceso.
 
-#### 4. Minimizar Recursos que Bloquean el Renderizado
+### Minimizar Recursos que Bloquean el Renderizado
 
 - **Cargar CSS Primero:** Asegúrate de que los archivos CSS se carguen antes de renderizar el contenido. Usa la etiqueta `<link>` con el atributo `rel="stylesheet"` en el `<head>`.
 
@@ -152,7 +149,7 @@ Optimizar la CRP implica minimizar el tiempo que le toma a un navegador renderiz
   <link rel="stylesheet" href="styles.css">
   ```
 
-### Herramientas y Recursos para la Optimización de la CRP
+## Herramientas y Recursos para la Optimización de la CRP
 
 - **Lighthouse:** La herramienta Lighthouse de Google proporciona auditorías de rendimiento y sugiere optimizaciones, incluidas mejoras en la CRP.
   - [Google Lighthouse](https://developers.google.com/web/tools/lighthouse)
@@ -166,11 +163,7 @@ Optimizar la CRP implica minimizar el tiempo que le toma a un navegador renderiz
 - **Critical:** Un módulo de Node.js para extraer e inyectar CSS de la ruta crítica.
   - [Critical en GitHub](https://github.com/addyosmani/critical)
 
-### En Resumen
-
 Comprender y optimizar la **Ruta Crítica de Renderizado** es esencial para mejorar el rendimiento web. Al enfocarse en una entrega eficiente de HTML, CSS y JavaScript, puedes asegurar tiempos de carga más rápidos y una mejor experiencia de usuario. Utiliza las herramientas y técnicas discutidas para analizar y optimizar tus páginas web, haciéndolas más responsivas y fáciles de usar.
-
----
 
 *Fuentes y lecturas adicionales:*
 
@@ -184,6 +177,7 @@ Comprender y optimizar la **Ruta Crítica de Renderizado** es esencial para mejo
 8. [WebPageTest](https://www.webpagetest.org/)
 9. [Repositorio de Critical en GitHub](https://github.com/addyosmani/critical)
 
-Estos recursos proporcionan información detallada sobre la CRP y herramientas para optimizar el rendimiento web.
+Tengo cuatro herramientas a mano: Lighthouse para una primera pasada, PageSpeed Insights para datos de campo, WebPageTest cuando necesito la cascada y Critical cuando inserto CSS a mano. Convierten un "la página se siente lenta" en algo que puedo arreglar y volver a medir.
 
 *¡Juntos, construimos mejor código!*
+

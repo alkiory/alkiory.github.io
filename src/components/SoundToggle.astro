@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro'
+
+interface Props {
+  label: string
+  play: string
+  mute: string
+  variant?: 'icon' | 'row'
+}
+
+const { label, play, mute, variant = 'icon' } = Astro.props as Props
+---
+
+<button
+  type="button"
+  data-sound-toggle
+  data-variant={variant}
+  data-sound="off"
+  data-play={play}
+  data-mute={mute}
+  aria-pressed="false"
+  aria-label={play}
+  class="sound-toggle"
+>
+  <span data-sound-icon="on" aria-hidden="true"><Icon name="music" class="size-4" /></span>
+  <span data-sound-icon="off" aria-hidden="true"><Icon name="music-off" class="size-4" /></span>
+  {variant === 'row' ? <span class="sound-toggle__label">{label}</span> : null}
+</button>

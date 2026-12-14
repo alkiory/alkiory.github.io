@@ -18,14 +18,14 @@
 
   mermaid.initialize({
     startOnLoad: false,
-    // Astro 6 SSG bundles `<script>` as a deferred ESM module, so by the
-    // time this runs MainHead's inline script has already set the
-    // `theme-dark` class on <html>. No `typeof document` guard needed.
-    theme: document.documentElement.classList.contains("theme-dark")
-      ? "dark"
-      : "default",
+    // The site has one theme: dark.
+    theme: "dark",
     securityLevel: "loose",
     fontFamily: "inherit",
+    themeVariables: {
+      // The default #585858 label background leaves #cccccc text at 4.43:1.
+      edgeLabelBackground: "#4a4a4a",
+    },
   });
 
   const SOURCE_SELECTOR = 'pre[data-language="mermaid"]';
@@ -61,9 +61,10 @@
     }
   };
 
-  // Astro 6 ships `<script>` (with import) as a deferred ESM module, so
-  // by the time this line runs the DOM is fully parsed and the theme
-  // class on <html> is set by MainHead's inline script.
-  void renderMermaid();
+  // Bundled module scripts run once. The router swaps the body on every
+  // navigation, so render the diagrams of the page that is now in the DOM.
+  document.addEventListener('astro:page-load', () => {
+    void renderMermaid()
+  })
 </script>
 

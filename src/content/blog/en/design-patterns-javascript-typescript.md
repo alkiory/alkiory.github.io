@@ -1,7 +1,8 @@
 ---
 title: Demystifying Design Patterns in JavaScript and TypeScript
+translationKey: design-patterns
 publishDate: 2024-01-05 00:00:00
-img: https://cdn.pixabay.com/photo/2021/01/03/13/51/lego-5884582_1280.jpg
+img: ""
 img_alt: Colorful lego bricks on a table, a metaphor for design patterns as reusable building blocks
 description: |
   Design patterns are reusable solutions to recurring problems. In JavaScript and
@@ -16,21 +17,13 @@ tags:
 - Architecture
 - Clean Code
 ---
+I keep three patterns in my head when I write JavaScript: Singleton, Observer and Factory. In this language they look smaller than the textbook versions, and I reach for them for reasons the book does not mention.
 
-### Introduction
+This note shows those three in their JS/TS idiom and pairs them with three
+habits I keep coming back to — naming, size and single responsibility — without
+using a pattern just because it is there.
 
-In the vast realm of software development, **design patterns** are reusable solutions
-to recurring problems — not copy-paste snippets, but a *shape* of code that fits a
-class of situations. Their implementation in **JavaScript** and **TypeScript**,
-however, often raises concerns and confusion: the dynamic nature of JS, the
-proliferation of classes vs. closures, and the ergonomic differences from "classical"
-OOP languages can make the same pattern look almost unrecognizable between sources.
-
-In this article, we will demystify these patterns, exploring their practical
-application and how they improve code quality — without falling into the trap of
-using a pattern "because it's there".
-
-### Design Patterns in JavaScript and TypeScript
+## The three patterns I reach for
 
 We will look at three of the most essential patterns — **Singleton**, **Observer**,
 and **Factory** — in their JS/TS idiom: small, focused, and adapted to the language's
@@ -135,7 +128,7 @@ These three patterns are not the only ones worth learning — **Strategy**, **De
 and **Adapter** also come up constantly in modern JS/TS code — but they form the
 minimum viable vocabulary for talking about structure with your team.
 
-### Clean Code in Action
+## Clean Code in Action
 
 Writing clean code is a fundamental skill for any developer. Throughout this article,
 we will share practical tips on how to apply Robert C. Martin's "Clean Code"
@@ -176,7 +169,7 @@ that takes `any` is telling the reader nothing — and it is the single most com
 source of "the test passed locally but the prod runtime crashed" bugs in TS
 codebases we have audited.
 
-### Efficient Data Architecture
+## Efficient Data Architecture
 
 The efficiency of an application largely depends on its **data architecture**. We
 will explore how to design efficient data structures in the context of JavaScript and
@@ -213,7 +206,7 @@ the keys come from user input or from external systems: it preserves insertion
 order, handles non-string keys, and avoids the inherited-property trap where
 `obj["toString"]` mysteriously returns the function source.
 
-### Creating Content for Everyone
+## Creating Content for Everyone
 
 Besides addressing technical aspects, we will dedicate a segment to the creation of
 **inclusive content**. How do we explain complex concepts to non-programmer
@@ -229,24 +222,12 @@ Pair the analogy with a **concrete next step** — a one-line change the reader 
 make before finishing the article. Technical content without a "what do I try now"
 landing is read once and forgotten.
 
-### In summary
-
-This article aims to unravel the mysteries of design patterns, promote the writing
-of clean and efficient code, and encourage the creation of accessible content. By
-implementing these concepts, we not only improve our skills as developers but also
-contribute to a more collaborative and efficient development environment.
-
 The recurring theme across all three patterns and all three clean-code habits is the
 same: **make the structure of code match the structure of the problem it is
-solving**. Singleton, Observer, and Factory are not "advanced" because they use
+solving**. Singleton, Observer and Factory are not "advanced" because they use
 clever tricks — they are advanced because they line the *shape* of the code up with
 three of the most common shapes in the problem itself.
 
-### Share Your Experience
+## Where these patterns show up
 
-Have you faced challenges when applying design patterns in your projects? Do you
-have any advice on writing clean code? Share your experience in the comments and
-join the conversation. Share this article on your networks to help other
-developers reach their full potential!
-
-*Together, we build better code!*
+I treat these three as vocabulary, not rules. When one appears in my code now, it is because the problem asked for it, and the next engineer can see why. The team side of the argument is in [Microfrontends with Webpack, Vite and PNPM Workspaces](/en/blog/microfrontends/), and the reason the tool comes last is in [People over stack](/en/blog/people-over-stack/).

@@ -1,7 +1,7 @@
 ---
 title: Internacionalización i18n en un proyecto de Next.js
 publishDate: 2024-02-11 00:00:00
-img: https://cdn.pixabay.com/photo/2018/07/08/08/45/abc-3523453_1280.jpg
+img: ""
 img_alt: "Bloques con letras formando la palabra abc, metáfora de la traducción de contenido a distintos idiomas"
 description: La internacionalización, también conocida como i18n (abreviatura de "internationalization"), es un aspecto crucial para alcanzar audiencias globales en el desarrollo de aplicaciones web. En este artículo, te guiaremos a través del proceso de integrar la internacionalización en tu proyecto de Next.js utilizando la librería next-intl.
 tags:
@@ -10,20 +10,19 @@ tags:
 - Nextjs
 - next-intl
 ---
+## Integrando la Internacionalización (i18n) en tu Proyecto de Next.js con next-intl
 
-### Integrando la Internacionalización (i18n) en tu Proyecto de Next.js con next-intl
+La primera vez que publiqué una app de Next.js para usuarios hispanohablantes, todas las rutas seguían apuntando a las páginas en inglés. Lo arreglé con `next-intl`, y esta es la configuración que copio en cada proyecto nuevo.
 
-La **internacionalización**, también conocida como **i18n** (abreviatura de "internationalization"), es un aspecto crucial para alcanzar audiencias globales en el desarrollo de aplicaciones web. En este artículo, te guiaremos a través del proceso de integrar la internacionalización en tu proyecto de **Next.js** utilizando la librería `next-intl`.
-
-### ¿Qué es next-intl?
+## ¿Qué es next-intl?
 
 `next-intl` es una librería que facilita la internacionalización en proyectos de Next.js. Permite la traducción de contenido y la gestión de formatos de fecha, hora y número en diferentes idiomas de una manera simple y eficiente.
 
-### Pasos para Integrar next-intl en tu Proyecto de Next.js
+## Pasos para Integrar next-intl en tu Proyecto de Next.js
 
 > Los fragmentos de código siguen la configuración actual de next-intl para el App Router. La librería evoluciona rápido — si algo cambió, revisa la [documentación oficial](https://next-intl.dev/docs/getting-started/app-router/with-i18n-routing).
 
-### 1. Instalando Dependencias
+## Instalando Dependencias
 
 Para empezar, instala las dependencias necesarias ejecutando el siguiente comando en tu terminal:
 
@@ -47,7 +46,7 @@ npm install next-intl
             └── page.tsx (6)
 ```
 
-### 2. Configurando next-intl (next.config)
+## Configurando next-intl (next.config)
 
 El antiguo wrapper `withIntl()` ya no existe. La integración actual usa la fábrica `createNextIntlPlugin` de `next-intl/plugin`, que conecta tu configuración de i18n por petición con los Server Components:
 
@@ -70,7 +69,7 @@ const nextConfig = {};
 module.exports = withNextIntl(nextConfig);
 ```
 
-### 3. Creando Archivos de Traducción
+## Creando Archivos de Traducción
 
 Crea archivos de traducción para cada idioma que desees admitir en tu aplicación. Por ejemplo, puedes tener archivos como `en.json` para inglés y `es.json` para español, ubicados en un directorio como `public/locales`.
 
@@ -84,7 +83,7 @@ Ejemplo:
 }
 ```
 
-### 4. Configurando next.config.mjs
+## Configurando next.config.mjs
 
 Ahora, configura el plugin que crea un alias para proporcionar tu configuración de i18n (especificada en el siguiente paso) a los **Componentes del Servidor**.
 
@@ -108,7 +107,7 @@ const nextConfig = {};
 module.exports = withNextIntl(nextConfig);
 ```
 
-### 5. Configurando i18n.ts
+## Configurando i18n.ts
 
 next-intl crea una configuración una vez por solicitud. Aquí puedes proporcionar mensajes y otras opciones dependiendo del idioma del usuario.
 
@@ -127,7 +126,7 @@ export default getRequestConfig(async ({locale}) => {
 });
 ```
 
-**🚨 ¿Puedo mover este archivo a otro lugar?**
+** ¿Puedo mover este archivo a otro lugar?**
 
 Este archivo es compatible de forma predeterminada tanto en la carpeta `src` como en la raíz del proyecto con las extensiones `.ts`, `.tsx`, `.js` y `.jsx`.
 
@@ -140,13 +139,13 @@ const withNextIntl = createNextIntlPlugin(
 );
 ```
 
-### 6. Configurando middleware.ts
+## Configurando middleware.ts
 
 El middleware coincide con un idioma para la solicitud y maneja las redirecciones y reescrituras en consecuencia.
 
 ```js
 //src/middleware.ts
-import createMiddleware 
+import createMiddleware
 from 'next-intl/middleware';
 export default createMiddleware({
 // Una lista de todos los idiomas admitidos
@@ -161,7 +160,7 @@ export const config = {
 };
 ```
 
-### 7. Configurando app/[locale]/layout.tsx
+## Configurando app/[locale]/layout.tsx
 
 El `locale` que coincidió con el middleware está disponible a través del parámetro `locale` y se puede utilizar para configurar el idioma del documento.
 
@@ -182,9 +181,9 @@ export default function LocaleLayout({
 }
 ```
 
-### Usando Traducciones
+## Usando Traducciones
 
-¡Utiliza traducciones en los componentes de tu página o en cualquier otro lugar\!
+¡Utiliza traducciones en los componentes de tu página o en cualquier otro lugar!
 
 ```js
 //app/[locale]/page.tsx
@@ -195,18 +194,18 @@ export default function Index() {
 }
 ```
 
-### Comienza a Internacionalizar tu Aplicación Next.js Hoy Mismo
+## Comienza a Internacionalizar tu Aplicación Next.js Hoy Mismo
 
-Con estos sencillos pasos, puedes añadir fácilmente soporte de internacionalización a tu proyecto de Next.js utilizando `next-intl`. Ahora, tu aplicación estará lista para alcanzar una audiencia global y proporcionar una experiencia localizada y personalizada.
-¡No esperes más y comienza a internacionalizar tu aplicación hoy mismo\!
+La configuración es chica: un segmento de idioma en la ruta, un archivo de mensajes por idioma y un provider en la raíz. Ahora lo hago el primer día, porque traducir después del lanzamiento cuesta más que dejar la ruta preparada.
 
 **Recuerda seguir la documentación para más detalles**
 
 -----
 
-#### Fuentes y lecturas adicionales
+## Fuentes y lecturas adicionales
 
 - [next-intl — Configuración del App Router con rutas i18n](https://next-intl.dev/docs/getting-started/app-router/with-i18n-routing)
 - [next-intl — Repositorio en GitHub](https://github.com/amannn/next-intl)
 - [Next.js — Documentación de internacionalización](https://nextjs.org/docs/app/building-your-application/internationalization)
 - [Next.js — Repositorio en GitHub](https://github.com/vercel/next.js)
+

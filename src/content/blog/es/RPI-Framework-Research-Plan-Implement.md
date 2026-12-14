@@ -1,7 +1,7 @@
 ---
 title: "Framework RPI: qué es y cómo programar con IA"
 publishDate: 2026-09-08 00:00:00
-img: https://i.postimg.cc/9FPCZGhF/Gemini-Generated-Image-sg8bxsg8bxsg8bxs.jpg
+img: ""
 img_alt: Vista de la exposición de inteligencia artificial y robótica del Heinz Nixdorf MuseumsForum.
 description: "Aprende qué es el framework RPI (Research, Plan, Implement), cómo funcionan sus tres fases y cómo aplicar las escalas de validación FAR y FACTS para programar con IA de forma fiable."
 tags:
@@ -12,11 +12,11 @@ tags:
 - Inteligencia artificial
 ---
 
-**RPI** — por sus siglas en inglés, **Research, Plan, Implement** (investigar, planificar, implementar) — es un framework de tres fases para trabajar con asistentes de programación por IA. En lugar de pedirle a la IA que "construya una funcionalidad" y cruzar los dedos, obligas al trabajo a pasar por dos puntos de control antes de escribir una sola línea de código. La idea es sencilla: darle a la IA una tarea estructurada, validar su resultado en cada etapa y solo entonces dejar que escriba código.
+La primera vez que dejé que un asistente de IA escribiera una funcionalidad de punta a punta, el código se veía bien y el diseño estaba mal. RPI es cómo freno eso sin perder velocidad: investigar, planificar, implementar, con un checkpoint antes de cada salto.
 
 El resultado es un flujo que cambia un poco de velocidad por mucha más fiabilidad. Menos librerías alucinadas, menos "scope creep" y código que pasa sus propias pruebas a la primera — casi siempre.
 
-### ¿Qué es el framework RPI?
+## ¿Qué es el framework RPI?
 
 RPI es un modelo mental y un conjunto de prácticas para programar software en pareja con un modelo de lenguaje. Lo formalizó por escrito **Patrick Robinson**, ingeniero y coach técnico de IA, en su artículo [Introducing the RPI Strategy](https://patrickarobinson.com/blog/introducing-rpi-strategy/), y está publicado como un [repositorio abierto](https://github.com/patrob/rpi-strategy) en GitHub.
 
@@ -24,11 +24,11 @@ Robinson señala como chispa del framework una charla sobre ingeniería de conte
 
 Como varias comunidades formalizaron la idea casi al mismo tiempo, preguntar "quién inventó RPI" tiene varias respuestas razonables. Lo que se repite en todas las versiones es la disciplina de fondo: **separar la comprensión de la toma de decisiones y de la ejecución**, validando entre cada una.
 
-### Cómo funciona: tres fases, dos puertas
+## Cómo funciona: tres fases, dos puertas
 
 El framework divide una tarea de programación en tres fases, cada una con un estado de salida definido. No deberías entrar a medias en la siguiente fase hasta que la anterior esté realmente completa.
 
-#### Fase 1 — Research: construir contexto y comprensión
+### Fase 1 — Research: construir contexto y comprensión
 
 El objetivo es convertir una petición inicial en una comprensión estructurada del problema: a quién afecta, qué código está implicado y qué opciones existen. Documentas lo que ya existe hoy — no sugieres cambios, ni criticas, ni planificas.
 
@@ -38,7 +38,7 @@ El objetivo es convertir una petición inicial en una comprensión estructurada 
 
 Una persona revisa el documento de investigación antes de continuar. Esta decisión — cuál es el problema *de verdad* — es demasiado importante para delegarla.
 
-#### Fase 2 — Plan: decidir qué hacer y cómo
+### Fase 2 — Plan: decidir qué hacer y cómo
 
 Ahora conviertes la investigación en un camino ejecutable: una secuencia por fases de **tareas atómicas**, cada una lo bastante simple para ser una llamada de comando o una edición de un archivo. Las tareas atómicas son el corazón del plan: mantienen a la IA en el buen camino, hacen fácil verificar el progreso y evitan que se desborde el contexto.
 
@@ -47,7 +47,7 @@ Ahora conviertes la investigación en un camino ejecutable: una secuencia por fa
 
 El plan debe ser lo bastante explícito como para que una sesión de IA nueva — o un desarrollador junior — pueda ejecutarlo sin contexto adicional.
 
-#### Fase 3 — Implement: entregar y aprender
+### Fase 3 — Implement: entregar y aprender
 
 Con un plan validado, la implementación se vuelve deliberadamente aburrida y mecánica. La IA lee el plan, ejecuta tarea por tarea, y tú validas después de cada una.
 
@@ -55,7 +55,7 @@ Con un plan validado, la implementación se vuelve deliberadamente aburrida y me
 - **Checkboxes como puntos de control:** las tareas de `plan.md` van marcándose al completarse. Si el contexto se llena a mitad de camino, los checkboxes permiten a la IA compactar y retomar exactamente donde se quedó.
 - **Elegir tu bucle de retroalimentación:** *tarea a tarea* para máximo control, *fase a fase* para equilibrar velocidad y control, o *plan completo* cuando confías en el plan.
 
-### Por qué importan las escalas de validación
+## Por qué importan las escalas de validación
 
 Las escalas FAR y FACTS son los guardarraíles del framework. Sin ellas, las tres fases son solo buenos consejos. Con ellas, los fallos se detectan antes de que te cuesten horas:
 
@@ -69,7 +69,7 @@ Las escalas FAR y FACTS son los guardarraíles del framework. Sin ellas, las tre
 
 El framework aprovecha lo que la IA hace bien — encontrar patrones, generar código repetitivo, seguir listas de comprobación — mientras los humanos conservan las decisiones estratégicas y la validación.
 
-### Cómo aplicar RPI en el trabajo real
+## Cómo aplicar RPI en el trabajo real
 
 La receta práctica es lo bastante corta para empezar hoy:
 
@@ -82,7 +82,7 @@ La receta práctica es lo bastante corta para empezar hoy:
 
 **Una comprobación rápida del coste.** Un [caso de estudio de la documentación de Agentic Engineering](https://path.kilo.ai/introduction/patterns/rpi/) muestra bien la balanza: eliminar una funcionalidad que tocaba 32 archivos llevó unos 9 minutos de investigación, 4 de planificación y 39 de implementación — unos 52 minutos en total — con un *build* que pasó a la primera y sin comentarios de revisión. Es más lento que "hazlo ya", pero también *predecible y correcto*, que es lo que suele importar.
 
-### Un ejemplo concreto
+## Un ejemplo concreto
 
 El artículo de Patrick Robinson usa el ticket *"Añadir a los usuarios la posibilidad de borrar sus archivos subidos de forma masiva."*
 
@@ -90,7 +90,7 @@ El artículo de Patrick Robinson usa el ticket *"Añadir a los usuarios la posib
 - **Plan:** la IA produce una lista de tareas atómicas por fases con checkboxes — añadir la UI de selección múltiple, construir el modal de confirmación con el número de archivos, implementar la API de borrado — y cada fase aprueba FACTS.
 - **Implement:** la IA recorre las tareas, validando *build*, pruebas y *lint* tras cada una, manteniéndote a ti en el control de las decisiones mientras ella se encarga de la mecánica.
 
-### Una ejecución real: añadir tiempo de lectura a este blog
+## Una ejecución real: añadir tiempo de lectura a este blog
 
 Para que quede claro, hagamos el ciclo sobre una tarea real en la base de código de este mismo blog — un sitio Astro con contenido bilingüe (`en`/`es`). La tarea: **mostrar un tiempo de lectura estimado en cada artículo.**
 
@@ -128,13 +128,13 @@ Fíjate en la decisión de alcance en la fase Plan: marqué deliberadamente most
 
 Esa es la ganancia de las tareas atómicas: el propio archivo de plan se convirtió en el rastreador de progreso, y la puerta de build no detectó nada porque cada cambio era lo bastante pequeño para razonar sobre él. Toda la función fueron tres archivos y un módulo nuevo.
 
-### Dónde encaja en el panorama general
+## Dónde encaja en el panorama general
 
 RPI forma parte de un cambio más amplio en cómo los equipos usan la IA. La pregunta ya no es "¿puede la IA escribir código?" sino "¿cómo la dirigimos hacia resultados fiables?". Frameworks como este responden haciendo auditable el trabajo de la IA: cada fase produce un artefacto, cada artefacto se puntúa y la persona revisa las decisiones importantes.
 
-No es una bala de plata, y no es la herramienta adecuada para todas las tareas. Pero para el trabajo complejo de varios archivos donde los asistentes de programación son más útiles — y más propensos a descarrilarse — poner un poco de estructura delante del modelo se paga rápido.
+Uso RPI en cambios de varios archivos donde un error se paga caro, y lo salteo para un arreglo de una línea. Los checkpoints son el punto: cuestan minutos y ahorran la tarde que gastaría deshaciendo un error seguro.
 
-#### Fuentes y lecturas recomendadas
+### Fuentes y lecturas recomendadas
 
 - [Patrick Robinson — Introducing the RPI Strategy](https://patrickarobinson.com/blog/introducing-rpi-strategy/)
 - [patrob/rpi-strategy — RPI Strategy for Agentic Engineering](https://github.com/patrob/rpi-strategy)
@@ -143,3 +143,5 @@ No es una bala de plata, y no es la herramienta adecuada para todas las tareas. 
 - [Betta Tech — 4 Patrones Agénticos que deberías conocer](https://www.youtube.com/watch?v=RBzGXBYa0Lg)
 - [HumanLayer — 12-Factor Agents (Dex Horthy)](https://www.youtube.com/watch?v=8kMaTybvDUw)
 - [YC Root Access — Advanced Context Engineering for Agents](https://www.youtube.com/watch?v=IS_y40zY-hc)
+
+

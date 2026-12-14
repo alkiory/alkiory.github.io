@@ -1,10 +1,16 @@
 ---
 import "../styles/global.css";
+import { ClientRouter } from "astro:transitions";
 import MainHead from "../components/MainHead.astro";
-import Nav from "../components/Nav.astro";
-import Footer from "../components/Footer.astro";
 import Mermaid from "../components/Mermaid.astro";
-import ScrollToTop from "../components/ScrollToTop.astro";
+import ArcaneBackground from "../components/ArcaneBackground.astro";
+import EasterEggs from "../components/EasterEggs.astro";
+import MagicCursor from "../components/MagicCursor.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import WorldTeleport from "../components/WorldTeleport.astro";
+import { getDictionary, getNav } from "../lib/content";
+import { swapLocale, toLocale, type Locale } from "../lib/i18n";
 
 interface Props {
   title?: string | undefined;
@@ -12,139 +18,130 @@ interface Props {
   lang?: string | undefined;
   /**
    * When true, the <Mermaid /> component is rendered and its ~500 KB
-   * mermaid client bundle is downloaded + executed for this page. Set
-   * this only on pages that contain `\`\`\`mermaid` code blocks so the
-   * home / about / contact / 404 pages stay light.
+   * mermaid client bundle is downloaded + executed for this page.
    */
   withMermaid?: boolean | undefined;
+  type?: "website" | "article" | undefined;
+  published?: Date | undefined;
+  updated?: Date | undefined;
+  tags?: string[] | undefined;
+  image?: string | undefined;
+  imageAlt?: string | undefined;
+  alternates?: { lang: string; href: string }[] | undefined;
+  jsonLd?: Record<string, unknown>[] | undefined;
+  noindex?: boolean | undefined;
 }
 
-const { title, description, lang = "en", withMermaid = false } = Astro.props;
+const {
+  title,
+  description,
+  lang: rawLang = "en",
+  withMermaid = false,
+  type,
+  published,
+  updated,
+  tags,
+  image,
+  imageAlt,
+  alternates,
+  jsonLd,
+  noindex = false,
+} = Astro.props;
+
+const lang = toLocale(rawLang);
+const dict = getDictionary(lang);
+const nav = getNav(lang);
+const path = Astro.url.pathname;
+const base = path.replace(/^\/(en|es)/, "") || "/";
+const other: Locale = lang === "en" ? "es" : "en";
+const otherHref =
+  alternates?.find((alt) => alt.lang === other)?.href ?? swapLocale(path, other);
 ---
 
-<html lang={lang}>
+<html lang={lang} data-theme="dark">
   <head>
-    <MainHead title={title} description={description} />
-  </head>
-  <body>
-    <div class="stack backgrounds">
-      <Nav />
-      {
-        /*
-        Wrap the page slot in a flex-grow container so the footer stays
-        glued to the bottom of the visible viewport even on short pages
-        like `/[lang]/contact`. Without this wrapper, the previous
-        `mt-auto` on `<Footer />` only worked while
-        `nav + slot + footer` summed below the viewport — on short
-        pages the footer ended up sitting where the content ended,
-        which looked like "halfway up" relative to the rendered page.
-        `flex: 1 1 0%` lets the wrapper grow to fill the leftover
-        vertical space regardless of content height, and `stack`
-        keeps the inner flow vertical for pages that put a `<main>`
-        or wrapper `<div>` in the slot.
-      */
+    <script is:inline>
+      function applySavedTheme() {
+        try {
+          var saved = localStorage.getItem('theme')
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.dataset.theme = saved
+            document.documentElement.style.colorScheme = saved
+          }
+        } catch (error) {}
       }
-      <div class="stack flex-1"><slot /></div>
-      <Footer />
-      <ScrollToTop />
-    </div>
-
-    <script>
-      addEventListener("load", () =>
-        document.documentElement.classList.add("loaded"),
-      );
+      applySavedTheme()
+      // The router swaps the <html> attributes, so restore the choice before paint.
+      document.addEventListener('astro:after-swap', applySavedTheme)
     </script>
-
-    <style>
-      :root {
-        --_placeholder-bg: linear-gradient(transparent, transparent);
-        --bg-image-main: url("/assets/backgrounds/bg-main-light-800w.webp");
-        --bg-image-main-curves: url("/assets/backgrounds/bg-main-light.svg");
-        --bg-image-subtle-1: var(--_placeholder-bg);
-        --bg-image-subtle-2: var(--_placeholder-bg);
-        --bg-image-footer: var(--_placeholder-bg);
-        --bg-svg-blend-mode: overlay;
-        --bg-blend-mode: darken;
-        --bg-image-aspect-ratio: 2.25;
-        --bg-scale: 1.68;
-        --bg-aspect-ratio: calc(var(--bg-image-aspect-ratio) / var(--bg-scale));
-        --bg-gradient-size: calc(var(--bg-scale) * 100%);
-      }
-
-      :root.theme-dark {
-        --bg-image-main: url("/assets/backgrounds/bg-main-dark-800w.webp");
-        --bg-image-main-curves: url("/assets/backgrounds/bg-main-dark.svg");
-        --bg-svg-blend-mode: darken;
-        --bg-blend-mode: lighten;
-      }
-
-      /* These backgrounds are displayed below the fold, so we lazy load them
-			   once the `.loaded` class has been set.  */
-      :root.loaded {
-        --bg-image-subtle-1: url("/assets/backgrounds/bg-subtle-1-light-800w.webp");
-        --bg-image-subtle-2: url("/assets/backgrounds/bg-subtle-2-light-800w.webp");
-        --bg-image-footer: url("/assets/backgrounds/bg-footer-light-800w.webp");
-      }
-      :root.loaded.theme-dark {
-        --bg-image-subtle-1: url("/assets/backgrounds/bg-subtle-1-dark-800w.webp");
-        --bg-image-subtle-2: url("/assets/backgrounds/bg-subtle-2-dark-800w.webp");
-        --bg-image-footer: url("/assets/backgrounds/bg-footer-dark-800w.webp");
-      }
-
-      @media (min-width: 50em) {
-        :root {
-          --bg-scale: 1;
-          --bg-image-main: url("/assets/backgrounds/bg-main-light-1440w.webp");
+    <ClientRouter />
+    <MainHead
+      title={title}
+      description={description}
+      lang={lang}
+      type={type}
+      published={published}
+      updated={updated}
+      tags={tags}
+      image={image}
+      imageAlt={imageAlt}
+      alternates={alternates}
+      jsonLd={jsonLd}
+    />
+    {noindex ? <meta name="robots" content="noindex" /> : null}
+    <meta name="theme-color" content="#0a0e1a" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    />
+    <noscript>
+      <style>
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+          filter: none !important;
         }
-        :root.theme-dark {
-          --bg-image-main: url("/assets/backgrounds/bg-main-dark-1440w.webp");
+        .ht-glyph {
+          display: none !important;
         }
-
-        :root.loaded {
-          --bg-image-subtle-1: url("/assets/backgrounds/bg-subtle-1-light-1440w.webp");
-          --bg-image-subtle-2: url("/assets/backgrounds/bg-subtle-2-light-1440w.webp");
-          --bg-image-footer: url("/assets/backgrounds/bg-footer-light-1440w.webp");
+        .ht-latin {
+          opacity: 1 !important;
         }
-        :root.loaded.theme-dark {
-          --bg-image-subtle-1: url("/assets/backgrounds/bg-subtle-1-dark-1440w.webp");
-          --bg-image-subtle-2: url("/assets/backgrounds/bg-subtle-2-dark-1440w.webp");
-          --bg-image-footer: url("/assets/backgrounds/bg-footer-dark-1440w.webp");
-        }
-      }
-
-      .backgrounds {
-        min-height: 100%;
-        isolation: isolate;
-        background:
-					/*noise*/
-          url("/assets/backgrounds/noise.webp") top center/220px repeat,
-          /*footer*/ var(--bg-image-footer) bottom
-            center/var(--bg-gradient-size) no-repeat,
-          /*header1*/ var(--bg-image-main-curves) top
-            center/var(--bg-gradient-size) no-repeat,
-          /*header2*/ var(--bg-image-main) top center/var(--bg-gradient-size)
-            no-repeat,
-          /*base*/ var(--gray-999);
-        background-blend-mode: /*noise*/
-          overlay,
-          /*footer*/ var(--bg-blend-mode),
-          /*header1*/ var(--bg-svg-blend-mode),
-          /*header2*/ normal,
-          /*base*/ normal;
-      }
-      @media (forced-colors: active) {
-        /* Deactivate custom backgrounds for high contrast users. */
-        .backgrounds {
-          background: none;
-          background-blend-mode: none;
-          --bg-gradient-size: none;
-        }
-      }
-    </style>
-    <!-- Tilt auto-hospedado (antes unpkg.com): sin conexión externa y
-         con defer para no competir con el parseo del HTML; el efecto
-         tilt no es crítico para la primera pintura. -->
-    <script is:inline defer src="/js/vanilla-tilt.min.js"></script>
+      </style>
+    </noscript>
+  </head>
+  <body class="antialiased" data-home={base === "/" ? "true" : "false"}>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+    >
+      {dict.a11y.skip}
+    </a>
+    <audio
+      data-bg-music
+      src="/audio/inspiring-piano.mp3"
+      loop
+      preload="none"
+      class="hidden"
+      transition:persist
+    ></audio>
+    <ArcaneBackground />
+    <SiteHeader lang={lang} labels={dict.header} nav={nav} quotes={dict.eggs.logo} otherHref={otherHref} />
+    <main id="main" tabindex="-1" class="relative outline-none">
+      <slot />
+    </main>
+    <SiteFooter lang={lang} labels={dict.footer} nav={nav} />
+    <EasterEggs />
+    <MagicCursor />
+    <WorldTeleport places={dict.places} label={dict.teleport.to} />
+    <script>
+      import "../scripts/site";
+    </script>
     {withMermaid && <Mermaid />}
   </body>
 </html>

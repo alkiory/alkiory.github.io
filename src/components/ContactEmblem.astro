@@ -1,0 +1,118 @@
+---
+import MagicCircle from "./MagicCircle.astro";
+import Reveal from "./Reveal.astro";
+
+interface Props {
+  alt: string;
+  label: string;
+}
+
+const { alt, label } = Astro.props as Props;
+
+const cracks = [
+  "M100 98 L74 62 L78 24 M74 62 L46 54",
+  "M100 104 L134 138 L130 182 M134 138 L164 152",
+  "M100 100 L102 48 L132 16",
+];
+
+const shards = Array.from({ length: 16 }, (_, i) => {
+  const angle = (i / 16) * Math.PI * 2 + (i % 3) * 0.12;
+  const start = 26 + (i % 3) * 16;
+  const distance = start + 54 + (i % 4) * 14;
+  return {
+    sx: Math.round(Math.cos(angle) * start),
+    sy: Math.round(Math.sin(angle) * start),
+    dx: Math.round(Math.cos(angle) * distance),
+    dy: Math.round(Math.sin(angle) * distance),
+    rot: (i * 47) % 360,
+    size: 8 + (i % 4) * 4,
+    delay: (i % 4) * 18,
+    tone: i % 3,
+  };
+});
+---
+
+<Reveal delay={200} class="relative mx-auto aspect-square w-full max-w-sm">
+  <MagicCircle class="absolute inset-0 h-full w-full text-accent/40" />
+  <div class="animate-float absolute inset-[16%] rounded-full border border-primary/30">
+    <button type="button" class="contact-emblem" data-emblem aria-label={label}>
+      <span class="emblem-core">
+        <img
+          src="/images/alkiory-emblem.webp"
+          alt={alt}
+          class="theme-night absolute inset-0 h-full w-full object-cover"
+          loading="lazy"
+        />
+        <img
+          src="/images/alkiory-emblem-day.webp"
+          alt={alt}
+          class="theme-day absolute inset-0 h-full w-full object-cover"
+          loading="lazy"
+          decoding="async"
+        />
+        <svg class="emblem-cracks" viewBox="0 0 200 200" aria-hidden="true">
+          {cracks.map((path) => (
+            <path class="emblem-crack" d={path} />
+          ))}
+        </svg>
+      </span>
+      <span class="emblem-shards" aria-hidden="true">
+        {shards.map((shard) => (
+          <span
+            class="emblem-shard"
+            data-tone={shard.tone}
+            style={`--sx:${shard.sx}px;--sy:${shard.sy}px;--dx:${shard.dx}px;--dy:${shard.dy}px;--rot:${shard.rot}deg;--delay:${shard.delay}ms;--size:${shard.size}px`}
+          />
+        ))}
+      </span>
+    </button>
+  </div>
+</Reveal>
+
+<script>
+  // The router keeps this module alive, so bind the emblem of every visit.
+  const setup = () => {
+    const emblem = document.querySelector<HTMLElement>("[data-emblem]");
+    if (!emblem || emblem.dataset.bound === "true") return;
+    emblem.dataset.bound = "true";
+
+    const cracks = Array.from(
+      emblem.querySelectorAll<SVGPathElement>(".emblem-crack"),
+    );
+    let stage = 0;
+    let busy = false;
+
+    const sound = () => {
+      document.dispatchEvent(
+        new CustomEvent("alkiory:sound", { detail: "whoosh" }),
+      );
+    };
+
+    emblem.addEventListener("click", () => {
+      if (busy || stage >= cracks.length) return;
+
+      stage += 1;
+      cracks[stage - 1]?.classList.add("is-visible");
+      sound();
+
+      if (stage < cracks.length) return;
+
+      busy = true;
+      window.setTimeout(() => {
+        emblem.classList.add("is-shattering");
+      }, 280);
+      window.setTimeout(() => {
+        emblem.classList.remove("is-shattering");
+        emblem.classList.add("is-reforming");
+        for (const crack of cracks) crack.classList.remove("is-visible");
+      }, 1160);
+      window.setTimeout(() => {
+        emblem.classList.remove("is-reforming");
+        stage = 0;
+        busy = false;
+      }, 1860);
+    });
+  };
+
+  document.addEventListener("astro:page-load", setup);
+</script>

@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import NotFound from "../../components/NotFound.astro";
+import { getDictionary } from "../../lib/content";
+
+const dict = getDictionary("es");
+---
+
+<BaseLayout
+  lang="es"
+  title={`${dict.notFound.metaTitle} — Alkiory`}
+  description={dict.notFound.description}
+  noindex
+>
+  <NotFound lang="es" />
+</BaseLayout>

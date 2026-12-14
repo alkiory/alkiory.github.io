@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import HumanText from './HumanText.astro'
+import RuneCard from './RuneCard.astro'
+import { slugFromId } from '../lib/routes-names'
+import type { Locale } from '../lib/i18n'
+
+interface Props {
+  project: CollectionEntry<'work'>
+  lang: Locale
+  heading?: 'h2' | 'h3'
+}
+
+const { project, lang, heading = 'h3' } = Astro.props as Props
+const slug = slugFromId(project.id)
+---
+
+<RuneCard variant="shine" class="group h-full">
+  <a href={`/${lang}/portfolio/${slug}/`} class="flex h-full flex-col gap-4 p-7">
+    <HumanText as={heading} text={project.data.title} class="font-serif text-2xl text-foreground" />
+    <p class="flex-1 leading-relaxed text-muted-foreground">{project.data.description}</p>
+    <p class="text-sm text-muted-foreground">{project.data.tags.join(', ')}</p>
+  </a>
+</RuneCard>

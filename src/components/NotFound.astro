@@ -1,0 +1,30 @@
+---
+import MagicCircle from './MagicCircle.astro'
+import SectionHeading from './SectionHeading.astro'
+import { getDictionary } from '../lib/content'
+import { localePath, type Locale } from '../lib/i18n'
+
+interface Props {
+  lang: Locale
+}
+
+const { lang } = Astro.props as Props
+const dict = getDictionary(lang)
+---
+
+<section class="mx-auto flex min-h-svh max-w-3xl flex-col items-center justify-center gap-10 px-5 py-40 text-center">
+  <MagicCircle class="size-40 text-primary/40 md:size-56" />
+  <SectionHeading
+    as="h1"
+    eyebrow={dict.notFound.eyebrow}
+    title={dict.notFound.title}
+    description={dict.notFound.description}
+    class="items-center text-center"
+  />
+  <a
+    href={localePath(lang, '/')}
+    class="inline-flex items-center rounded-full bg-primary px-6 py-3 font-serif text-sm font-semibold uppercase tracking-[0.24em] text-primary-foreground transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_32px_-4px_var(--primary)]"
+  >
+    {dict.notFound.home}
+  </a>
+</section>

@@ -1,0 +1,50 @@
+---
+import { GLYPHS } from '../lib/glyphs'
+import { cn } from '../lib/utils'
+
+const { class: className } = Astro.props as { class?: string }
+
+const RING_TEXT = 'ignislumenaquaventusterrasanctus'.split('')
+
+function polygon(points: number, radius: number, offset = -90) {
+  return Array.from({ length: points }, (_, i) => {
+    const a = ((offset + (360 / points) * i) * Math.PI) / 180
+    return `${(200 + radius * Math.cos(a)).toFixed(2)},${(200 + radius * Math.sin(a)).toFixed(2)}`
+  }).join(' ')
+}
+
+const hexPoints = Array.from({ length: 6 }, (_, i) => {
+  const a = ((-90 + 60 * i) * Math.PI) / 180
+  return { cx: 200 + 160 * Math.cos(a), cy: 200 + 160 * Math.sin(a) }
+})
+---
+
+<svg
+  viewBox="0 0 400 400"
+  class={cn('overflow-visible', className)}
+  fill="none"
+  stroke="currentColor"
+  aria-hidden="true"
+>
+  <g class="origin-center animate-[spin_120s_linear_infinite]">
+    <circle cx="200" cy="200" r="196" stroke-width="1" />
+    <circle cx="200" cy="200" r="186" stroke-width="0.6" stroke-dasharray="2 6" />
+    {RING_TEXT.map((char, i) => (
+      <g transform={`rotate(${(360 / RING_TEXT.length) * i} 200 200) translate(190 0)`}>
+        <path d={GLYPHS[char]} transform="translate(0 4) scale(0.55)" stroke-width="1.6" stroke-linecap="round" />
+      </g>
+    ))}
+    <circle cx="200" cy="200" r="166" stroke-width="0.8" />
+  </g>
+  <g class="origin-center animate-[spin_80s_linear_infinite_reverse]">
+    <polygon points={polygon(3, 160)} stroke-width="0.8" />
+    <polygon points={polygon(3, 160, 90)} stroke-width="0.8" />
+    <circle cx="200" cy="200" r="80" stroke-width="0.8" />
+    <polygon points={polygon(6, 80)} stroke-width="0.6" />
+    {hexPoints.map((c) => <circle cx={c.cx} cy={c.cy} r="8" stroke-width="0.8" />)}
+  </g>
+  <g class="origin-center animate-[spin_40s_linear_infinite]">
+    <circle cx="200" cy="200" r="40" stroke-width="0.6" stroke-dasharray="4 4" />
+    <polygon points={polygon(4, 40, -45)} stroke-width="0.6" />
+  </g>
+</svg>

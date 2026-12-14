@@ -11,7 +11,7 @@ tags:
   - Firebase
 ---
 
-#### 🧠 Project Overview
+## Why I built it
 
 Goal: a small real-time chat that proves you can ship a
 production-shaped web application in a single sitting using
@@ -27,23 +27,23 @@ backend. The intended outcome was *not* feature depth; it was
 to internalize the deploy loop and the auth flow so that the
 next project could start a step further along.
 
-Current features:
+### What it does
 
 - Google sign-in via Firebase Authentication — one click, no
-  password stored anywhere, no email verification flow.
+ password stored anywhere, no email verification flow.
 - Per-user message timeline persisted to the Firebase Realtime
-  Database, with optimistic insert in the UI so the user sees
-  their own message appear before the round-trip completes.
+ Database, with optimistic insert in the UI so the user sees
+ their own message appear before the round-trip completes.
 - Live message sync across open tabs and devices — every new
-  message in the database is pushed down to every connected
-  client in the same room.
+ message in the database is pushed down to every connected
+ client in the same room.
 - Lightweight UI: a Google avatar + display name per message,
-  a single text field at the bottom, and a scrollable list that
-  reflows as new entries arrive.
+ a single text field at the bottom, and a scrollable list that
+ reflows as new entries arrive.
 - Public demo hosted at `chat-react-c9d77.web.app` via Firebase
-  Hosting, with HTTPS and a global CDN provided out of the box.
+ Hosting, with HTTPS and a global CDN provided out of the box.
 
-#### 🏗️ Architecture: React Frontend + Firebase Backend
+## Architecture: React Frontend + Firebase Backend
 
 The app is intentionally two-sided: the React client owns the
 view layer, the Firebase SDKs own identity, persistence and live
@@ -67,51 +67,51 @@ graph LR
 This shape lets us:
 
 - Drop the entire backend by deleting one `firebaseConfig`
-  object and re-pointing it at another project — there is no
-  server to redeploy.
+ object and re-pointing it at another project — there is no
+ server to redeploy.
 - Add a second room by introducing a `roomId` parameter and a
-  second `<ListComponent />` — the auth + database plumbing does
-  not change.
+ second `<ListComponent />` — the auth + database plumbing does
+ not change.
 - Recover the exact deployed asset with `firebase serve` or by
-  re-deploying from the same source — Hosting builds a hashed
-  asset bundle and serves it from a CDN by path.
+ re-deploying from the same source — Hosting builds a hashed
+ asset bundle and serves it from a CDN by path.
 
-#### 🧰 Technologies Used
+## The stack, piece by piece
 
-⚛️ Frontend (React)
+### Frontend (React)
 
 - **React** as the view layer — functional and class components
-  mixed, with state managed locally per component.
+ mixed, with state managed locally per component.
 - **Firebase Web SDK (`firebase/app`, `firebase/auth`,
-  `firebase/database`)** initialized once at app startup from a
-  `firebaseConfig` object.
+ `firebase/database`)** initialized once at app startup from a
+ `firebaseConfig` object.
 - **Realtime Database listeners** (`onValue`) wired into the
-  message list component so the UI subscribes to updates
-  instead of polling.
+ message list component so the UI subscribes to updates
+ instead of polling.
 - A thin **CSS** layer (no framework era-appropriate) for
-  spacing, the input bar and the avatar bubble.
+ spacing, the input bar and the avatar bubble.
 
-☁️ Backend (Firebase, fully managed)
+### Backend (Firebase, fully managed)
 
 - **Firebase Authentication** with the **Google** sign-in
-  provider — no passwords stored, one-click login.
+ provider — no passwords stored, one-click login.
 - **Firebase Realtime Database** as the message store — JSON
-  tree, fan-out on write, perfectly suited to a live chat.
+ tree, fan-out on write, perfectly suited to a live chat.
 - **Firebase Hosting** for the static React bundle, with HTTPS
-  and a global CDN; deploy is a single
-  `firebase deploy --only hosting` command.
+ and a global CDN; deploy is a single
+ `firebase deploy --only hosting` command.
 
-🛠️ Tooling
+ Tooling
 
 - **Create React App** as the build tool — `npm start`,
-  `npm run build`, ready to drop into the `public/` folder of
-  Hosting.
+ `npm run build`, ready to drop into the `public/` folder of
+ Hosting.
 - **firebase-tools** as the CLI for `firebase init`,
-  `firebase deploy` and `firebase serve`.
+ `firebase deploy` and `firebase serve`.
 
-#### 🔐 Key Technical Decisions
+## Decisions that shaped the build
 
-✅ 1. Google Sign-In as the only auth path
+### Google Sign-In as the only auth path
 
 The whole point of this project was to remove the parts of
 "building a chat" that are not the chat: password storage,
@@ -120,7 +120,7 @@ the Google provider collapses all of that into one button and
 comes back with a display name and avatar URL that the UI can
 consume directly.
 
-✅ 2. Realtime Database instead of Firestore
+### Realtime Database instead of Firestore
 
 In late 2019 the Realtime Database was the lowest-friction
 choice for a one-file demo: JSON-shaped, no schema, no
@@ -131,7 +131,7 @@ document-shaped security rules) was acceptable for a demo and
 would only matter once the data model outgrew the chat use
 case.
 
-✅ 3. Firebase Hosting over a custom CDN
+### Firebase Hosting over a custom CDN
 
 Firebase Hosting gave us HTTPS, a custom domain hookup, a
 predictable deploy loop and preview channels on the same
@@ -140,24 +140,24 @@ For a project this small, the operations cost of any other
 hosting choice would have dwarfed the time saved writing the
 code.
 
-#### 📈 Current Outcome
+## Where it stands today
 
-✔️ The public demo was live at <https://chat-react-c9d77.web.app>,
+ The public demo was live at <https://chat-react-c9d77.web.app>,
 served from Firebase Hosting with HTTPS. *(The demo channel is
 currently offline — the Firebase project expired. The repo readme
 has the setup steps to run it locally.)*
 
-✔️ Google sign-in working end-to-end — anyone can open the URL
+ Google sign-in working end-to-end — anyone can open the URL
 and start sending messages within one click.
 
-✔️ Live message sync verified across two browser tabs and
+ Live message sync verified across two browser tabs and
 across two devices: a message sent in one place appears in the
 other within the round-trip of the WebSocket push.
 
-✔️ Source open for anyone to fork as a starting point — the
+ Source open for anyone to fork as a starting point — the
 readme points at the repo and the live demo in three lines.
 
-#### 📎 Conclusion
+## What I'd keep, what I'd change
 
 This is the smallest "chat you can ship in a sitting" that
 still looks like a real product: real auth, real persistence,
@@ -175,11 +175,11 @@ from a known-good baseline.
 
 Want to read the source or run your own version?
 
-- 🔗 [Repository](https://github.com/SergioCampbell/ReactChat)
+- [Repository](https://github.com/SergioCampbell/ReactChat)
 
-##### 🧠 Spinning up your own real-time app?
+### Spinning up your own real-time app?
 
 If you are building something on top of Firebase Auth +
 Realtime Database and want to talk through the data-shape
 trade-offs or the hosting preview workflow, feel free to reach
-out 🚀
+out

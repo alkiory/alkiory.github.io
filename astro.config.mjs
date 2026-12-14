@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
+import { headingIds } from './src/plugins/heading-ids.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -27,6 +28,14 @@ export default defineConfig({
   // Las colecciones (blog, work) se declaran en
   // `src/content.config.ts` con el Content Layer API (loaders).
   // En Astro 6 ya no se usa la opción `collections` en astro.config.
+
+  // Astro no agrega `id` a los encabezados Markdown, y el índice de
+  // la bitácora necesita anclas profundas. El plugin usa el mismo
+  // slugger que `src/lib/toc.ts`, así que los enlaces del rail y los
+  // `id` renderizados siempre coinciden.
+  markdown: {
+    rehypePlugins: [headingIds],
+  },
 
   integrations: [
     sitemap({

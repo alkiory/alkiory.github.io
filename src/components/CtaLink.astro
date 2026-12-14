@@ -1,0 +1,12 @@
+---
+import ArrowCTAButton from '@astroanimate/core/ArrowCTAButton'
+
+interface Props {
+  href: string
+  label: string
+}
+
+const { href, label } = Astro.props as Props
+---
+
+<ArrowCTAButton as="a" href={href} label={label} class="cta-link" />

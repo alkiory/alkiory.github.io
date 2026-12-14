@@ -1,0 +1,170 @@
+---
+import Icon from './Icon.astro'
+import HumanText from './HumanText.astro'
+import Sigil from './Sigil.astro'
+import SoundToggle from './SoundToggle.astro'
+import type { Dictionary } from '../lib/content'
+import { localePath, stripLocale, type Locale } from '../lib/i18n'
+
+type NavItem = { href: string; label: string }
+
+interface Props {
+  lang: Locale
+  labels: Dictionary['header']
+  nav: NavItem[]
+  quotes: string[]
+  otherHref: string
+}
+
+const { lang, labels, nav, quotes, otherHref } = Astro.props as Props
+const current = stripLocale(Astro.url.pathname)
+const other: Locale = lang === 'en' ? 'es' : 'en'
+---
+
+<header data-site-header class="site-header fixed inset-x-0 top-0 z-50 transition-colors duration-500">
+  <div class="mx-auto flex h-18 max-w-6xl items-center justify-between gap-6 px-5 md:px-8">
+    <div class="relative">
+      <a
+        href={localePath(lang, '/')}
+        class="group flex min-h-11 items-center gap-3"
+        aria-label={labels.homeAria}
+        data-logo-link
+        data-logo-quotes={JSON.stringify(quotes)}
+      >
+        <span class="inline-block" data-logo-sigil>
+          <Sigil class="size-10 transition-transform duration-700 group-hover:rotate-[120deg]" />
+        </span>
+        <HumanText
+          text="ALKIORY"
+          scrambleOnHover
+          class="font-serif text-lg font-semibold tracking-[0.32em] text-foreground"
+        />
+      </a>
+      <span
+        data-logo-message
+        role="status"
+        aria-live="polite"
+        class="pointer-events-none absolute left-0 top-full mt-3 w-max max-w-xs rounded-lg border border-primary/30 bg-card/95 px-4 py-2 font-serif text-base italic leading-snug text-foreground opacity-0 shadow-lg backdrop-blur transition-opacity duration-300"
+      ></span>
+    </div>
+
+    <nav aria-label={labels.mainNav} class="hidden lg:block">
+      <ul class="flex items-center gap-6 lg:gap-8">
+        {nav.map((item) => {
+          const active = item.href === '/' ? current === '/' : current.startsWith(item.href)
+          return (
+            <li>
+              <a
+                href={localePath(lang, item.href)}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'nav-link relative inline-flex min-h-11 items-center whitespace-nowrap font-serif text-sm uppercase tracking-[0.28em] transition-colors',
+                  active ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
+                ]}
+              >
+                <HumanText text={item.label} scrambleOnHover />
+              </a>
+            </li>
+          )
+        })}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        data-theme-toggle
+        data-day={labels.themeDay}
+        data-night={labels.themeNight}
+        aria-pressed="false"
+        aria-label={labels.themeDay}
+        class="hidden min-h-11 min-w-11 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-primary hover:text-primary lg:inline-flex"
+      >
+        <span data-theme-icon="sun"><Icon name="sun" class="size-4" /></span>
+        <span data-theme-icon="moon"><Icon name="moon" class="size-4" /></span>
+      </button>
+      <div class="hidden lg:block">
+        <SoundToggle
+          variant="icon"
+          label={labels.music}
+          play={labels.musicPlay}
+          mute={labels.musicMute}
+        />
+      </div>
+      <a
+        href={otherHref}
+        hreflang={other}
+        lang={other}
+        data-lang-switch={other}
+        aria-label={`${labels.switchTo} ${other === 'en' ? 'English' : 'Español'}`}
+        class="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full border border-border px-3 font-serif text-sm uppercase tracking-[0.2em] text-muted-foreground transition-[color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-primary hover:text-primary"
+      >
+        {other}
+      </a>
+      <button
+        type="button"
+        data-tongue-toggle
+        aria-pressed="false"
+        aria-label={labels.tongueOn}
+        class="flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full border border-border px-3 font-serif text-sm uppercase tracking-[0.2em] text-muted-foreground transition-[color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-primary hover:text-primary"
+      >
+        <Icon name="languages" class="size-4" />
+        <span
+          class="hidden xl:inline"
+          data-tongue-label
+          data-on={labels.tongueOff}
+          data-off={labels.tongueOn}>{labels.tongueOn}</span
+        >
+      </button>
+      <button
+        type="button"
+        class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full p-2 text-foreground lg:hidden"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label={labels.openMenu}
+        data-open-label={labels.openMenu}
+        data-close-label={labels.closeMenu}
+      >
+        <span data-menu-open><Icon name="menu" class="size-5" /></span>
+        <span data-menu-close class="hidden"><Icon name="x" class="size-5" /></span>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-nav" aria-label={labels.mobileNav} class="hidden border-t border-border lg:hidden" data-mobile-nav>
+    <ul class="flex flex-col px-5 py-4">
+      {nav.map((item) => (
+        <li>
+          <a
+            href={localePath(lang, item.href)}
+            class="block whitespace-nowrap py-3 font-serif text-sm uppercase tracking-[0.28em] text-foreground transition-transform hover:translate-x-1"
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+      <li class="mt-2 border-t border-border pt-2">
+        <button
+          type="button"
+          data-theme-toggle
+          data-day={labels.themeDay}
+          data-night={labels.themeNight}
+          aria-pressed="false"
+          aria-label={labels.themeDay}
+          class="flex w-full items-center gap-3 py-3 font-serif text-sm uppercase tracking-[0.28em] text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <span data-theme-icon="sun"><Icon name="sun" class="size-4" /></span>
+          <span data-theme-icon="moon"><Icon name="moon" class="size-4" /></span>
+          <span data-theme-label>{labels.themeDay}</span>
+        </button>
+        <SoundToggle
+          variant="row"
+          label={labels.music}
+          play={labels.musicPlay}
+          mute={labels.musicMute}
+        />
+      </li>
+    </ul>
+  </nav>
+</header>

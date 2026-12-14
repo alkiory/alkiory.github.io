@@ -1,7 +1,7 @@
 ---
 title: "Debugging como un Pro: Overrides de Contenido y Headers en DevTools"
 publishDate: 2025-09-10 00:00:00
-img: https://i.postimg.cc/Y9p6wsFT/unnamed.png
+img: ""
 img_alt: Ejemplo de Overrides en Chrome DevTools
 description: Aprende a usar Content & Headers Overrides en Chrome DevTools para acelerar debugging, simular escenarios y probar fixes sin tocar el backend.
 tags:
@@ -10,12 +10,9 @@ tags:
 - frontend
 - productividad
 ---
-
 ## Depurar como un profesional: Anulaciones de contenido y encabezados en DevTools
 
-Cuando pensamos en la depuración, la mayoría de los desarrolladores se imaginan `console.log()` o puntos de interrupción. Pero hay una técnica menos conocida y muy poderosa: las **Anulaciones (Overrides) de contenido y encabezados en DevTools**.
-
----
+Antes reiniciaba el backend cada vez que necesitaba una respuesta fallida. Ahora anulo el archivo o el encabezado en DevTools, recargo y sigo trabajando. Es el cambio más chico que hizo agradable la depuración.
 
 ## ¿Qué es?
 
@@ -28,8 +25,6 @@ Chrome DevTools te permite:
 * Deshabilitar la caché automáticamente cuando las anulaciones están activas.
 
 Piénsalo como una *sandbox* basada en el navegador.
-
----
 
 ## ¿Cómo funciona?
 
@@ -53,8 +48,6 @@ Una vez configurado, puedes comenzar a anular el contenido.
 **Consejo profesional**: Los cambios que realices se guardan automáticamente y persistirán mientras DevTools esté abierto. Los archivos anulados tendrán un icono de punto morado junto a ellos en los paneles **Network** y **Sources**.
 Para realizar un seguimiento de todos tus cambios locales, abre el panel **Changes** presionando `Ctrl+Shift+P` (Windows/Linux) o `Cmd+Shift+P` (Mac) y escribiendo "Show Changes".
 
----
-
 ## Casos de uso prácticos
 
 * **Probar soluciones sin tocar el *backend***: Por ejemplo, aplicar un parche a un error de JS en producción localmente antes de implementarlo.
@@ -65,23 +58,17 @@ Para realizar un seguimiento de todos tus cambios locales, abre el panel **Chang
 * **Validación más rápida en entornos complejos**: En empresas con procesos de *deployment* largos, las anulaciones aceleran las verificaciones locales y te permiten probar rápidamente una corrección o característica sin pasar por todo el ciclo de compilación e implementación.
 * **Experimentar con el rendimiento**: Puedes eliminar recursos que bloquean la renderización o probar diferentes estrategias de carga de activos para ver su impacto en la velocidad de la página.
 
----
-
 ## Limitaciones
 
 * Los cambios realizados en el DOM del panel **Elements** no se guardan. Para realizar un cambio persistente, debes editar el archivo directamente en el panel **Sources**.
 * El CSS en línea en HTML no se puede anular desde **Styles**; edítalo desde **Sources** en su lugar.
 * Las anulaciones son locales en tu máquina y perfil del navegador; no afectan a otros usuarios.
 
----
-
-## Conclusión
+## Dónde aterricé
 
 Las **anulaciones en DevTools** convierten tu navegador en un laboratorio de pruebas local. Optimizan el ciclo de *probar-fallar-ajustar*, reducen la dependencia del *backend* y te permiten simular escenarios del mundo real que de otro modo serían difíciles de reproducir.
 
-Más que un simple truco de depuración, es un **impulsor de la productividad y un acelerador del aprendizaje para desarrolladores**.
-
----
+Abro Overrides antes que el gestor de incidencias. Una respuesta simulada en el navegador contesta en un minuto la pregunta de si falla el frontend o la API, y pruebo los caminos feos sin esperar al servidor.
 
 ## Fuentes
 
@@ -89,3 +76,4 @@ Más que un simple truco de depuración, es un **impulsor de la productividad y 
 * [DevTools Tips: Override and mock network responses](https://developer.chrome.com/blog/devtools-tips-34)
 * [Local Overrides in Chrome Dev Tools](https://m.youtube.com/watch?v=PT6xsr_AUQ0&pp=ygUUI3NldGVsZW1lbnRvdmVycmlkZXM%3D)
 * [Override Network Response (zenn.dev)](https://zenn.dev/ikuma/articles/override-network-response) Fuente de las imágenes y parte del contenido de este artículo.
+
