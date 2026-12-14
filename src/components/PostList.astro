@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content'
+import HighlightText from '@astroanimate/core/HighlightText'
 import Reveal from './Reveal.astro'
 import { formatDate } from '../lib/dates'
 import { slugFromId } from '../lib/routes-names'
@@ -30,8 +31,15 @@ const Heading = heading
             {formatDate(post.data.publishDate, lang)}
           </time>
           <div>
-            <Heading class="text-pretty text-[1.4rem] font-semibold leading-snug text-foreground transition-colors group-hover:text-primary">
-              {post.data.title}
+            <Heading class="text-pretty text-[1.4rem] font-semibold leading-snug text-foreground">
+              <HighlightText
+                trigger="hover"
+                color="color-mix(in oklab, var(--primary) 20%, transparent)"
+                padding="0"
+                className="hl-title"
+              >
+                {post.data.title}
+              </HighlightText>
             </Heading>
             <p class="mt-2 max-w-2xl text-pretty leading-relaxed text-muted-foreground">
               {post.data.description}

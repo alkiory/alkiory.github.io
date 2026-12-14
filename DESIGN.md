@@ -82,6 +82,10 @@ turns a rune ring with embers. The effects are CSS-only and live on
 Project cards use `RuneCard variant="shine"`, a gold sweep across the
 face. Skills, education and contact keep the quiet lift.
 
+Blog and work list titles wrap in AstroAnimate's `HighlightText`. The
+whole row is the trigger: on hover or keyboard focus a gold marker
+draws across the title, and the text keeps its parchment colour.
+
 ## Reading surfaces
 
 Blog posts and project write-ups share one template: back link, topic /

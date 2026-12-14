@@ -292,6 +292,12 @@ html {
     opacity 0.2s ease;
 }
 
+/* List titles: the whole row draws the AstroAnimate highlight */
+.group:hover .hl-title,
+.group:focus-visible .hl-title {
+  background-size: 100% 100%;
+}
+
 /* Spell cards: AnimatedCard scale dressed in the grimoire skin */
 .spell-card[data-animated-card] {
   --animated-card-radius: 0.375rem;
