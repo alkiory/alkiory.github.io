@@ -1,6 +1,7 @@
 ---
-title: "Projects that never see the light"
+title: "Projects that never see the light: why I archived them"
 publishDate: 2026-12-12 00:00:00
+translationKey: projects-that-never-see-the-light
 img: ""
 img_alt: "A projects folder with some finished repositories and others marked as paused."
 description: "I have built projects that never went anywhere. It was not a lack of skill: it was a lack of a real need. This is how I changed the way I decide what to build."

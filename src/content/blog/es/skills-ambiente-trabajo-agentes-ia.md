@@ -1,14 +1,15 @@
 ---
-title: "Skills para mejorar mi ambiente de trabajo"
+title: "Skills de agentes de IA para mejorar mi ambiente de trabajo"
 publishDate: 2026-12-09 00:00:00
+translationKey: ai-agent-skills-work-environment
 img: ""
 img_alt: "Carpeta de skills con archivos SKILL.md y referencias organizadas por tema."
-description: "Cómo convertí mis reglas de trabajo en skills reutilizables para agentes de IA: las skills alky-* y user-story-writing que armé, cómo se estructura un SKILL.md y qué cambió en el día a día."
+description: "Cómo convertí mis reglas de trabajo en skills para agentes de IA: las alky-* y user-story-writing que armé, su estructura y lo que cambió en mi día a día."
 tags:
-- AI
-- Agent Skills
-- Developer Experience
-- Documentation
+- inteligencia artificial
+- skills de agentes
+- experiencia de desarrollo
+- documentación
 ---
 
 Un agente de IA no sabe cómo trabajo hasta que se lo explico. Y si se lo explico en cada conversación, pierdo tiempo, olvido matices y recibo respuestas distintas cada vez. Las **skills** resuelven ese problema: convierten mis reglas, mi contexto y mis listas de verificación en instrucciones reutilizables que el agente carga cuando la tarea coincide.

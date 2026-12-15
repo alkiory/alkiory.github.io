@@ -1,9 +1,10 @@
 ---
 title: "From BudgetGenius to MyKinyuu: what changed and why"
 publishDate: 2026-12-11 00:00:00
+translationKey: mykinyuu-from-budgetgenius
 img: ""
 img_alt: "MyKinyuu landing page showing the personal finance dashboard on desktop and mobile."
-description: "BudgetGenius grew into MyKinyuu: a 100% free personal finance app, bilingual, with Finny as an AI assistant, family accounts, scheduled payments, and an Android app."
+description: "BudgetGenius grew into MyKinyuu: a 100% free, bilingual personal finance app with Finny, family accounts, scheduled payments, and an Android app."
 tags:
 - MyKinyuu
 - Product

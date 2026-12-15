@@ -1,14 +1,15 @@
 ---
-title: "Proyectos que no ven la luz"
+title: "Proyectos que no ven la luz: por qué archivé varios"
 publishDate: 2026-12-12 00:00:00
+translationKey: projects-that-never-see-the-light
 img: ""
 img_alt: "Carpeta de proyectos con algunos repositorios terminados y otros marcados como pausados."
-description: "He desarrollado proyectos que nunca llegaron a nada. No fue falta de técnica: fue falta de una necesidad real. Así cambió mi forma de decidir qué construir."
+description: "He desarrollado proyectos que nunca llegaron a nada. No fue falta de técnica: fue falta de una necesidad real. Así cambié mi forma de elegir qué construir."
 tags:
-- Career
-- Side Projects
-- Motivation
-- Engineering Mindset
+- Carrera profesional
+- Proyectos personales
+- Motivación
+- Mentalidad de ingeniería
 ---
 
 Tengo una carpeta mental de proyectos que nunca vieron la luz. Algunos tienen hasta un inicio decente: repositorio, README, una demo que enlacé en el portafolio y luego borré. Otros quedaron solo en notas. No me enorgullece, pero tampoco me avergüenza. Con el tiempo entendí que la mayoría no falló por falta de habilidades. Falló porque no había una necesidad real detrás.

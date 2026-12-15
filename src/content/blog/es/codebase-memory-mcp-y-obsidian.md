@@ -1,14 +1,15 @@
 ---
-title: "Dos memorias: codebase-memory-mcp para el código y Obsidian para la vida"
+title: "codebase-memory-mcp y Obsidian: memoria para código y vida"
 publishDate: 2026-12-13 00:00:00
+translationKey: codebase-memory-mcp-and-obsidian
 img: ""
 img_alt: "Notas enlazadas en Obsidian junto a un grafo de código en un editor."
-description: "Cómo uso codebase-memory-mcp para que el agente recuerde la arquitectura del código y Obsidian para que yo recuerde decisiones, contexto y aprendizajes personales."
+description: "Cómo uso codebase-memory-mcp para que el agente entienda la arquitectura del código y Obsidian para recordar decisiones, contexto y aprendizajes."
 tags:
-- AI
+- inteligencia artificial
 - MCP
 - Obsidian
-- Knowledge Management
+- gestión del conocimiento
 ---
 
 Un modelo de IA pierde la memoria entre conversaciones. Cada vez que abro un chat nuevo, vuelve a preguntar lo mismo: dónde está tal función, por qué se tomó tal decisión, qué proyecto estaba en pausa. Resolver eso no es un problema de inteligencia. Es un problema de memoria.

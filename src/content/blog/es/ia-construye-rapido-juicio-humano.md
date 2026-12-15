@@ -1,14 +1,15 @@
 ---
 title: "La IA construye rápido; el juicio sigue siendo humano"
 publishDate: 2026-12-10 00:00:00
+translationKey: ai-builds-fast-judgment-stays-human
 img: ""
 img_alt: "Persona frente a una pantalla con varios agentes de IA trabajando en paralelo."
-description: "La IA ya resuelve tareas enteras más rápido que muchos humanos. La pregunta útil no es si construye mejor, sino qué pasa con el criterio, el aprendizaje y la responsabilidad cuando le delego el control."
+description: "La IA ya resuelve tareas enteras más rápido que muchos humanos. Qué pasa con el criterio, el aprendizaje y la responsabilidad cuando le delego el control."
 tags:
-- AI
-- Future of Work
-- Engineering Mindset
-- Opinion
+- inteligencia artificial
+- futuro del trabajo
+- mentalidad de ingeniería
+- opinión
 ---
 
 Hay una conversación que se repite en todas partes. Un modelo escribe una función en segundos, arma una interfaz completa, corrige un test que a mí me llevó una tarde. Alguien dice que "ya construye mejor que un humano". Otra persona responde: "depende". Las dos tienen razón a medias.

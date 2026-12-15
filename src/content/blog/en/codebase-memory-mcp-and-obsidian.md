@@ -1,9 +1,10 @@
 ---
-title: "Two memories: codebase-memory-mcp for code and Obsidian for life"
+title: "codebase-memory-mcp and Obsidian: memory for code and life"
 publishDate: 2026-12-13 00:00:00
+translationKey: codebase-memory-mcp-and-obsidian
 img: ""
 img_alt: "Linked notes in Obsidian next to a code graph in an editor."
-description: "How I use codebase-memory-mcp so the agent remembers code architecture, and Obsidian so I remember decisions, context, and personal lessons."
+description: "How I use codebase-memory-mcp so the agent understands code architecture, and Obsidian so I remember decisions, context, and personal lessons."
 tags:
 - AI
 - MCP

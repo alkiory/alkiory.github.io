@@ -1,9 +1,10 @@
 ---
-title: "Skills that improve my work environment"
+title: "AI agent skills that improve my work environment"
 publishDate: 2026-12-09 00:00:00
+translationKey: ai-agent-skills-work-environment
 img: ""
 img_alt: "A skills folder with SKILL.md files and references organized by topic."
-description: "How I turned my working rules into reusable AI agent skills: the alky-* skills and user-story-writing I built, how a SKILL.md is structured, and what changed day to day."
+description: "How I turned my working rules into skills for AI agents: the alky-* and user-story-writing skills I built, how a SKILL.md works, and what changed."
 tags:
 - AI
 - Agent Skills

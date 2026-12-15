@@ -1,14 +1,15 @@
 ---
 title: "Rewash del portafolio: menos librerías, más Astro"
 publishDate: 2026-12-15 00:00:00
+translationKey: portfolio-rewash-astro
 img: ""
 img_alt: "Captura del portafolio alkiory.com con el tema oscuro de grimorio, tipografía dorada y fondo animado."
-description: "Reescribí mi portafolio de arriba a abajo: nuevo diseño de grimorio, contenido más claro y una limpieza de frameworks y librerías para que todo corra sobre Astro."
+description: "Reescribí mi portafolio con un nuevo diseño de grimorio, contenido más claro y una limpieza de frameworks y librerías para que todo corra sobre Astro."
 tags:
 - Astro
-- Portfolio
+- Portafolio
 - Frontend
-- Refactor
+- Refactorización
 ---
 
 Durante meses el portafolio funcionó. Funcionaba tan bien que ya nadie lo miraba con atención: ni yo, ni quien llegaba por primera vez. Este año decidí hacerle un **rewash** completo. No fue solo cambiar colores. Fue revisar qué estaba construyendo, con qué herramientas y para qué.

@@ -1,9 +1,10 @@
 ---
 title: "AI builds fast; judgment is still human"
 publishDate: 2026-12-10 00:00:00
+translationKey: ai-builds-fast-judgment-stays-human
 img: ""
 img_alt: "A person in front of a screen with several AI agents working in parallel."
-description: "AI already solves whole tasks faster than many humans. The useful question is not whether it builds better, but what happens to judgment, learning, and accountability when I hand it control."
+description: "AI already solves whole tasks faster than many humans. This is what happens to judgment, learning, and accountability when I hand it control."
 tags:
 - AI
 - Future of Work

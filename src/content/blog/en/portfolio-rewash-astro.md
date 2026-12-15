@@ -1,6 +1,7 @@
 ---
 title: "Portfolio rewash: fewer libraries, more Astro"
 publishDate: 2026-12-15 00:00:00
+translationKey: portfolio-rewash-astro
 img: ""
 img_alt: "Screenshot of alkiory.com in the dark grimoire theme with gold typography and an animated background."
 description: "I rewrote my portfolio from the ground up: a new grimoire design, clearer content, and a cleanup of frameworks and libraries so everything runs on Astro."

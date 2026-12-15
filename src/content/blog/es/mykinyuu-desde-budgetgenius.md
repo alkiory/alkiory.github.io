@@ -1,14 +1,15 @@
 ---
 title: "De BudgetGenius a MyKinyuu: qué cambió y por qué"
 publishDate: 2026-12-11 00:00:00
+translationKey: mykinyuu-from-budgetgenius
 img: ""
 img_alt: "Landing de MyKinyuu con el dashboard de finanzas personales en escritorio y móvil."
-description: "BudgetGenius creció hasta convertirse en MyKinyuu: una app de finanzas personales 100 % gratis, bilingüe, con Finny como asistente de IA, cuentas familiares, pagos programados y app Android."
+description: "BudgetGenius creció hasta convertirse en MyKinyuu: una app de finanzas gratis, bilingüe, con Finny, cuentas familiares, pagos programados y Android."
 tags:
 - MyKinyuu
-- Product
+- Producto
 - Fintech
-- AI
+- inteligencia artificial
 ---
 
 Hace unos meses escribí sobre [BudgetGenius](https://github.com/alkiory/BudgetGenius), mi primer MVP de finanzas personales. Funcionaba, pero era una versión mínima. El proyecto no se quedó quieto: creció hasta convertirse en **MyKinyuu**. Este artículo cuenta qué cambió, por qué cambió el nombre y qué problemas reales resuelve hoy.

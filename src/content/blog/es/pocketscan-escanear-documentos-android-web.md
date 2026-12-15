@@ -1,14 +1,15 @@
 ---
-title: "PocketScan: escanear documentos en Android y pasarlos al navegador"
+title: "PocketScan: escanear documentos en Android y pasar a la web"
 publishDate: 2026-12-14 00:00:00
+translationKey: pocketscan-documents-mobile-web-relay
 img: ""
 img_alt: "Interfaz de PocketScan con la biblioteca de documentos y las opciones de enviar y recibir."
-description: "PocketScan convierte Android en un escáner con OCR local y usa el navegador como biblioteca. El relay solo guarda cifrado AES-256-GCM durante 15 minutos y lo borra tras una lectura."
+description: "PocketScan escanea documentos en Android con OCR local y los pasa al navegador con un relay cifrado AES-256-GCM que borra el archivo tras una lectura."
 tags:
 - PocketScan
-- Privacy
+- Privacidad
 - PWA
-- Encryption
+- Cifrado
 ---
 
 La mayoría de apps para escanear documentos tienen el mismo precio oculto: tu documento viaja a un servidor que no controlas. Quería algo más simple y más privado: escanear con el teléfono, guardar en el navegador y pasar el archivo de un dispositivo a otro sin que el contenido quede expuesto en el camino. Eso es **PocketScan**.

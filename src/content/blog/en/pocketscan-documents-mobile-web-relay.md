@@ -1,9 +1,10 @@
 ---
-title: "PocketScan: scan documents on Android and move them to the browser"
+title: "PocketScan: scan on Android and move documents to the web"
 publishDate: 2026-12-14 00:00:00
+translationKey: pocketscan-documents-mobile-web-relay
 img: ""
 img_alt: "PocketScan interface showing the document library and the send and receive options."
-description: "PocketScan turns Android into a scanner with on-device OCR and uses the browser as a library. The relay stores only AES-256-GCM ciphertext for 15 minutes and deletes it after one read."
+description: "PocketScan scans documents on Android with on-device OCR and moves them to the browser through an AES-256-GCM relay that deletes files after one read."
 tags:
 - PocketScan
 - Privacy
