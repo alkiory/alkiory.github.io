@@ -105,3 +105,42 @@ const GROUP_ART: Record<(typeof SKILL_GROUPS)[number]['key'], string> = {
     ))}
   </div>
 </section>
+
+<script>
+  const setupSkillCards = () => {
+    const cards = document.querySelectorAll<HTMLElement>('.skill-card');
+    if (!cards.length) return;
+
+    const touch = window.matchMedia('(hover: none)').matches;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!touch || reduceMotion) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.25 },
+    );
+
+    cards.forEach((card) => {
+      if (card.dataset.skillReady === 'true') return;
+      card.dataset.skillReady = 'true';
+      observer.observe(card);
+      card.addEventListener(
+        'pointerdown',
+        () => {
+          card.classList.add('is-active');
+          window.setTimeout(() => card.classList.remove('is-active'), 900);
+        },
+        { passive: true },
+      );
+    });
+  };
+
+  document.addEventListener('astro:page-load', setupSkillCards);
+  setupSkillCards();
+</script>
