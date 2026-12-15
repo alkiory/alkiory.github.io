@@ -365,6 +365,14 @@ html {
   height: 100%;
   filter: drop-shadow(0 0 18px color-mix(in oklab, var(--skill-accent) 35%, transparent));
 }
+@media (max-width: 767px) {
+  .skill-glyph-wrap {
+    top: -1.5rem;
+    right: -1.5rem;
+    width: 5rem;
+    height: 5rem;
+  }
+}
 .skill-card:hover .skill-glyph-wrap {
   opacity: 0.55;
   transform: translateY(-4px) scale(1.04);
