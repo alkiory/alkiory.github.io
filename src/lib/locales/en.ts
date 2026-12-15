@@ -4,7 +4,7 @@ export const en = {
   meta: {
     title: 'Sergio Campbell — Fullstack & Frontend Developer',
     description:
-      'Portfolio of Sergio Campbell (Alkiory), a fullstack and frontend developer in Colombia. I build scalable React, TypeScript and Node.js products and lead teams.',
+      'Portfolio of Sergio Campbell (Alkiory): fullstack and frontend developer available worldwide. I build scalable React, TypeScript and Node.js products.',
   },
   a11y: { skip: 'Skip to content' },
   notFound: {
@@ -128,9 +128,9 @@ export const en = {
     eyebrow: 'The traveler',
     title: 'About Sergio Campbell',
     description:
-      'I\'m Sergio Campbell (Alkiory), a fullstack and frontend developer in Colombia. I build scalable, people-centered web solutions, mostly with React, Angular and TypeScript, and I adopt whatever tool the team needs while keeping performance, accessibility, usability and SEO at the table. I thrive in agile, collaborative teams, design architectures that help people ship their best work, and have led complex platforms with teams of every size, where continuous improvement is a shared effort. This portfolio collects my projects and articles — write to me if you want to collaborate or have an opportunity.',
+      'I\'m Sergio Campbell (Alkiory), a fullstack and frontend developer working worldwide. I build scalable, people-centered web solutions, mostly with React, Angular and TypeScript, and I adopt whatever tool the team needs while keeping performance, accessibility, usability and SEO at the table. I thrive in agile, collaborative teams, design architectures that help people ship their best work, and have led complex platforms with teams of every size, where continuous improvement is a shared effort. This portfolio collects my projects and articles — write to me if you want to collaborate or have an opportunity.',
     facts: [
-      { label: 'Based in', value: 'Colombia · Remote' },
+      { label: 'Work mode', value: 'Remote · Worldwide' },
       { label: 'Main schools', value: 'React · TypeScript · Node.js' },
       { label: 'Currently', value: 'Freelance · available for projects' },
     ],

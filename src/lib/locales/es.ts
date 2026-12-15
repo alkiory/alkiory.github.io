@@ -4,7 +4,7 @@ export const es: typeof en = {
   meta: {
     title: 'Sergio Campbell — Desarrollador Fullstack y Frontend',
     description:
-      'Portafolio de Sergio Campbell (Alkiory), desarrollador fullstack y frontend en Colombia. Creo productos escalables con React, TypeScript y Node.js.',
+      'Portafolio de Sergio Campbell (Alkiory): desarrollador fullstack y frontend disponible en todo el mundo. Productos escalables con React, TypeScript y Node.js.',
   },
   a11y: { skip: 'Saltar al contenido' },
   notFound: {
@@ -128,9 +128,9 @@ export const es: typeof en = {
     eyebrow: 'El viajero',
     title: 'Sobre Sergio Campbell',
     description:
-      'Soy Sergio Campbell (Alkiory), desarrollador fullstack y frontend en Colombia. Construyo soluciones web escalables y centradas en las personas, sobre todo con React, Angular y TypeScript, y adopto la herramienta que el equipo necesite sin perder de vista el rendimiento, la accesibilidad, la usabilidad y el SEO. Disfruto los equipos ágiles y colaborativos, diseño arquitecturas que ayudan a entregar el mejor trabajo y he liderado plataformas complejas con equipos de todos los tamaños, donde la mejora continua es un esfuerzo compartido. Este portafolio reúne proyectos y artículos; escríbeme si quieres colaborar o tienes una oportunidad.',
+      'Soy Sergio Campbell (Alkiory), desarrollador fullstack y frontend disponible en todo el mundo. Construyo soluciones web escalables y centradas en las personas, sobre todo con React, Angular y TypeScript, y adopto la herramienta que el equipo necesite sin perder de vista el rendimiento, la accesibilidad, la usabilidad y el SEO. Disfruto los equipos ágiles y colaborativos, diseño arquitecturas que ayudan a entregar el mejor trabajo y he liderado plataformas complejas con equipos de todos los tamaños, donde la mejora continua es un esfuerzo compartido. Este portafolio reúne proyectos y artículos; escríbeme si quieres colaborar o tienes una oportunidad.',
     facts: [
-      { label: 'Desde', value: 'Colombia · Remoto' },
+      { label: 'Modalidad', value: 'Remoto · Todo el mundo' },
       { label: 'Escuelas principales', value: 'React · TypeScript · Node.js' },
       { label: 'Actualmente', value: 'Freelance · disponible para proyectos' },
     ],

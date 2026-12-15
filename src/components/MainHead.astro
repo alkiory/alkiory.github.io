@@ -68,10 +68,6 @@ const person = {
   description: dict.meta.description,
   url: "https://alkiory.com",
   image: new URL("/images/sergio-moto.webp", site).toString(),
-  address: {
-    "@type": "PostalAddress",
-    addressCountry: "CO",
-  },
   knowsAbout: SKILL_GROUPS.flatMap((group) => group.items),
   alumniOf: [
     {
