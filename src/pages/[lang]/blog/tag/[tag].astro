@@ -38,8 +38,9 @@ const posts = entriesForLang(await getCollection("blog"), lang).filter((post) =>
 
 <BaseLayout
   lang={lang}
-  title={`${dict.blog.taggedWith} ${label} — ${dict.blog.metaTitle} — Alkiory`}
+  title={`${label} — Blog — Alkiory`}
   description={`${dict.blog.taggedWith} ${label}. ${dict.blog.tagIntro}`}
+  noindex
 >
   <section class="mx-auto max-w-4xl px-5 pb-20 pt-40 md:px-8">
     <a

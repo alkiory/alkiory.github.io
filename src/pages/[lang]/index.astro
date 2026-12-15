@@ -8,7 +8,7 @@ import JourneyTeaser from "../../components/JourneyTeaser.astro";
 import Pillars from "../../components/Pillars.astro";
 import PostList from "../../components/PostList.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
-import { getDictionary } from "../../lib/content";
+import { SITE, getDictionary } from "../../lib/content";
 import { entriesForLang } from "../../lib/content-helpers";
 import { LOCALES, localePath, toLocale } from "../../lib/i18n";
 
@@ -21,9 +21,49 @@ const dict = getDictionary(lang);
 
 const posts = entriesForLang(await getCollection("blog"), lang);
 const projects = entriesForLang(await getCollection("work"), lang);
+
+const siteUrl = "https://alkiory.com";
+const homeJsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Alkiory",
+    alternateName: "Sergio Campbell",
+    url: `${siteUrl}/${lang}/`,
+    inLanguage: lang,
+    description: dict.meta.description,
+    author: {
+      "@type": "Person",
+      name: "Sergio Campbell",
+      url: siteUrl,
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    mainEntity: {
+      "@type": "Person",
+      name: "Sergio Campbell",
+      alternateName: "Alkiory",
+      jobTitle: dict.hero.role,
+      description: dict.meta.description,
+      url: siteUrl,
+      sameAs: [SITE.github, SITE.linkedin, "https://twitter.com/alkiory"],
+    },
+  },
+];
 ---
 
-<BaseLayout lang={lang}>
+<BaseLayout
+  lang={lang}
+  title={dict.meta.title}
+  description={dict.meta.description}
+  alternates={[
+    { lang: "es", href: "/es/" },
+    { lang: "en", href: "/en/" },
+  ]}
+  jsonLd={homeJsonLd}
+>
   <Hero hero={dict.hero} lang={lang} />
   <Pillars pillars={dict.pillars} />
   <FeaturedProjects featured={dict.featured} projects={projects} lang={lang} />

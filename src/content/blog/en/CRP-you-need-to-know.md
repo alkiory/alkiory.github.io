@@ -1,9 +1,9 @@
 ---
-title: CRP (Critical Rendering Path) you need to know
+title: "Critical Rendering Path (CRP): what you need to know"
 publishDate: 2024-12-20 00:00:00
 img: ""
 img_alt: Forest with light filtering through the trees, a metaphor for the critical rendering path
-description: CRP that we use every day without always knowing it.
+description: "What the Critical Rendering Path is, how the browser builds the DOM, CSSOM and render tree, and how to reduce render-blocking resources."
 tags:
 - TypeScript
 - JavaScript

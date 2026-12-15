@@ -81,6 +81,11 @@ const jsonLd = [
       alternateName: "Alkiory",
       url: "https://alkiory.com",
     },
+    publisher: {
+      "@type": "Organization",
+      name: "Alkiory",
+      url: "https://alkiory.com",
+    },
     image: blog.data.img
       ? new URL(blog.data.img, Astro.site ?? "https://alkiory.com").toString()
       : undefined,

@@ -2,9 +2,9 @@ import type { Role } from '../content'
 
 export const en = {
   meta: {
-    title: 'Alkiory — Sergio Campbell, Senior Fullstack Developer',
+    title: 'Sergio Campbell — Fullstack & Frontend Developer',
     description:
-      'Portfolio of Sergio Campbell (Alkiory): senior fullstack developer crafting scalable React, TypeScript and Node.js products, leading teams and writing about the craft.',
+      'Portfolio of Sergio Campbell (Alkiory), a fullstack and frontend developer in Colombia. I build scalable React, TypeScript and Node.js products and lead teams.',
   },
   a11y: { skip: 'Skip to content' },
   notFound: {
@@ -39,7 +39,7 @@ export const en = {
   },
   teleport: { to: 'Teleporting to' },
   hero: {
-    role: 'Senior Fullstack Developer',
+    role: 'Senior Fullstack & Frontend Developer',
     first: 'Sergio',
     last: 'Campbell',
     intro:
@@ -88,10 +88,10 @@ export const en = {
   latest: { eyebrow: 'The library', title: 'Latest scrolls', cta: 'All articles' },
   card: { spell: 'Spell', tech: 'Technologies' },
   portfolio: {
-    metaTitle: 'Portfolio',
-    metaDescription: 'Ten projects by Sergio Campbell — desktop, mobile, web, data visualization and self-hosted tooling.',
+    metaTitle: 'Fullstack & frontend development portfolio',
+    metaDescription: 'Eleven projects by Sergio Campbell: fullstack and frontend work across web, mobile, desktop, data visualization and self-hosted tooling.',
     eyebrow: 'The grimoire',
-    title: 'Portfolio',
+    title: 'Fullstack & frontend development portfolio',
     description:
       'Every project is a spell: a problem, a constraint and the incantation that finally worked. Pick one to read the full write-up.',
     back: 'Back to projects',
@@ -103,13 +103,13 @@ export const en = {
       'I built these projects end to end: design, code, deploy and the times I had to start over. If you want the technical detail, open the case.',
   },
   blog: {
-    metaTitle: 'Blog',
+    metaTitle: 'Fullstack & frontend development blog',
     topics: 'Topics',
     taggedWith: 'Notes on',
     tagIntro: 'Every note tagged with this topic, newest first.',
-    metaDescription: 'Essays on architecture, performance, AI-assisted coding, team culture and wellbeing in software.',
+    metaDescription: 'Articles on fullstack and frontend development: React, TypeScript, Node.js, architecture, performance, AI, and team culture.',
     eyebrow: 'The library',
-    title: 'Scrolls & essays',
+    title: 'Scrolls & essays on fullstack development',
     description:
       'Notes on architecture, performance, teams and the humans behind the code — written down so the next traveler finds the road a little easier.',
     back: 'Back to the logbook',
@@ -123,12 +123,12 @@ export const en = {
       'I keep this logbook to sort out what I learn while building software. If a note helped you, write to me and we can keep the conversation going.',
   },
   about: {
-    metaTitle: 'About',
-    metaDescription: 'The chronicle of Sergio Campbell: experience, toolkit, education and certifications.',
+    metaTitle: 'About Sergio Campbell',
+    metaDescription: 'The chronicle of Sergio Campbell: fullstack and frontend experience, toolkit, education and certifications.',
     eyebrow: 'The traveler',
-    title: 'About me',
+    title: 'About Sergio Campbell',
     description:
-      'I\'m Sergio Campbell (Alkiory), a software developer in Colombia. I build scalable, people-centered web solutions, mostly with React, Angular and TypeScript, and I adopt whatever tool the team needs while keeping performance, accessibility, usability and SEO at the table. I thrive in agile, collaborative teams, design architectures that help people ship their best work, and have led complex platforms with teams of every size, where continuous improvement is a shared effort. This portfolio collects my projects and articles — write to me if you want to collaborate or have an opportunity.',
+      'I\'m Sergio Campbell (Alkiory), a fullstack and frontend developer in Colombia. I build scalable, people-centered web solutions, mostly with React, Angular and TypeScript, and I adopt whatever tool the team needs while keeping performance, accessibility, usability and SEO at the table. I thrive in agile, collaborative teams, design architectures that help people ship their best work, and have led complex platforms with teams of every size, where continuous improvement is a shared effort. This portfolio collects my projects and articles — write to me if you want to collaborate or have an opportunity.',
     facts: [
       { label: 'Based in', value: 'Colombia · Remote' },
       { label: 'Main schools', value: 'React · TypeScript · Node.js' },
@@ -157,7 +157,7 @@ export const en = {
     verify: 'Verify certificate',
   },
   contact: {
-    metaTitle: 'Contact',
+    metaTitle: 'Contact Sergio Campbell',
     metaDescription: 'Get in touch with Sergio Campbell for fullstack, frontend leadership or architecture work.',
     eyebrow: "Adventurers' guild",
     title: "Let's build something together",
