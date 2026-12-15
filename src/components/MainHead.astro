@@ -1,5 +1,5 @@
 ---
-import { getDictionary } from "../lib/content";
+import { getDictionary, SKILL_GROUPS } from "../lib/content";
 import { toLocale } from "../lib/i18n";
 
 interface Props {
@@ -32,8 +32,23 @@ const {
 
 const lang = toLocale(rawLang);
 const dict = getDictionary(lang);
-const pageTitle = title ?? dict.meta.title;
-const pageDescription = description ?? dict.meta.description;
+
+// Keep meta titles and descriptions inside the useful SERP range even when
+// legacy frontmatter is longer. Prefer a word or sentence boundary.
+const clampText = (value: string, max: number) => {
+  if (value.length <= max) return value;
+  const slice = value.slice(0, max - 1);
+  const boundary = Math.max(
+    slice.lastIndexOf(" "),
+    slice.lastIndexOf(":"),
+    slice.lastIndexOf("."),
+  );
+  const cut = boundary > max * 0.6 ? slice.slice(0, boundary) : slice;
+  return `${cut.trimEnd()}…`;
+};
+
+const pageTitle = clampText(title ?? dict.meta.title, 60);
+const pageDescription = clampText(description ?? dict.meta.description, 160);
 
 const site = Astro.site ?? new URL("https://alkiory.com");
 const canonicalURL = new URL(Astro.url.pathname, site);
@@ -46,8 +61,24 @@ const person = {
   "@type": "Person",
   name: "Sergio Campbell",
   alternateName: "Alkiory",
-  jobTitle: "Software Engineer",
+  jobTitle:
+    lang === "es"
+      ? "Desarrollador Fullstack y Frontend Senior"
+      : "Senior Fullstack & Frontend Developer",
+  description: dict.meta.description,
   url: "https://alkiory.com",
+  image: new URL("/images/sergio-moto.webp", site).toString(),
+  knowsAbout: SKILL_GROUPS.flatMap((group) => group.items),
+  alumniOf: [
+    {
+      "@type": "CollegeOrUniversity",
+      name: "Universidad Politécnico de la Costa Atlántica",
+    },
+    {
+      "@type": "EducationalOrganization",
+      name: "SENA Colombo Alemán",
+    },
+  ],
   sameAs: [
     "https://github.com/alkiory",
     "https://twitter.com/alkiory",
@@ -94,7 +125,7 @@ const structuredData = [person, ...jsonLd];
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content={type} />
-<meta property="og:site_name" content="Alkiory Dev" />
+<meta property="og:site_name" content="Alkiory — Sergio Campbell" />
 <meta property="og:locale" content={lang === "es" ? "es_ES" : "en_GB"} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={pageTitle} />

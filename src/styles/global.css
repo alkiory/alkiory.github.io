@@ -339,6 +339,181 @@ html {
   opacity: 1;
 }
 
+/* About toolkit: each card carries a glyph for its craft */
+.skill-card {
+  --skill-accent: var(--primary);
+}
+.skill-card--backend,
+.skill-card--devops,
+.skill-card--ai {
+  --skill-accent: var(--accent);
+}
+.skill-glyph-wrap {
+  position: absolute;
+  top: -2rem;
+  right: -2rem;
+  z-index: 1;
+  width: 9rem;
+  height: 9rem;
+  color: var(--skill-accent);
+  opacity: 0.2;
+  pointer-events: none;
+  transition: opacity 0.5s ease, transform 0.6s ease;
+}
+.skill-glyph {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 18px color-mix(in oklab, var(--skill-accent) 35%, transparent));
+}
+@media (max-width: 767px) {
+  .skill-glyph-wrap {
+    top: -1.5rem;
+    right: -1.5rem;
+    width: 5rem;
+    height: 5rem;
+  }
+}
+.skill-card:hover .skill-glyph-wrap {
+  opacity: 0.55;
+  transform: translateY(-4px) scale(1.04);
+}
+.skill-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    color-mix(in oklab, var(--skill-accent) 9%, transparent) 50%,
+    transparent 100%
+  );
+  opacity: 0;
+  transform: translateY(-100%);
+}
+.skill-card:hover::after {
+  opacity: 1;
+}
+.glyph-check {
+  stroke-dasharray: 20;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skill-card:hover::after,
+  .skill-card.is-visible::after {
+    animation: skill-scan 2.6s ease-in-out infinite;
+  }
+  .skill-card:hover .glyph-pulse,
+  .skill-card.is-visible .glyph-pulse {
+    animation: skill-pulse 2.2s ease-in-out infinite;
+  }
+  .skill-card:hover .glyph-flow,
+  .skill-card.is-visible .glyph-flow {
+    stroke-dasharray: 4 7;
+    animation: skill-flow 1.4s linear infinite;
+  }
+  .skill-card:hover .glyph-spin,
+  .skill-card.is-visible .glyph-spin {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: skill-spin 14s linear infinite;
+  }
+  .skill-card:hover .glyph-blink,
+  .skill-card.is-visible .glyph-blink {
+    animation: skill-blink 1.1s steps(1) infinite;
+  }
+  .skill-card:hover .glyph-nudge,
+  .skill-card.is-visible .glyph-nudge {
+    animation: skill-nudge 2.4s ease-in-out infinite;
+  }
+  .skill-card:hover .glyph-nudge--right,
+  .skill-card.is-visible .glyph-nudge--right {
+    animation-direction: reverse;
+  }
+  .skill-card:hover .glyph-check,
+  .skill-card.is-visible .glyph-check {
+    animation: skill-check 1.8s ease-in-out infinite;
+  }
+}
+@keyframes skill-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes skill-flow {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+@keyframes skill-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes skill-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes skill-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-2px);
+  }
+}
+@keyframes skill-check {
+  0%,
+  20% {
+    stroke-dashoffset: 20;
+  }
+  60%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes skill-scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill-card:hover .skill-glyph-wrap {
+    transform: none;
+  }
+}
+@media (hover: none) {
+  .skill-glyph-wrap {
+    opacity: 0.38;
+  }
+  .skill-card:hover .skill-glyph-wrap {
+    transform: none;
+  }
+  .skill-card.is-visible .skill-glyph-wrap {
+    opacity: 0.55;
+  }
+  .skill-card.is-active .skill-glyph-wrap {
+    opacity: 0.78;
+  }
+  .skill-card.is-visible::after {
+    opacity: 0.7;
+  }
+}
+
 /* Cards: scale in place on hover */
 .rune-card--scale:hover {
   transform: scale(1.02);

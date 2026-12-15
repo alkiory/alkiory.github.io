@@ -39,6 +39,10 @@ export default defineConfig({
 
   integrations: [
     sitemap({
+      // Tag pages are navigational and often thin; keep them out of the
+      // sitemap. The root URL is a redirect to /en/.
+      filter: (page) =>
+        page !== 'https://alkiory.com/' && !page.includes('/blog/tag/'),
       i18n: {
         defaultLocale: 'en',
         locales: {

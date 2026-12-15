@@ -1,9 +1,9 @@
 ---
-title: CRP (Critical Rendering Path) que necesitas saber
+title: "Ruta Crítica de Renderizado (CRP): lo que necesitas saber"
 publishDate: 2024-12-20 00:00:00
 img: ""
 img_alt: "Bosque con luz filtrada entre los árboles, metáfora del camino crítico de renderizado"
-description: CRP que usamos a diario sin darnos cuenta.
+description: "Qué es la Ruta Crítica de Renderizado, cómo el navegador construye DOM, CSSOM y árbol de render, y cómo reducir recursos que bloquean el render."
 tags:
 - TypeScript
 - JavaScript

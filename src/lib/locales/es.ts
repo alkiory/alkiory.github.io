@@ -2,9 +2,9 @@ import type { en } from './en'
 
 export const es: typeof en = {
   meta: {
-    title: 'Alkiory — Sergio Campbell, Desarrollador Fullstack Senior',
+    title: 'Sergio Campbell — Desarrollador Fullstack y Frontend',
     description:
-      'Portafolio de Sergio Campbell (Alkiory): desarrollador fullstack senior que crea productos escalables con React, TypeScript y Node.js, lidera equipos y escribe sobre el oficio.',
+      'Portafolio de Sergio Campbell (Alkiory): desarrollador fullstack y frontend disponible en todo el mundo. Productos escalables con React, TypeScript y Node.js.',
   },
   a11y: { skip: 'Saltar al contenido' },
   notFound: {
@@ -39,7 +39,7 @@ export const es: typeof en = {
   },
   teleport: { to: 'Teletransportando a' },
   hero: {
-    role: 'Desarrollador Fullstack Senior',
+    role: 'Desarrollador Fullstack y Frontend Senior',
     first: 'Sergio',
     last: 'Campbell',
     intro:
@@ -88,10 +88,10 @@ export const es: typeof en = {
   latest: { eyebrow: 'La biblioteca', title: 'Últimos pergaminos', cta: 'Todos los artículos' },
   card: { spell: 'Hechizo', tech: 'Tecnologías' },
   portfolio: {
-    metaTitle: 'Portafolio',
-    metaDescription: 'Diez proyectos de Sergio Campbell: escritorio, móvil, web, visualización de datos y herramientas self-hosted.',
+    metaTitle: 'Portafolio de desarrollo fullstack y frontend',
+    metaDescription: 'Once proyectos de Sergio Campbell: trabajo fullstack y frontend en web, móvil, escritorio, visualización de datos y herramientas self-hosted.',
     eyebrow: 'El grimorio',
-    title: 'Portafolio',
+    title: 'Portafolio de desarrollo fullstack y frontend',
     description:
       'Cada proyecto es un hechizo: un problema, una restricción y el conjuro que finalmente funcionó. Elige uno para leer el caso completo.',
     back: 'Volver a proyectos',
@@ -103,13 +103,13 @@ export const es: typeof en = {
       'Los proyectos de esta lista son míos de punta a punta: diseño, código, despliegue y las veces que tuve que volver a empezar. Si quieres ver el detalle técnico, abre la ficha.',
   },
   blog: {
-    metaTitle: 'Blog',
+    metaTitle: 'Blog de desarrollo fullstack y frontend',
     topics: 'Temas',
     taggedWith: 'Notas sobre',
     tagIntro: 'Todas las notas marcadas con este tema, de la más reciente a la más antigua.',
-    metaDescription: 'Ensayos sobre arquitectura, rendimiento, programación asistida por IA, cultura de equipo y bienestar en el software.',
+    metaDescription: 'Artículos sobre desarrollo fullstack y frontend: React, TypeScript, Node.js, arquitectura, rendimiento, IA y cultura de equipo.',
     eyebrow: 'La biblioteca',
-    title: 'Pergaminos y ensayos',
+    title: 'Pergaminos y ensayos de desarrollo fullstack',
     description:
       'Notas sobre arquitectura, rendimiento, equipos y las personas detrás del código, escritas para que el próximo viajero encuentre el camino un poco más fácil.',
     back: 'Volver a la bitácora',
@@ -123,14 +123,14 @@ export const es: typeof en = {
       'Escribo esta bitácora para ordenar lo que aprendo construyendo software. Si una nota te sirvió, escríbeme y seguimos la conversación.',
   },
   about: {
-    metaTitle: 'Sobre mí',
-    metaDescription: 'La crónica de Sergio Campbell: experiencia, herramientas, formación y certificaciones.',
+    metaTitle: 'Sobre Sergio Campbell',
+    metaDescription: 'La crónica de Sergio Campbell: experiencia fullstack y frontend, herramientas, formación y certificaciones.',
     eyebrow: 'El viajero',
-    title: 'Sobre mí',
+    title: 'Sobre Sergio Campbell',
     description:
-      'Soy Sergio Campbell (Alkiory), desarrollador de software en Colombia. Construyo soluciones web escalables y centradas en las personas, sobre todo con React, Angular y TypeScript, y adopto la herramienta que el equipo necesite sin perder de vista el rendimiento, la accesibilidad, la usabilidad y el SEO. Disfruto los equipos ágiles y colaborativos, diseño arquitecturas que ayudan a entregar el mejor trabajo y he liderado plataformas complejas con equipos de todos los tamaños, donde la mejora continua es un esfuerzo compartido. Este portafolio reúne proyectos y artículos; escríbeme si quieres colaborar o tienes una oportunidad.',
+      'Soy Sergio Campbell (Alkiory), desarrollador fullstack y frontend disponible en todo el mundo. Construyo soluciones web escalables y centradas en las personas, sobre todo con React, Angular y TypeScript, y adopto la herramienta que el equipo necesite sin perder de vista el rendimiento, la accesibilidad, la usabilidad y el SEO. Disfruto los equipos ágiles y colaborativos, diseño arquitecturas que ayudan a entregar el mejor trabajo y he liderado plataformas complejas con equipos de todos los tamaños, donde la mejora continua es un esfuerzo compartido. Este portafolio reúne proyectos y artículos; escríbeme si quieres colaborar o tienes una oportunidad.',
     facts: [
-      { label: 'Desde', value: 'Colombia · Remoto' },
+      { label: 'Modalidad', value: 'Remoto · Todo el mundo' },
       { label: 'Escuelas principales', value: 'React · TypeScript · Node.js' },
       { label: 'Actualmente', value: 'Freelance · disponible para proyectos' },
     ],
@@ -139,8 +139,8 @@ export const es: typeof en = {
     turningPoint: 'Punto de inflexión',
     toolkitEyebrow: 'Libro de hechizos',
     toolkitTitle: 'Herramientas',
-    toolkitDescription: 'Las herramientas que uso a diario. El dominio se mide en productos entregados, no en niveles.',
-    groups: { frontend: 'Frontend', backend: 'Backend', testing: 'Testing y QA', devops: 'DevOps y Cloud' },
+    toolkitDescription: 'Las herramientas que uso a diario, incluidas las de IA. El dominio se mide en productos entregados, no en niveles.',
+    groups: { frontend: 'Frontend', backend: 'Backend', testing: 'Testing y QA', devops: 'DevOps y Cloud', ai: 'IA' },
     softEyebrow: 'Más allá del código',
     softTitle: 'Cómo aporto a un equipo',
     credentialsEyebrow: 'Academia y gremio',
@@ -157,7 +157,7 @@ export const es: typeof en = {
     verify: 'Verificar certificado',
   },
   contact: {
-    metaTitle: 'Contacto',
+    metaTitle: 'Contacta a Sergio Campbell',
     metaDescription: 'Contacta a Sergio Campbell para trabajos fullstack, liderazgo frontend o arquitectura.',
     eyebrow: 'Gremio de aventureros',
     title: 'Construyamos algo juntos',

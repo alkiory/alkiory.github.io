@@ -85,6 +85,10 @@ export const SKILL_GROUPS = [
   { key: 'backend', items: ['Node.js', 'NestJS', 'Python', 'SQL / NoSQL', 'REST & GraphQL'] },
   { key: 'testing', items: ['Jest', 'Playwright', 'Testing Library', 'Vitest'] },
   { key: 'devops', items: ['GitHub Actions', 'AWS', 'Google Cloud', 'Firebase', 'Docker'] },
+  {
+    key: 'ai',
+    items: ['Ollama', 'DeepSeek', 'Codex', 'Claude', 'Gemma 4', 'Gemini', 'Qwen', 'Kimi'],
+  },
 ] as const
 
 export type Role = {
