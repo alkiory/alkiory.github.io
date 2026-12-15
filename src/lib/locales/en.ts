@@ -250,6 +250,7 @@ export const en = {
     {
       period: 'Jun 2022 — Mar 2023',
       title: 'Frontend Developer',
+      company: 'Zemoga | Media.Monks',
       summary: 'Agile frontend with Angular and React on AWS, translating Figma into cross-platform interfaces.',
       points: [
         'Cross-functional work with sales, CX and design.',
@@ -271,6 +272,7 @@ export const en = {
     {
       period: 'Nov 2021 — Feb 2022',
       title: 'Fullstack Developer',
+      company: 'Devitech',
       summary: 'React, Node.js and TypeScript; legacy refactor that reduced operating costs by 20%.',
       points: ['Legacy codebase modernization: −20% operating costs.', 'In-situ field testing of performance.'],
     },
