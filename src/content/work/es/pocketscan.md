@@ -43,12 +43,12 @@ El relay es un archivo **Node sin dependencias** que despliego con Docker y Ngin
 ## Cómo viaja un documento
 
 ```mermaid
-graph LR
+graph TD
   A["Android<br/>CameraX + OpenCV + ML Kit"] --> B["Biblioteca local<br/>Room"]
   B --> C["Cifrado en cliente<br/>AES-256-GCM"]
   C -->|"Ciphertext + transferId"| R["Relay Node<br/>Docker + Nginx"]
-  R -->|"Enlace /d/id + clave en fragmento"| W["Web React 19<br/>IndexedDB + OPFS"]
-  W --> D["Archivo listo<br/>para abrir o guardar"]
+  R -->|"Enlace /d/id + clave"| W["Web React 19<br/>IndexedDB + OPFS"]
+  W --> D["Archivo listo"]
 ```
 
 1. El cliente cifra el contenido en el dispositivo con la **Web Crypto API** antes de subirlo.
@@ -58,12 +58,10 @@ graph LR
 
 ## Decisiones clave
 
-| Decisión | Por qué | Qué acepto |
-| --- | --- | --- |
-| Cifrar en el cliente | El servidor no necesita guardar secretos ni poder leer el documento | La clave viaja fuera de la petición HTTP, en el fragmento o el QR |
-| Guardar local primero | La biblioteca abre sin red; el relay se usa solo para transferir | El almacenamiento del navegador se puede borrar |
-| OCR en el dispositivo | El texto reconocido no sale del teléfono | El modelo se descarga aparte y el OCR vive solo en Android |
-| Relay de un solo uso y 15 minutos | El documento se comparte para recibirlo, no para quedarse en la nube | No es almacenamiento permanente; nombre y MIME no se cifran; puede haber replay durante la ventana |
+- **Cifrar en el cliente.** El servidor no necesita guardar secretos ni poder leer el documento. La clave viaja fuera de la petición HTTP, en el fragmento o el QR.
+- **Guardar local primero.** La biblioteca abre sin red; el relay se usa solo para transferir. El almacenamiento del navegador se puede borrar.
+- **OCR en el dispositivo.** El texto reconocido no sale del teléfono. El modelo se descarga aparte y el OCR vive solo en Android.
+- **Relay de un solo uso y 15 minutos.** El documento se comparte para recibirlo, no para quedarse en la nube. No es almacenamiento permanente; nombre y MIME no se cifran; puede haber replay durante la ventana.
 
 ## Límites
 
@@ -77,3 +75,18 @@ graph LR
 PocketScan está pensado para el caso personal: escanear un contrato, una receta, una factura o un apunte, pasarlo al PC y conservarlo localmente sin depender de una cuenta. Si necesitas colaboración en equipo, firma electrónica o archivo masivo, hay herramientas más grandes. Si quieres pasar un documento del móvil al navegador en segundos y con el menor rastro posible, PocketScan hace exactamente eso.
 
 Conservaría las mismas decisiones: cifrar en el dispositivo, guardar local primero, hacer el OCR local y mantener el relay ciego y de un solo uso. Si lo extendiera, empezaría por cifrar el backup ZIP de Android y mejorar la exportación de la biblioteca web.
+
+## Fuentes y lecturas
+
+- [PocketScan — demo en vivo](https://pocketscan.alkiory.com/)
+- [Android Developers — CameraX](https://developer.android.com/media/camera/camerax)
+- [Google ML Kit — Reconocimiento de texto v2 en Android](https://developers.google.com/ml-kit/vision/text-recognition/v2/android)
+- [OpenCV — Android Development with OpenCV](https://docs.opencv.org/doc/doxygen/html/d5/df8/tutorial_dev_with_OCV_on_Android.html)
+- [MDN — IndexedDB API](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API)
+- [MDN — Origin Private File System (OPFS)](https://developer.mozilla.org/en-US/docs/Web/API/File_System_API/Origin_private_file_system)
+- [MDN — Web Crypto API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API)
+- [NIST — AES-GCM](https://csrc.nist.gov/pubs/sp/800/38/d/final)
+
+## Pruébalo
+
+**Abre [PocketScan en el navegador](https://pocketscan.alkiory.com/) y escanea tu primer documento.** No necesitas cuenta. La app Android sigue privada por ahora.

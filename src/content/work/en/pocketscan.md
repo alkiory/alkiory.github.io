@@ -43,12 +43,12 @@ The relay is a single dependency-free **Node** file that I deploy with Docker an
 ## How a document travels
 
 ```mermaid
-graph LR
+graph TD
   A["Android<br/>CameraX + OpenCV + ML Kit"] --> B["Local library<br/>Room"]
   B --> C["Client-side encryption<br/>AES-256-GCM"]
   C -->|"Ciphertext + transferId"| R["Node relay<br/>Docker + Nginx"]
-  R -->|"Link /d/id + key in fragment"| W["React 19 web app<br/>IndexedDB + OPFS"]
-  W --> D["File ready<br/>to open or save"]
+  R -->|"Link /d/id + key"| W["React 19 web app<br/>IndexedDB + OPFS"]
+  W --> D["File ready"]
 ```
 
 1. The client encrypts the content on the device with the **Web Crypto API** before uploading it.
@@ -58,12 +58,10 @@ graph LR
 
 ## Key decisions
 
-| Decision | Why | What I accept |
-| --- | --- | --- |
-| Encrypt on the client | The server does not need to store secrets or be able to read the document | The key travels outside the HTTP request, in the fragment or the QR code |
-| Store locally first | The library opens without a network; the relay is used only to transfer | Browser storage can be cleared |
-| OCR on device | Recognized text never leaves the phone | The model downloads separately and OCR exists only on Android |
-| One-shot relay with a 15-minute window | A document is shared to be received, not to stay in the cloud | It is not permanent storage; filename and MIME type are not encrypted; replay is possible during the window |
+- **Encrypt on the client.** The server does not need to store secrets or be able to read the document. The key travels outside the HTTP request, in the fragment or the QR code.
+- **Store locally first.** The library opens without a network; the relay is used only to transfer. Browser storage can be cleared.
+- **OCR on device.** Recognized text never leaves the phone. The model downloads separately and OCR exists only on Android.
+- **One-shot relay with a 15-minute window.** A document is shared to be received, not to stay in the cloud. It is not permanent storage; filename and MIME type are not encrypted; replay is possible during the window.
 
 ## Limits
 
@@ -77,3 +75,18 @@ graph LR
 PocketScan is built for the personal case: scan a contract, a recipe, an invoice, or a note, move it to the PC, and keep it locally without an account. If you need team collaboration, e-signatures, or bulk archiving, larger tools exist. If you want to move a document from your phone to the browser in seconds with as little trace as possible, PocketScan does exactly that.
 
 I would keep the same choices: encrypt on the device, store locally first, run OCR locally, and keep the relay blind and one-shot. If I extended it, I would start by encrypting the Android backup ZIP and improving web library export.
+
+## Sources & Further Reading
+
+- [PocketScan — live demo](https://pocketscan.alkiory.com/)
+- [Android Developers — CameraX](https://developer.android.com/media/camera/camerax)
+- [Google ML Kit — Text Recognition v2 on Android](https://developers.google.com/ml-kit/vision/text-recognition/v2/android)
+- [OpenCV — Android Development with OpenCV](https://docs.opencv.org/doc/doxygen/html/d5/df8/tutorial_dev_with_OCV_on_Android.html)
+- [MDN — IndexedDB API](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API)
+- [MDN — Origin Private File System (OPFS)](https://developer.mozilla.org/en-US/docs/Web/API/File_System_API/Origin_private_file_system)
+- [MDN — Web Crypto API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API)
+- [NIST — AES-GCM](https://csrc.nist.gov/pubs/sp/800/38/d/final)
+
+## Try it
+
+**Open [PocketScan in the browser](https://pocketscan.alkiory.com/) and scan your first document.** No account needed. The Android app is still private for now.
