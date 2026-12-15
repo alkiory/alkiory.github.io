@@ -42,14 +42,16 @@ El relay es un archivo **Node sin dependencias** que despliego con Docker y Ngin
 
 ## Cómo viaja un documento
 
+<div class="diagram-compact">
+
 ```mermaid
 graph TD
-  A["Android<br/>CameraX + OpenCV + ML Kit"] --> B["Biblioteca local<br/>Room"]
-  B --> C["Cifrado en cliente<br/>AES-256-GCM"]
-  C -->|"Ciphertext + transferId"| R["Relay Node<br/>Docker + Nginx"]
+  A["Android<br/>CameraX + OpenCV + ML Kit"] --> B["Cifrado en cliente<br/>AES-256-GCM"]
+  B -->|"Ciphertext + transferId"| R["Relay Node<br/>Docker + Nginx"]
   R -->|"Enlace /d/id + clave"| W["Web React 19<br/>IndexedDB + OPFS"]
-  W --> D["Archivo listo"]
 ```
+
+</div>
 
 1. El cliente cifra el contenido en el dispositivo con la **Web Crypto API** antes de subirlo.
 2. Usa **AES-GCM con clave de 256 bits**, un vector de inicialización nuevo de 12 bytes por transferencia y una etiqueta de autenticación de 16 bytes. El identificador de la transferencia se usa como datos autenticados adicionales (AAD): si cambia, el descifrado falla.

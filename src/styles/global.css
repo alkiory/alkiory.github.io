@@ -1344,6 +1344,16 @@ html[data-theme='light'].secret-sylphy {
   padding: 1rem;
 }
 
+/* Compact vertical diagram: centered and readable on desktop and mobile. */
+.diagram-compact .mermaid {
+  max-width: 28rem;
+  margin-inline: auto;
+}
+.diagram-compact .mermaid svg {
+  display: block;
+  margin-inline: auto;
+}
+
 /* ClientRouter: a short crossfade with a small rise between pages. */
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-old(root) {

@@ -42,14 +42,16 @@ The relay is a single dependency-free **Node** file that I deploy with Docker an
 
 ## How a document travels
 
+<div class="diagram-compact">
+
 ```mermaid
 graph TD
-  A["Android<br/>CameraX + OpenCV + ML Kit"] --> B["Local library<br/>Room"]
-  B --> C["Client-side encryption<br/>AES-256-GCM"]
-  C -->|"Ciphertext + transferId"| R["Node relay<br/>Docker + Nginx"]
+  A["Android<br/>CameraX + OpenCV + ML Kit"] --> B["Client-side encryption<br/>AES-256-GCM"]
+  B -->|"Ciphertext + transferId"| R["Node relay<br/>Docker + Nginx"]
   R -->|"Link /d/id + key"| W["React 19 web app<br/>IndexedDB + OPFS"]
-  W --> D["File ready"]
 ```
+
+</div>
 
 1. The client encrypts the content on the device with the **Web Crypto API** before uploading it.
 2. It uses **AES-GCM with a 256-bit key**, a fresh 12-byte initialization vector per transfer, and a 16-byte authentication tag. The transfer identifier is used as additional authenticated data (AAD): if it changes, decryption fails.
