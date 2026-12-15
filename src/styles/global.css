@@ -483,6 +483,11 @@ html {
     transform: translateY(100%);
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  .skill-card:hover .skill-glyph-wrap {
+    transform: none;
+  }
+}
 
 /* Cards: scale in place on hover */
 .rune-card--scale:hover {
